@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generuje 10 wariantów wyglądu strony z nowym logo do /warianty/.
+"""Generuje 10 wariantów wyglądu strony do /warianty/, każdy z innym logo (media/logo/wNN.webp).
 Treść identyczna z index.html; zmienia się tylko CSS, nagłówek z logo i motyw.
 Uruchom z katalogu repo:  python3 narzedzia/warianty.py"""
 import re, pathlib, html
@@ -12,6 +12,11 @@ SERIF = 'Charter,"Bitstream Charter","Iowan Old Style","Palatino Linotype",Georg
 
 L = 'html[data-theme="light"]'
 D = 'html[data-theme="dark"]'
+from PIL import Image
+def logo(i):
+    f = f"media/logo/w{i:02d}.webp"; w, h = Image.open(ROOT / f).size
+    return "/" + f, w, h, ("sq" if w / h < 2 else "wide")
+
 V = [
  ("Klasyczny", "Jasny wapień i pełne zdjęcie pola z lekkim przyciemnieniem tylko pod tekstem.", ""),
  ("Leśna zieleń", "Układ 50/50: ciemna zieleń z logo pod tekstem po lewej, po prawej czyste zdjęcie pola.", f"""
@@ -110,7 +115,7 @@ h1{{font-size:clamp(38px,9vw,60px);}}
 .top .theme-btn:hover{{border-color:#FFFFFF;background:rgba(255,255,255,.12);}}
 .top .btn-go{{background:#F3F7F2;color:#163A24;border-color:transparent;}}
 .top .btn-go:hover{{background:#FFFFFF;color:#0E2818;}}
-.brand .logo-l{{display:none !important;}} .brand .logo-d{{display:block !important;}}
+.top .brand img{{background:#F7F8F5;padding:4px 8px;border-radius:6px;}}
 .hero{{display:flex;flex-direction:column;align-items:stretch;min-height:0;background:#163A24;border-bottom:6px solid #2E7D46;}}
 {D} .hero{{background:#0E2416;}}
 .hero-media{{position:relative;inset:auto;z-index:0;width:100%;height:clamp(220px,34vw,380px);}}
@@ -150,7 +155,7 @@ html[data-theme]{{--r-s:0;--r-m:0;}}
  ("Logo na pierwszym planie", "Duże logo firmy w otwierającym pasie nad zdjęciem pola i wyśrodkowanym tytułem.", f"""
 {L}{{--stone:#F4F6F3;--paper:#FFFFFF;--go:#1E6B37;--go-hover:#16552B;}}
 .logo-band{{display:block !important;background:var(--paper);padding:28px 20px 24px;text-align:center;border-bottom:1px solid var(--line);}}
-.logo-band img{{max-width:min(680px,90vw);height:auto;margin:0 auto;}}
+.logo-band img{{max-width:min(680px,90vw);max-height:220px;width:auto;height:auto;margin:0 auto;}}
 .top .brand img{{display:none !important;}}
 .top .brand::after{{content:"Trębasiewicz";font-weight:700;font-size:19px;letter-spacing:-.02em;}}
 .hero{{min-height:min(68svh,540px);text-align:center;}}
@@ -165,12 +170,12 @@ html[data-theme]{{--r-s:0;--r-m:0;}}
 ]
 
 BASE_CSS = """
-.brand img{height:38px;width:auto;}
+.brand img{height:40px;width:auto;max-width:min(320px,52vw);object-fit:contain;}
+.brand img.sq{height:72px;margin:4px 0;}
 .nav a{white-space:nowrap;}
-@media (max-width:420px){.brand img{height:32px;max-width:56vw;object-fit:contain;}}
-.logo-d{display:none;}
-html[data-theme="dark"] .logo-l{display:none;} html[data-theme="dark"] .logo-d{display:block;}
-html[data-theme="dark"] .logo-band .logo-d{display:inline-block;}
+@media (max-width:420px){.brand img{height:34px;}.brand img.sq{height:56px;}}
+/* ciemny motyw: oryginalne logo na jasnej plakietce (bez przemalowywania) */
+html[data-theme="dark"] .brand img,html[data-theme="dark"] .logo-band img{background:#F7F8F5;padding:4px 8px;border-radius:6px;}
 .logo-band{display:none;}
 .wariant-bar{
   background:#181C19;color:#F4F6F2;border-bottom:1px solid rgba(244,246,242,.18);
@@ -203,9 +208,10 @@ def build(i, name, desc, css):
     s = s.replace('</title>', f' — wariant {i}</title>', 1) if '</title>' in s else s
     s = s.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
     # logo w nagłówku zamiast SVG + napisu
+    src, lw, lh, shape = logo(i)
     s = re.sub(r'(<a class="brand"[^>]*>)\s*<svg.*?</svg>\s*<span class="brand-name">Trębasiewicz</span>',
-               r'\1<img class="logo-l" src="/media/logo-full.png" alt="Trębasiewicz, wapno kredowe" width="1659" height="226"><img class="logo-d" src="/media/logo-full-dark.png" alt="Trębasiewicz, wapno kredowe" width="1659" height="226">', s, count=1, flags=re.S)
-    s = s.replace('<main>', '<div class="logo-band"><img class="logo-l" src="/media/logo-full.png" alt="" width="1659" height="226"><img class="logo-d" src="/media/logo-full-dark.png" alt="" width="1659" height="226"></div>\n<main>', 1)
+               lambda m: m.group(1) + f'<img class="{shape}" src="{src}" alt="Trębasiewicz, wapno kredowe" width="{lw}" height="{lh}">', s, count=1, flags=re.S)
+    s = s.replace('<main>', f'<div class="logo-band"><img src="{src}" alt="" width="{lw}" height="{lh}"></div>\n<main>', 1)
     s = s.replace('</head>', f'<style id="wariant">{BASE_CSS}{css}</style>\n</head>', 1)
     prev, nxt = (i - 2) % len(V) + 1, i % len(V) + 1
     bar = (f'<nav class="wariant-bar" aria-label="Wybór wariantu wyglądu"><div class="wariant-bar-in">'
@@ -219,7 +225,7 @@ def build(i, name, desc, css):
 for i, (name, desc, css) in enumerate(V, 1):
     build(i, name, desc, css)
 
-items = "\n".join(f'<li><a href="/warianty/{i:02d}.html"><b>{i}. {html.escape(n)}</b><span>{html.escape(d)}</span></a></li>'
+items = "\n".join(f'<li><a href="/warianty/{i:02d}.html"><img src="{logo(i)[0]}" alt="" width="{logo(i)[1]}" height="{logo(i)[2]}"><b>{i}. {html.escape(n)}</b><span>{html.escape(d)}</span></a></li>'
                   for i, (n, d, c) in enumerate(V, 1))
 (OUT / "index.html").write_text(f"""<!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -230,8 +236,8 @@ items = "\n".join(f'<li><a href="/warianty/{i:02d}.html"><b>{i}. {html.escape(n)
 *,*::before,*::after{{box-sizing:border-box;}}
 body{{margin:0;font:18px/1.55 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);}}
 main{{max-width:720px;margin:0 auto;padding:24px 16px 64px;}}
-.logo-d{{display:none;}}
-@media (prefers-color-scheme:dark){{.logo-l{{display:none;}}.logo-d{{display:block;}}}}
+a img{{height:72px;width:auto;max-width:100%;object-fit:contain;object-position:left;margin-bottom:6px;}}
+@media (prefers-color-scheme:dark){{a img{{background:#F7F8F5;padding:4px 8px;border-radius:6px;}}}}
 img{{max-width:100%;height:auto;display:block;}}
 h1{{font-size:clamp(26px,5vw,32px);line-height:1.2;margin:20px 0 8px;}}
 p{{max-width:65ch;color:var(--ink2);margin:0 0 24px;}}
@@ -243,10 +249,8 @@ a b{{font-size:19px;color:var(--accent);}}
 span{{color:var(--ink2);font-size:16px;}}
 </style></head>
 <body><main>
-<img class="logo-l" src="/media/logo-full.png" alt="Trębasiewicz — wapno kredowe" width="1659" height="226">
-<img class="logo-d" src="/media/logo-full-dark.png" alt="Trębasiewicz — wapno kredowe" width="1659" height="226">
 <h1>Która wersja strony podoba się najbardziej?</h1>
-<p>Treść we wszystkich jest taka sama, różni się układ i wygląd. Na samej górze każdej strony jest pasek ze strzałkami do przechodzenia między wariantami.</p>
+<p>Każdy wariant ma inne logo i inny wygląd; treść jest wszędzie ta sama. Na samej górze każdej strony jest pasek ze strzałkami do przechodzenia między wariantami.</p>
 <ol>{items}</ol>
 </main></body></html>""")
 print("ok", len(V))

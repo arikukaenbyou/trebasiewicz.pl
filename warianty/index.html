@@ -7,8 +7,8 @@
 *,*::before,*::after{box-sizing:border-box;}
 body{margin:0;font:18px/1.55 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);}
 main{max-width:720px;margin:0 auto;padding:24px 16px 64px;}
-.logo-d{display:none;}
-@media (prefers-color-scheme:dark){.logo-l{display:none;}.logo-d{display:block;}}
+a img{height:72px;width:auto;max-width:100%;object-fit:contain;object-position:left;margin-bottom:6px;}
+@media (prefers-color-scheme:dark){a img{background:#F7F8F5;padding:4px 8px;border-radius:6px;}}
 img{max-width:100%;height:auto;display:block;}
 h1{font-size:clamp(26px,5vw,32px);line-height:1.2;margin:20px 0 8px;}
 p{max-width:65ch;color:var(--ink2);margin:0 0 24px;}
@@ -20,18 +20,16 @@ a b{font-size:19px;color:var(--accent);}
 span{color:var(--ink2);font-size:16px;}
 </style></head>
 <body><main>
-<img class="logo-l" src="/media/logo-full.png" alt="Trębasiewicz — wapno kredowe" width="1659" height="226">
-<img class="logo-d" src="/media/logo-full-dark.png" alt="Trębasiewicz — wapno kredowe" width="1659" height="226">
 <h1>Która wersja strony podoba się najbardziej?</h1>
-<p>Treść we wszystkich jest taka sama, różni się układ i wygląd. Na samej górze każdej strony jest pasek ze strzałkami do przechodzenia między wariantami.</p>
-<ol><li><a href="/warianty/01.html"><b>1. Klasyczny</b><span>Jasny wapień i pełne zdjęcie pola z lekkim przyciemnieniem tylko pod tekstem.</span></a></li>
-<li><a href="/warianty/02.html"><b>2. Leśna zieleń</b><span>Układ 50/50: ciemna zieleń z logo pod tekstem po lewej, po prawej czyste zdjęcie pola.</span></a></li>
-<li><a href="/warianty/03.html"><b>3. Biała kreda</b><span>Jasny hero na białym tle u góry, poniżej wykadrowane zdjęcie w pełnych kolorach i brak linii między sekcjami.</span></a></li>
-<li><a href="/warianty/04.html"><b>4. Pole zboża</b><span>Ciepłe tła w kolorze słomy, pełne zdjęcie pola w tle i czytelna jasna karta z ofertą.</span></a></li>
-<li><a href="/warianty/05.html"><b>5. Szeryfowy</b><span>Klasyczne nagłówki szeryfowe, układ dwukolumnowy ze zdjęciem po lewej i tekstem na jasnym tle po prawej.</span></a></li>
-<li><a href="/warianty/06.html"><b>6. Duży kontrast</b><span>Największa czytelność w słońcu: większe litery, wysoki kontrast, tekst nad czystym zdjęciem.</span></a></li>
-<li><a href="/warianty/07.html"><b>7. Zielony nagłówek</b><span>Ciemna zieleń marki zajmuje cały nagłówek i dolny pas z ofertą pod pełnym zdjęciem.</span></a></li>
-<li><a href="/warianty/08.html"><b>8. Zdjęcie bez przyciemnienia</b><span>Zdjęcie pola na pełną szerokość w naturalnych kolorach, pod nim ciemna belka z ofertą.</span></a></li>
-<li><a href="/warianty/09.html"><b>9. Rzemieślniczy</b><span>Ostre rogi, mocne linie jak etykieta na worku i zdjęcie w grubej ramie obok tekstu.</span></a></li>
-<li><a href="/warianty/10.html"><b>10. Logo na pierwszym planie</b><span>Duże logo firmy w otwierającym pasie nad zdjęciem pola i wyśrodkowanym tytułem.</span></a></li></ol>
+<p>Każdy wariant ma inne logo i inny wygląd; treść jest wszędzie ta sama. Na samej górze każdej strony jest pasek ze strzałkami do przechodzenia między wariantami.</p>
+<ol><li><a href="/warianty/01.html"><img src="/media/logo/w01.webp" alt="" width="1400" height="190"><b>1. Klasyczny</b><span>Jasny wapień i pełne zdjęcie pola z lekkim przyciemnieniem tylko pod tekstem.</span></a></li>
+<li><a href="/warianty/02.html"><img src="/media/logo/w02.webp" alt="" width="363" height="400"><b>2. Leśna zieleń</b><span>Układ 50/50: ciemna zieleń z logo pod tekstem po lewej, po prawej czyste zdjęcie pola.</span></a></li>
+<li><a href="/warianty/03.html"><img src="/media/logo/w03.webp" alt="" width="443" height="400"><b>3. Biała kreda</b><span>Jasny hero na białym tle u góry, poniżej wykadrowane zdjęcie w pełnych kolorach i brak linii między sekcjami.</span></a></li>
+<li><a href="/warianty/04.html"><img src="/media/logo/w04.webp" alt="" width="339" height="400"><b>4. Pole zboża</b><span>Ciepłe tła w kolorze słomy, pełne zdjęcie pola w tle i czytelna jasna karta z ofertą.</span></a></li>
+<li><a href="/warianty/05.html"><img src="/media/logo/w05.webp" alt="" width="628" height="400"><b>5. Szeryfowy</b><span>Klasyczne nagłówki szeryfowe, układ dwukolumnowy ze zdjęciem po lewej i tekstem na jasnym tle po prawej.</span></a></li>
+<li><a href="/warianty/06.html"><img src="/media/logo/w06.webp" alt="" width="1400" height="373"><b>6. Duży kontrast</b><span>Największa czytelność w słońcu: większe litery, wysoki kontrast, tekst nad czystym zdjęciem.</span></a></li>
+<li><a href="/warianty/07.html"><img src="/media/logo/w07.webp" alt="" width="1015" height="400"><b>7. Zielony nagłówek</b><span>Ciemna zieleń marki zajmuje cały nagłówek i dolny pas z ofertą pod pełnym zdjęciem.</span></a></li>
+<li><a href="/warianty/08.html"><img src="/media/logo/w08.webp" alt="" width="1051" height="400"><b>8. Zdjęcie bez przyciemnienia</b><span>Zdjęcie pola na pełną szerokość w naturalnych kolorach, pod nim ciemna belka z ofertą.</span></a></li>
+<li><a href="/warianty/09.html"><img src="/media/logo/w09.webp" alt="" width="444" height="400"><b>9. Rzemieślniczy</b><span>Ostre rogi, mocne linie jak etykieta na worku i zdjęcie w grubej ramie obok tekstu.</span></a></li>
+<li><a href="/warianty/10.html"><img src="/media/logo/w10.webp" alt="" width="400" height="400"><b>10. Logo na pierwszym planie</b><span>Duże logo firmy w otwierającym pasie nad zdjęciem pola i wyśrodkowanym tytułem.</span></a></li></ol>
 </main></body></html>

@@ -448,12 +448,12 @@ td{font-weight:700;}
 }
 </style>
 <style id="wariant">
-.brand img{height:38px;width:auto;}
+.brand img{height:40px;width:auto;max-width:min(320px,52vw);object-fit:contain;}
+.brand img.sq{height:72px;margin:4px 0;}
 .nav a{white-space:nowrap;}
-@media (max-width:420px){.brand img{height:32px;max-width:56vw;object-fit:contain;}}
-.logo-d{display:none;}
-html[data-theme="dark"] .logo-l{display:none;} html[data-theme="dark"] .logo-d{display:block;}
-html[data-theme="dark"] .logo-band .logo-d{display:inline-block;}
+@media (max-width:420px){.brand img{height:34px;}.brand img.sq{height:56px;}}
+/* ciemny motyw: oryginalne logo na jasnej plakietce (bez przemalowywania) */
+html[data-theme="dark"] .brand img,html[data-theme="dark"] .logo-band img{background:#F7F8F5;padding:4px 8px;border-radius:6px;}
 .logo-band{display:none;}
 .wariant-bar{
   background:#181C19;color:#F4F6F2;border-bottom:1px solid rgba(244,246,242,.18);
@@ -481,7 +481,7 @@ html[data-theme="dark"] .logo-band .logo-d{display:inline-block;}
 <nav class="wariant-bar" aria-label="Wybór wariantu wyglądu"><div class="wariant-bar-in"><a href="/warianty/10.html" aria-label="Poprzedni wariant">‹</a><a class="wb-mid" href="/warianty/">Wariant 1/10: Klasyczny</a><a href="/warianty/02.html" aria-label="Następny wariant">›</a></div></nav>
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="/" aria-label="Trębasiewicz — strona główna"><img class="logo-l" src="/media/logo-full.png" alt="Trębasiewicz, wapno kredowe" width="1659" height="226"><img class="logo-d" src="/media/logo-full-dark.png" alt="Trębasiewicz, wapno kredowe" width="1659" height="226">
+    <a class="brand" href="/" aria-label="Trębasiewicz — strona główna"><img class="wide" src="/media/logo/w01.webp" alt="Trębasiewicz, wapno kredowe" width="1400" height="190">
     </a>
     <nav class="nav" aria-label="Sekcje strony">
       <a href="#kalkulator">Kalkulator</a>
@@ -502,7 +502,7 @@ html[data-theme="dark"] .logo-band .logo-d{display:inline-block;}
   </div>
 </header>
 
-<div class="logo-band"><img class="logo-l" src="/media/logo-full.png" alt="" width="1659" height="226"><img class="logo-d" src="/media/logo-full-dark.png" alt="" width="1659" height="226"></div>
+<div class="logo-band"><img src="/media/logo/w01.webp" alt="" width="1400" height="190"></div>
 <main>
 
 <!-- 1. HERO: emocja + jedna obietnica + jedna akcja -->
@@ -898,8 +898,8 @@ html[data-theme="dark"] .logo-band .logo-d{display:inline-block;}
 
     <div class="photo-grid-2">
       <figure class="photo-card">
-        <img src="/media/zaklad-golina.webp" alt="Kopalnia kredy w Działoszynie z ładowarką i ciężarówką" width="1240" height="930" loading="lazy" decoding="async">
-        <figcaption>Zakład i złoże kredy w Działoszynie</figcaption>
+        <img src="/media/zaklad-golina.webp" alt="Wyrobisko kredy w Lisowicach z ładowarką i ciężarówką" width="1240" height="930" loading="lazy" decoding="async">
+        <figcaption>Wyrobisko kredy w Lisowicach</figcaption>
       </figure>
       <figure class="photo-card">
         <img src="/media/wydobycie.webp" alt="Wyrobisko i urobek surowca wapiennego" width="1240" height="930" loading="lazy" decoding="async">
