@@ -154,7 +154,8 @@ html[data-theme]{{--r-s:0;--r-m:0;}}
 .top .brand img{{display:none !important;}}
 .top .brand::after{{content:"Trębasiewicz";font-weight:700;font-size:19px;letter-spacing:-.02em;}}
 .hero{{min-height:min(68svh,540px);text-align:center;}}
-.hero-scrim{{background:linear-gradient(180deg,rgba(16,20,17,0) 0%,rgba(16,20,17,.14) 35%,rgba(16,20,17,.54) 75%,rgba(16,20,17,.58) 100%);}}
+.hero-scrim{{background:radial-gradient(ellipse 70% 75% at 50% 58%,rgba(16,20,17,.58) 0%,rgba(16,20,17,.42) 60%,rgba(16,20,17,.18) 100%);}}
+.hero-lede,.hero-where{{text-shadow:0 1px 8px rgba(0,0,0,.45);}}
 .hero-body{{display:flex;flex-direction:column;align-items:center;padding-top:88px;padding-bottom:44px;}}
 .hero h1{{max-width:16ch;}}
 .hero-lede{{max-width:44ch;}}
