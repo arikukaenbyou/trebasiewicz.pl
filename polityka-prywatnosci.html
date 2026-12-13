@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Polityka prywatności — Trębasiewicz, Golina</title>
+<meta name="description" content="Polityka prywatności strony trebasiewicz.pl. Strona nie używa plików cookies, analityki ani formularzy. Kontakt wyłącznie telefoniczny, SMS lub e-mail.">
+<link rel="canonical" href="https://trebasiewicz.pl/polityka-prywatnosci.html">
+<meta name="theme-color" content="#E7EAE4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131614" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --stone:#E7EAE4;
+  --paper:#F7F8F5;
+  --ink:#1D221F;
+  --ink-2:#4E5651;
+  --line:rgba(29,34,31,.14);
+  --line-2:rgba(29,34,31,.28);
+  --graphite:#404040;
+  --slab:#2B302D;
+  --on-slab:#EEF0EB;
+  --on-slab-2:#B9C0BA;
+  --go:#007F39;
+  --go-hover:#006B30;
+  --on-go:#FFFFFF;
+  --focus:#C77A00;
+  --r-s:8px; --r-m:14px;
+  --wrap:1080px;
+  --text:17px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --stone:#131614; --paper:#1B1F1C; --ink:#E7EAE4; --ink-2:#A9B1AB;
+    --line:rgba(231,234,228,.13); --line-2:rgba(231,234,228,.26);
+    --graphite:#C9CEC8; --slab:#0C0E0D; --on-slab:#E7EAE4; --on-slab-2:#9AA29C;
+    --go:#3DBE72; --go-hover:#5BCF8A; --on-go:#06210F; --focus:#F0A63A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --stone:#131614; --paper:#1B1F1C; --ink:#E7EAE4; --ink-2:#A9B1AB;
+  --line:rgba(231,234,228,.13); --line-2:rgba(231,234,228,.26);
+  --graphite:#C9CEC8; --slab:#0C0E0D; --on-slab:#E7EAE4; --on-slab-2:#9AA29C;
+  --go:#3DBE72; --go-hover:#5BCF8A; --on-go:#06210F; --focus:#F0A63A; color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{background:var(--stone); -webkit-text-size-adjust:100%; scroll-padding-top:72px;}
+body{
+  margin:0; background:var(--stone); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:var(--text); line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));
+}
+@media (min-width:900px){ body{padding-bottom:0;} }
+
+h1,h2,h3{margin:0; line-height:1.15; letter-spacing:-.02em; text-wrap:balance; font-weight:800;}
+h1{font-size:clamp(30px,7vw,42px); letter-spacing:-.03em;}
+h2{font-size:21px; letter-spacing:-.01em; margin:0 0 10px;}
+p{margin:0 0 1em; max-width:66ch;}
+a{color:inherit;}
+.num{font-variant-numeric:tabular-nums;}
+.wrap{max-width:var(--wrap); margin:0 auto; padding:0 20px;}
+@media (min-width:700px){ .wrap{padding:0 32px;} }
+
+:focus-visible{outline:3px solid var(--focus); outline-offset:3px; border-radius:4px;}
+.skip{position:absolute; left:-9999px; top:8px; background:var(--paper); padding:12px 16px; border-radius:var(--r-s); z-index:100;}
+.skip:focus{left:8px;}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms !important; animation-duration:.01ms !important;}
+}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  min-height:52px; padding:0 22px; border-radius:var(--r-s);
+  font:inherit; font-weight:700; text-decoration:none; cursor:pointer;
+  border:1.5px solid transparent; white-space:nowrap;
+  transition:background-color .15s ease, border-color .15s ease;
+}
+.btn-go{background:var(--go); color:var(--on-go);}
+.btn-go:hover{background:var(--go-hover);}
+.btn-line{background:transparent; color:var(--ink); border-color:var(--line-2);}
+.btn-line:hover{border-color:var(--ink);}
+.ico{width:18px; height:18px; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round;}
+
+.top{position:sticky; top:0; z-index:50; background:var(--stone); border-bottom:1px solid var(--line);}
+.top-row{display:flex; align-items:center; gap:12px; min-height:64px;}
+.brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; margin-right:auto; min-height:44px;}
+.brand-name{font-weight:800; font-size:18px; letter-spacing:-.02em;}
+.nav{display:none; gap:2px;}
+.nav a{display:inline-flex; align-items:center; min-height:44px; padding:0 11px; text-decoration:none; font-size:15px; font-weight:500; color:var(--ink-2); border-radius:6px;}
+.nav a:hover{color:var(--ink); background:var(--paper);}
+.top .btn{display:none; min-height:44px; padding:0 16px; font-size:15px;}
+@media (min-width:960px){ .nav{display:flex;} .top .btn{display:inline-flex;} }
+
+.doc{padding:40px 0 72px;}
+@media (min-width:900px){ .doc{padding:56px 0 96px;} }
+.back{display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:15px; font-weight:600; color:var(--ink-2); text-decoration:none; margin-bottom:16px;}
+.back:hover{color:var(--ink);}
+.kicker{display:block; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); margin:0 0 10px;}
+.doc-lead{font-size:18px; color:var(--ink-2); margin:14px 0 32px; max-width:62ch;}
+
+.summary{background:var(--paper); border:1px solid var(--line-2); border-radius:var(--r-m); padding:20px 22px; margin-bottom:36px; max-width:68ch;}
+.summary-title{font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); margin:0 0 10px;}
+.summary ul{margin:0; padding-left:20px;}
+.summary li{margin-bottom:6px;}
+.summary li:last-child{margin-bottom:0;}
+
+.doc-list{border-top:1px solid var(--line-2); max-width:740px;}
+.doc-sec{padding:24px 0; border-bottom:1px solid var(--line);}
+.doc-sec p{color:var(--ink-2);}
+.doc-sec p:last-child{margin-bottom:0;}
+.doc-sec strong{color:var(--ink);}
+.doc-sec ul{margin:8px 0 0; padding-left:20px; color:var(--ink-2);}
+.doc-sec li{margin-bottom:6px; max-width:62ch;}
+
+.foot{background:var(--slab); color:var(--on-slab-2); padding:0 0 40px; font-size:15px;}
+.foot-grid{display:grid; gap:24px; padding-top:32px;}
+@media (min-width:700px){ .foot-grid{grid-template-columns:repeat(3,1fr);} }
+.foot h2{font-size:15px; color:var(--on-slab); letter-spacing:0; margin-bottom:10px;}
+.foot p{margin:0 0 6px;}
+.foot p:last-child{margin-bottom:0;}
+.foot a{color:var(--on-slab); text-underline-offset:3px;}
+.foot-bar{margin-top:28px; padding-top:18px; border-top:1px solid rgba(238,240,235,.12); display:flex; flex-wrap:wrap; align-items:center; gap:4px 24px; font-size:14px;}
+.foot-bar a{display:inline-flex; align-items:center; gap:6px; min-height:44px; color:var(--on-slab-2); text-decoration:underline; text-underline-offset:3px;}
+.foot-bar a:hover{color:var(--on-slab);}
+.foot-meta{margin-left:auto; color:var(--on-slab-2);}
+@media (max-width:699px){ .foot-meta{margin-left:0; width:100%;} }
+
+.bar{
+  position:fixed; left:0; right:0; bottom:0; z-index:60;
+  display:grid; grid-template-columns:1fr auto; gap:10px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:var(--stone); border-top:1px solid var(--line-2);
+}
+.bar .btn{min-height:52px;}
+@media (min-width:900px){ .bar{display:none;} }
+
+.review [data-confirm]{outline:2px dashed #D97706 !important; outline-offset:3px; position:relative;}
+.review [data-confirm]::before{
+  content:"⚠ " attr(data-confirm); position:absolute; left:0; top:-22px; z-index:5;
+  font:600 11px/1.6 system-ui,sans-serif; background:#D97706; color:#fff; padding:0 6px; border-radius:3px;
+  white-space:nowrap; max-width:90vw; overflow:hidden; text-overflow:ellipsis;
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/" aria-label="Trębasiewicz — strona główna">
+      <svg width="42" height="27" viewBox="0 0 680 430" aria-hidden="true">
+        <path d="M30 205C120 132 245 142 336 180 235 222 120 248 30 205Z" fill="#009242"/>
+        <path d="M642 205C552 132 427 142 336 180 437 222 552 248 642 205Z" fill="#009242"/>
+        <path d="M168 207C212 160 272 150 336 166 400 150 460 160 504 202" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round"/>
+        <path d="M322 168H350L346 392H326Z" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">Trębasiewicz</span>
+    </a>
+    <nav class="nav" aria-label="Sekcje strony głównej">
+      <a href="/#kalkulator">Kalkulator</a>
+      <a href="/#gospodarstwa">Gospodarstwa</a>
+      <a href="/#parametry">Parametry</a>
+      <a href="/#dostawa">Dostawa</a>
+      <a href="/#o-nas">O nas</a>
+    </nav>
+    <a class="btn btn-go num" href="tel:+48575377793">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+      575 377 793
+    </a>
+  </div>
+</header>
+
+<main class="doc" id="tresc">
+  <div class="wrap">
+    <a class="back" href="/">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Powrót na stronę główną
+    </a>
+    <span class="kicker">Informacja RODO</span>
+    <h1>Polityka prywatności</h1>
+    <p class="doc-lead">Krótko i konkretnie o tym, jak działa strona trebasiewicz.pl i jak przetwarzamy dane przekazane w rozmowie telefonicznej lub SMS-ie.</p>
+
+    <div class="summary">
+      <p class="summary-title">Najważniejsze informacje</p>
+      <ul>
+        <li>Strona nie używa plików cookies, narzędzi analitycznych ani skryptów reklamowych.</li>
+        <li>Na stronie nie ma formularzy kontaktowych — kalkulator liczy lokalnie w Pana przeglądarce.</li>
+        <li>Kontakt odbywa się wyłącznie telefonicznie, przez SMS lub e-mail.</li>
+        <li>Dane przekazane w rozmowie służą wyłącznie do wyceny, realizacji zamówienia i wystawienia faktury.</li>
+      </ul>
+    </div>
+
+    <div class="doc-list">
+      <section class="doc-sec">
+        <h2>1. Administrator danych</h2>
+        <p data-confirm="adres siedziby z CEIDG (Poznań?)">
+          Administratorem Pana danych osobowych jest <strong>Tomasz Trębasiewicz</strong>,
+          <span class="num">NIP 782-120-19-15</span>, <span class="num">REGON 630722719</span>.
+          Adres zakładu: Golina-Kolonia 71, 62-590 Golina, powiat koniński.
+        </p>
+        <p>
+          Kontakt w sprawach danych osobowych: telefon <a href="tel:+48575377793" class="num">575 377 793</a>
+          lub e-mail <a href="mailto:biuro@trebasiewicz.pl">biuro@trebasiewicz.pl</a>.
+        </p>
+      </section>
+
+      <section class="doc-sec">
+        <h2>2. Brak cookies, analityki i formularzy</h2>
+        <p>
+          Strona trebasiewicz.pl jest statyczną stroną informacyjną. Nie zapisuje plików cookies w przeglądarce,
+          nie korzysta z Google Analytics ani pikseli reklamowych i nie ładuje zewnętrznych fontów ani map.
+        </p>
+        <p>
+          Kalkulator kosztów dostawy działa wyłącznie na Pana urządzeniu — wpisane liczby (hektary, dawka, odległość)
+          nie są nigdzie wysyłane, chyba że sam zdecyduje Pan o otwarciu aplikacji SMS i wysłaniu wiadomości.
+        </p>
+      </section>
+
+      <section class="doc-sec">
+        <h2>3. Dane z rozmów telefonicznych i SMS-ów</h2>
+        <p>
+          Gdy dzwoni Pan, wysyła SMS lub pisze na adres e-mail, przetwarzamy wyłącznie dane niezbędne do obsługi zapytania
+          i realizacji dostawy: numer telefonu, imię i nazwisko lub nazwę gospodarstwa, adres dostawy oraz dane do faktury VAT.
+        </p>
+        <p>
+          Podstawą przetwarzania jest podjęcie działań przed zawarciem umowy oraz jej realizacja (art. 6 ust. 1 lit. b RODO),
+          a w zakresie wystawienia i przechowywania faktur — obowiązek prawny (art. 6 ust. 1 lit. c RODO).
+        </p>
+        <p>
+          Jeśli to my zadzwoniliśmy pierwsi, Pana numer telefonu i imię i nazwisko otrzymaliśmy z polecenia od wspólnego
+          znajomego z branży rolniczej lub motoryzacyjnej. Źródło podajemy na początku rozmowy. Podstawą jest nasz prawnie
+          uzasadniony interes, czyli przedstawienie oferty firmie rolniczej (art. 6 ust. 1 lit. f RODO). Na prośbę od razu
+          usuwamy numer i nie dzwonimy ponownie.
+        </p>
+      </section>
+
+      <section class="doc-sec">
+        <h2>4. Okres przechowywania i odbiorcy danych</h2>
+        <p>
+          Dane z zapytań telefonicznych i SMS-owych przechowujemy przez czas potrzebny do przygotowania wyceny i realizacji dostawy.
+          Dokumenty księgowe i faktury przechowujemy przez okres wymagany przepisami podatkowymi (5 lat od końca roku podatkowego).
+        </p>
+        <p>
+          Nie przekazujemy Pana danych podmiotom marketingowym ani pośrednikom. Dostęp do nich mogą mieć wyłącznie podmioty
+          obsługujące księgowość lub realizację transportu, jeśli jest to konieczne do wykonania zamówienia.
+        </p>
+      </section>
+
+      <section class="doc-sec">
+        <h2>5. Pana prawa wynikające z RODO</h2>
+        <p>W związku z przetwarzaniem danych przysługuje Panu prawo do:</p>
+        <ul>
+          <li>dostępu do swoich danych oraz otrzymania ich kopii,</li>
+          <li>sprostowania (poprawienia) danych,</li>
+          <li>usunięcia danych lub ograniczenia ich przetwarzania — w przypadkach przewidzianych w RODO,</li>
+          <li>wniesienia sprzeciwu wobec przetwarzania danych,</li>
+          <li>wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).</li>
+        </ul>
+      </section>
+
+      <section class="doc-sec">
+        <h2>6. Logi techniczne hostingu</h2>
+        <p>
+          Strona jest utrzymywana na serwerach GitHub Pages. Dostawca hostingu może przetwarzać standardowe logi techniczne
+          połączeń (np. adres IP, czas żądania) w celu zapewnienia bezpieczeństwa i prawidłowego działania usługi.
+        </p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Kontakt</h2>
+        <p><a href="tel:+48575377793" class="num">575 377 793</a></p>
+        <p><a href="mailto:biuro@trebasiewicz.pl">biuro@trebasiewicz.pl</a></p>
+        <p class="num">Pn–pt 7:00–15:00<br>Sob 7:00–14:00</p>
+      </div>
+      <div>
+        <h2>Zakład</h2>
+        <p>Golina-Kolonia 71<br>62-590 Golina<br>powiat koniński</p>
+      </div>
+      <div data-confirm="adres siedziby z CEIDG (Poznań?)">
+        <h2>Dane firmy</h2>
+        <p>Tomasz Trębasiewicz<br><span class="num">NIP 782-120-19-15</span><br><span class="num">REGON 630722719</span></p>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <a href="/">Strona główna</a>
+      <a href="#" data-confirm="link do profilu Google">Opinie w Google</a>
+      <span class="foot-meta">Strona nie używa plików cookies ani śledzenia.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-go" href="tel:+48575377793">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+    Zadzwoń teraz
+  </a>
+  <a class="btn btn-line" href="/#kalkulator">Policz</a>
+</div>
+
+<script>
+if (/[?&]sprawdz\b/.test(location.search)) document.documentElement.classList.add('review');
+</script>
+</body>
+</html>
