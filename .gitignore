@@ -1,0 +1,7 @@
+.env*
+*.log
+node_modules/
+dossier/
+TODO_DANE.md
+qa/
+.DS_Store
