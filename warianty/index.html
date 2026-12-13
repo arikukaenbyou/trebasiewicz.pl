@@ -1,19 +1,37 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>Warianty strony — Trębasiewicz</title>
-<style>body{margin:0;font:18px/1.5 system-ui,sans-serif;background:#F1F4EF;color:#13261A}main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
-img{max-width:100%;height:auto}h1{font-size:28px;margin:18px 0 6px}ol{list-style:none;padding:0;display:grid;gap:12px}
-a{display:grid;gap:4px;padding:16px 18px;background:#fff;border-radius:12px;text-decoration:none;color:inherit;border:1px solid rgba(0,0,0,.1)}
-a b{font-size:20px;color:#1E6B37}span{color:#3B4F41}</style></head>
-<body><main><img src="/media/logo-full.png" alt="Trębasiewicz — wapno kredowe" width="1659" height="226">
-<h1>Która wersja strony podoba się najbardziej?</h1><p>Treść we wszystkich jest taka sama, różni się tylko wygląd. Na dole każdej strony są strzałki do przechodzenia między wariantami.</p>
-<ol><li><a href="/warianty/01.html"><b>1. Klasyczny</b><span>Obecny wygląd, tylko nowe logo w nagłówku.</span></a></li>
-<li><a href="/warianty/02.html"><b>2. Leśna zieleń</b><span>Kolory wzięte z logo: ciemna zieleń w ciemnych sekcjach, biały nagłówek.</span></a></li>
-<li><a href="/warianty/03.html"><b>3. Biała kreda</b><span>Jasny i czysty jak kreda, bez linii między sekcjami.</span></a></li>
-<li><a href="/warianty/04.html"><b>4. Pole zboża</b><span>Ciepłe tła w kolorze słomy, zieleń tylko na przyciskach.</span></a></li>
-<li><a href="/warianty/05.html"><b>5. Szeryfowy</b><span>Nagłówki krojem szeryfowym na białym tle, spokojny i solidny charakter.</span></a></li>
-<li><a href="/warianty/06.html"><b>6. Duży kontrast</b><span>Największa czytelność: większe litery, czarny tekst na białym, mocne przyciski.</span></a></li>
-<li><a href="/warianty/07.html"><b>7. Zielony nagłówek</b><span>Kolor marki zajmuje cały nagłówek i pasek pod zdjęciem.</span></a></li>
-<li><a href="/warianty/08.html"><b>8. Zdjęcie bez przyciemnienia</b><span>Zdjęcie pola w pełnych kolorach, tekst pod nim na jednolitym tle.</span></a></li>
-<li><a href="/warianty/09.html"><b>9. Rzemieślniczy</b><span>Ostre rogi i grube linie jak etykieta na worku.</span></a></li>
-<li><a href="/warianty/10.html"><b>10. Logo na pierwszym planie</b><span>Duże logo na pasie nad zdjęciem pola.</span></a></li></ol></main></body></html>
+<style>
+:root{--bg:#F1F4EF;--card:#FFFFFF;--ink:#13261A;--ink2:#3B4F41;--accent:#1E6B37;--line:rgba(19,38,26,.16);--focus:#C77A00;}
+@media (prefers-color-scheme:dark){:root{--bg:#121513;--card:#1B201D;--ink:#F1F3EE;--ink2:#C2CAC4;--accent:#4CC27E;--line:rgba(241,243,238,.18);--focus:#F0A63A;}}
+*,*::before,*::after{box-sizing:border-box;}
+body{margin:0;font:18px/1.55 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px;}
+.logo-d{display:none;}
+@media (prefers-color-scheme:dark){.logo-l{display:none;}.logo-d{display:block;}}
+img{max-width:100%;height:auto;display:block;}
+h1{font-size:clamp(26px,5vw,32px);line-height:1.2;margin:20px 0 8px;}
+p{max-width:65ch;color:var(--ink2);margin:0 0 24px;}
+ol{list-style:none;padding:0;margin:0;display:grid;gap:12px;}
+a{display:grid;gap:4px;padding:16px 18px;background:var(--card);border-radius:8px;text-decoration:none;color:inherit;border:1px solid var(--line);transition:border-color .15s ease;}
+a:hover{border-color:var(--ink);}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:3px;}
+a b{font-size:19px;color:var(--accent);}
+span{color:var(--ink2);font-size:16px;}
+</style></head>
+<body><main>
+<img class="logo-l" src="/media/logo-full.png" alt="Trębasiewicz — wapno kredowe" width="1659" height="226">
+<img class="logo-d" src="/media/logo-full-dark.png" alt="Trębasiewicz — wapno kredowe" width="1659" height="226">
+<h1>Która wersja strony podoba się najbardziej?</h1>
+<p>Treść we wszystkich jest taka sama, różni się układ i wygląd. Na samej górze każdej strony jest pasek ze strzałkami do przechodzenia między wariantami.</p>
+<ol><li><a href="/warianty/01.html"><b>1. Klasyczny</b><span>Jasny wapień i pełne zdjęcie pola z lekkim przyciemnieniem tylko pod tekstem.</span></a></li>
+<li><a href="/warianty/02.html"><b>2. Leśna zieleń</b><span>Układ 50/50: ciemna zieleń z logo pod tekstem po lewej, po prawej czyste zdjęcie pola.</span></a></li>
+<li><a href="/warianty/03.html"><b>3. Biała kreda</b><span>Jasny hero na białym tle u góry, poniżej wykadrowane zdjęcie w pełnych kolorach i brak linii między sekcjami.</span></a></li>
+<li><a href="/warianty/04.html"><b>4. Pole zboża</b><span>Ciepłe tła w kolorze słomy, pełne zdjęcie pola w tle i czytelna jasna karta z ofertą.</span></a></li>
+<li><a href="/warianty/05.html"><b>5. Szeryfowy</b><span>Klasyczne nagłówki szeryfowe, układ dwukolumnowy ze zdjęciem po lewej i tekstem na jasnym tle po prawej.</span></a></li>
+<li><a href="/warianty/06.html"><b>6. Duży kontrast</b><span>Największa czytelność w słońcu: większe litery, wysoki kontrast, tekst nad czystym zdjęciem.</span></a></li>
+<li><a href="/warianty/07.html"><b>7. Zielony nagłówek</b><span>Ciemna zieleń marki zajmuje cały nagłówek i dolny pas z ofertą pod pełnym zdjęciem.</span></a></li>
+<li><a href="/warianty/08.html"><b>8. Zdjęcie bez przyciemnienia</b><span>Zdjęcie pola na pełną szerokość w naturalnych kolorach, pod nim ciemna belka z ofertą.</span></a></li>
+<li><a href="/warianty/09.html"><b>9. Rzemieślniczy</b><span>Ostre rogi, mocne linie jak etykieta na worku i zdjęcie w grubej ramie obok tekstu.</span></a></li>
+<li><a href="/warianty/10.html"><b>10. Logo na pierwszym planie</b><span>Duże logo firmy w otwierającym pasie nad zdjęciem pola i wyśrodkowanym tytułem.</span></a></li></ol>
+</main></body></html>
