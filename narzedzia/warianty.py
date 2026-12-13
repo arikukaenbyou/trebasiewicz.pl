@@ -10,72 +10,79 @@ OUT = ROOT / "warianty"; OUT.mkdir(exist_ok=True)
 
 SERIF = 'Charter,"Bitstream Charter","Iowan Old Style","Palatino Linotype",Georgia,serif'
 
+L = 'html[data-theme="light"]'
+D = 'html[data-theme="dark"]'
 V = [
- ("Klasyczny", "light", "Obecny wygląd, tylko nowe logo w nagłówku.", ""),
- ("Leśna zieleń", "light", "Kolory wzięte z logo: ciemna zieleń w nagłówku i ciemnych sekcjach.", """
-html[data-theme]{--stone:#F1F4EF;--paper:#FFFFFF;--slab:#163A24;--on-slab:#F3F7F2;--on-slab-2:#CFE0D3;--go:#1E6B37;--go-hover:#16552B;--ink:#13261A;--ink-2:#3B4F41;}
-.top{background:#fff;}
-.hero-scrim{background:linear-gradient(180deg,rgba(14,40,24,.55),rgba(14,40,24,.82)) !important;}
-.kicker{color:#2E7D46;}
+ ("Klasyczny", "Obecny wygląd, tylko nowe logo w nagłówku.", ""),
+ ("Leśna zieleń", "Kolory wzięte z logo: ciemna zieleń w ciemnych sekcjach, biały nagłówek.", f"""
+{L}{{--stone:#F1F4EF;--paper:#FFFFFF;--slab:#163A24;--on-slab:#F3F7F2;--on-slab-2:#CFE0D3;--go:#1E6B37;--go-hover:#16552B;--ink:#13261A;--ink-2:#3B4F41;}}
+{L} .top{{background:#fff;}}
+{D}{{--slab:#0E2416;--go:#4CC27E;}}
 """),
- ("Biała kreda", "light", "Jasny, czysty, dużo bieli jak kreda; delikatne szarości.", """
-html[data-theme]{--stone:#FFFFFF;--paper:#F6F7F5;--line:rgba(0,0,0,.08);--slab:#2B302D;--go:#2E7D32;--go-hover:#256A29;}
-.sec{border-top:0;}
-.hero-scrim{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.62)) !important;}
-.top{background:rgba(255,255,255,.96);backdrop-filter:blur(6px);}
+ ("Biała kreda", "Jasny i czysty jak kreda, bez linii między sekcjami.", f"""
+{L}{{--stone:#FFFFFF;--paper:#F5F6F4;--line:rgba(0,0,0,.09);--slab:#2B302D;--go:#2E7D32;--go-hover:#256A29;}}
+.sec{{border-top:0;}}
 """),
- ("Pole zboża", "light", "Ciepłe, kremowe tła i złote akcenty jak dojrzałe zboże.", """
-html[data-theme]{--stone:#F7F2E6;--paper:#FFFCF5;--line:rgba(60,45,10,.14);--line-2:rgba(60,45,10,.3);--ink:#1F1A10;--ink-2:#4F4632;--slab:#2A3B22;--go:#2F6B2F;--go-hover:#245624;--focus:#B8860B;}
-.kicker,.hero-kicker{color:#9A6B12 !important;}
-.hero-kicker{color:#F2D38A !important;}
-.top{background:#FFFCF5;}
+ ("Pole zboża", "Ciepłe tła w kolorze słomy, zieleń tylko na przyciskach.", f"""
+{L}{{--stone:#F6F1E3;--paper:#FFFCF4;--line:rgba(60,45,10,.14);--line-2:rgba(60,45,10,.3);--ink:#1F1A10;--ink-2:#4A412C;--slab:#2A3B22;--go:#2F6B2F;--go-hover:#245624;}}
+{L} .top{{background:#FFFCF4;}}
+{D}{{--stone:#17140D;--paper:#211D14;--slab:#0E0C07;}}
 """),
- ("Szeryfowy, z tradycją", "light", "Nagłówki krojem szeryfowym, kremowe tło, spokojny i solidny charakter.", f"""
-html[data-theme]{{--stone:#F5F3EC;--paper:#FFFFFF;--slab:#1C2E22;--go:#1F5F35;--go-hover:#174A29;--ink:#1A1D1A;}}
+ ("Szeryfowy", "Nagłówki krojem szeryfowym na białym tle, spokojny i solidny charakter.", f"""
+{L}{{--stone:#FFFFFF;--paper:#F4F6F3;--slab:#1C2E22;--go:#1F5F35;--go-hover:#174A29;--ink:#1A1D1A;}}
 h1,h2,h3{{font-family:{SERIF};font-weight:700;letter-spacing:-.01em;}}
-.kicker{{letter-spacing:.12em;}}
 """),
- ("Duży kontrast", "light", "Największa czytelność: większe litery, czarny tekst na białym, mocne przyciski.", """
-html[data-theme]{--text:20px;--stone:#FFFFFF;--paper:#F3F3F3;--ink:#000;--ink-2:#222;--line:rgba(0,0,0,.25);--line-2:rgba(0,0,0,.55);--go:#006B2E;--go-hover:#00531F;}
-h1{font-size:clamp(40px,10vw,64px);}
-.btn{min-height:58px;font-size:19px;border-width:2px;}
-.sec-head p{font-size:21px;}
+ ("Duży kontrast", "Największa czytelność: większe litery, czarny tekst na białym, mocne przyciski.", f"""
+html[data-theme]{{--text:20px;}}
+{L}{{--stone:#FFFFFF;--paper:#F2F2F2;--ink:#000;--ink-2:#1E1E1E;--line:rgba(0,0,0,.25);--line-2:rgba(0,0,0,.55);--go:#006B2E;--go-hover:#00531F;}}
+{D}{{--stone:#000;--paper:#111;--ink:#fff;--ink-2:#E6E6E6;--line:rgba(255,255,255,.3);--line-2:rgba(255,255,255,.6);}}
+h1{{font-size:clamp(40px,10vw,64px);}}
+.btn{{min-height:58px;font-size:19px;border-width:2px;}}
 """),
- ("Ciemny", "dark", "Ciemne tło, jasny tekst, logo na jasnej plakietce.", """
-html[data-theme]{--stone:#101512;--paper:#18201B;--slab:#070A08;--go:#45C77A;--go-hover:#62D490;--on-go:#062010;}
+ ("Zielony nagłówek", "Kolor marki zajmuje cały nagłówek i pasek pod zdjęciem.", f"""
+{L}{{--stone:#F3F5F1;--paper:#FFFFFF;--go:#1E6B37;--go-hover:#16552B;}}
+.top{{background:#163A24;border-bottom:0;color:#F3F7F2;}}
+.top .nav a{{color:#F3F7F2;}}
+.top .theme-btn{{color:#F3F7F2;border-color:rgba(243,247,242,.45);}}
+.top .btn-go{{background:#F3F7F2;color:#163A24;}}
+.brand .logo-l{{display:none !important;}} .brand .logo-d{{display:block !important;}}
+.hero{{border-bottom:10px solid #2E7D46;}}
 """),
- ("Miękki, przyjazny", "light", "Zaokrąglone karty i przyciski, miętowe tła, delikatne cienie.", """
-html[data-theme]{--r-s:999px;--r-m:24px;--stone:#EEF6F0;--paper:#FFFFFF;--line:rgba(20,60,35,.10);--go:#23803F;--go-hover:#1B6A33;}
-.sec-alt,.photo-card,.calc-card,.calc-in,.calc-out{box-shadow:0 6px 24px rgba(20,60,35,.08);}
-.photo-card,figure{border-radius:24px;overflow:hidden;}
-.top{background:#fff;border-bottom:0;box-shadow:0 2px 12px rgba(0,0,0,.05);}
+ ("Zdjęcie bez przyciemnienia", "Zdjęcie pola w pełnych kolorach, tekst pod nim na jednolitym tle.", f"""
+.hero{{display:flex;flex-direction:column;min-height:0 !important;}}
+.hero-media{{position:relative !important;inset:auto !important;z-index:0 !important;height:clamp(220px,42vw,460px);}}
+.hero-scrim{{display:none !important;}}
+.hero-body{{padding-top:28px !important;background:var(--slab);}}
 """),
- ("Rzemieślniczy", "light", "Ostre rogi, grube linie i wersaliki, jak etykieta na worku.", f"""
-html[data-theme]{{--r-s:0;--r-m:0;--stone:#F2F0EA;--paper:#FBFAF6;--line:rgba(20,30,20,.6);--line-2:#1B2A1E;--go:#1F4D2B;--go-hover:#163A20;--ink:#111;}}
-.sec{{border-top:3px solid #1B2A1E;}}
-h2{{text-transform:uppercase;letter-spacing:.02em;font-family:{SERIF};}}
-.btn{{text-transform:uppercase;letter-spacing:.06em;font-size:16px;}}
-.top{{border-bottom:3px solid #1B2A1E;}}
+ ("Rzemieślniczy", "Ostre rogi i grube linie jak etykieta na worku.", f"""
+html[data-theme]{{--r-s:0;--r-m:0;}}
+{L}{{--stone:#F2F0EA;--paper:#FBFAF6;--line:rgba(20,30,20,.6);--line-2:#1B2A1E;--go:#1F4D2B;--go-hover:#163A20;--ink:#111;}}
+.sec{{border-top:3px solid var(--line-2);}}
+.top{{border-bottom:3px solid var(--line-2);}}
+.btn{{letter-spacing:.02em;}}
 """),
- ("Logo na pierwszym planie", "light", "Duże logo na białym pasie nad zdjęciem; zdjęcie pola niżej, jaśniejsze.", """
-html[data-theme]{--stone:#F4F6F3;--paper:#FFFFFF;--go:#1E6B37;--go-hover:#16552B;}
-.logo-band{display:block !important;background:#fff;padding:28px 20px 22px;text-align:center;border-bottom:1px solid var(--line);}
-.logo-band img{max-width:min(720px,92vw);height:auto;margin:0 auto;}
-.top .brand img{display:none;}
-.top .brand::after{content:"Trębasiewicz";font-weight:800;font-size:19px;}
-.hero-scrim{background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.6)) !important;}
+ ("Logo na pierwszym planie", "Duże logo na pasie nad zdjęciem pola.", f"""
+{L}{{--stone:#F4F6F3;--paper:#FFFFFF;--go:#1E6B37;--go-hover:#16552B;}}
+.logo-band{{display:block !important;background:var(--paper);padding:28px 20px 22px;text-align:center;border-bottom:1px solid var(--line);}}
+.logo-band img{{max-width:min(720px,92vw);height:auto;margin:0 auto;}}
+.top .brand img{{display:none !important;}}
+.top .brand::after{{content:"Trębasiewicz";font-weight:800;font-size:19px;}}
 """),
 ]
 
 BASE_CSS = """
-.brand img{height:38px;width:auto;display:block;}
+html[data-theme]{--r-m:8px;}
+.brand img{height:38px;width:auto;}
 .nav a{white-space:nowrap;}
-@media (max-width:420px){.brand img{height:34px;max-width:62vw;object-fit:contain;}}
-html[data-theme="dark"] .brand img,html[data-theme="dark"] .logo-band img{background:#fff;border-radius:8px;padding:4px 10px;}
+@media (max-width:420px){.brand img{height:32px;max-width:58vw;object-fit:contain;}}
+.logo-d{display:none;}
+html[data-theme="dark"] .logo-l{display:none;} html[data-theme="dark"] .logo-d{display:block;}
+html[data-theme="dark"] .logo-band .logo-d{display:inline-block;}
 .logo-band{display:none;}
+.kicker,.hero-kicker{display:none;}
 .wariant-bar{position:fixed;left:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:200;display:flex;gap:6px;align-items:center;
-  background:#111;color:#fff;font:600 15px/1.2 system-ui,sans-serif;padding:8px 10px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.3);}
-.wariant-bar a{color:#fff;text-decoration:none;padding:8px 10px;border-radius:8px;background:#2a2a2a;min-width:40px;text-align:center;}
+  background:#111;color:#fff;font:600 15px/1.2 system-ui,sans-serif;padding:6px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.3);}
+.wariant-bar a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:6px;background:#2a2a2a;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;}
 @media (min-width:900px){.wariant-bar{bottom:16px;}}
 """
 
@@ -85,15 +92,14 @@ def rel(s):
     s = s.replace('href="polityka-prywatnosci.html"', 'href="/polityka-prywatnosci.html"')
     return s
 
-def build(i, name, theme, desc, css):
+def build(i, name, desc, css):
     s = rel(SRC)
-    s = re.sub(r'<html([^>]*)>', lambda m: '<html' + re.sub(r'\sdata-theme="[^"]*"', '', m.group(1)) + f' data-theme="{theme}">', s, count=1)
     s = s.replace('</title>', f' — wariant {i}</title>', 1) if '</title>' in s else s
     s = s.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
     # logo w nagłówku zamiast SVG + napisu
     s = re.sub(r'(<a class="brand"[^>]*>)\s*<svg.*?</svg>\s*<span class="brand-name">Trębasiewicz</span>',
-               r'\1<img src="/media/logo-full.png" alt="Trębasiewicz — wapno kredowe" width="1659" height="226">', s, count=1, flags=re.S)
-    s = s.replace('<main>', '<div class="logo-band"><img src="/media/logo-full.png" alt="" width="1659" height="226"></div>\n<main>', 1)
+               r'\1<img class="logo-l" src="/media/logo-full.png" alt="Trębasiewicz, wapno kredowe" width="1659" height="226"><img class="logo-d" src="/media/logo-full-dark.png" alt="Trębasiewicz, wapno kredowe" width="1659" height="226">', s, count=1, flags=re.S)
+    s = s.replace('<main>', '<div class="logo-band"><img class="logo-l" src="/media/logo-full.png" alt="" width="1659" height="226"><img class="logo-d" src="/media/logo-full-dark.png" alt="" width="1659" height="226"></div>\n<main>', 1)
     s = s.replace('</head>', f'<style id="wariant">{BASE_CSS}{css}</style>\n</head>', 1)
     prev, nxt = (i - 2) % len(V) + 1, i % len(V) + 1
     bar = (f'<nav class="wariant-bar" aria-label="Warianty"><a href="/warianty/{prev:02d}.html" aria-label="Poprzedni">‹</a>'
@@ -101,11 +107,11 @@ def build(i, name, theme, desc, css):
     s = s.replace('</body>', bar + '\n</body>', 1)
     (OUT / f"{i:02d}.html").write_text(s)
 
-for i, (name, theme, desc, css) in enumerate(V, 1):
-    build(i, name, theme, desc, css)
+for i, (name, desc, css) in enumerate(V, 1):
+    build(i, name, desc, css)
 
 items = "\n".join(f'<li><a href="/warianty/{i:02d}.html"><b>{i}. {html.escape(n)}</b><span>{html.escape(d)}</span></a></li>'
-                  for i, (n, t, d, c) in enumerate(V, 1))
+                  for i, (n, d, c) in enumerate(V, 1))
 (OUT / "index.html").write_text(f"""<!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>Warianty strony — Trębasiewicz</title>
