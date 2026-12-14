@@ -44,6 +44,16 @@ Te same liczby są wpisane na stronie `zbiorka/index.html` (sekcja warunków). Z
 
 Najmniejszy udział liczy się sam: wolne big-bagi podzielone przez wolne rozładunki, zaokrąglone w górę. Dzięki temu auto zawsze da się zapełnić. Przy pustym aucie to 41 / 8, czyli co najmniej 6 big-bagów.
 
+## Skrzynka dla panelu ariku.pl/wapno (opcjonalnie)
+
+Panel rodziny może pobierać zgłoszenia bez danych osobowych: id, datę, miejscowość, liczbę big-bagów i ton, status oraz stan aut i liczbę nowych zapytań firm. Nie dostaje imion, telefonów, e-maili, kodów pocztowych, uwag ani tokenów.
+
+1. W edytorze Apps Script: **Ustawienia projektu** (koło zębate) → **Właściwości skryptu** → **Dodaj właściwość**: nazwa `SKRZYNKA_SEKRET`, wartość: losowy ciąg co najmniej 32 znaków (np. `openssl rand -hex 32`). Ten sam sekret trafia do OpenBao dla panelu.
+2. Nowe wdrożenie nie jest potrzebne, jeśli kod z operacją `skrzynka` był już wdrożony. Po zmianie kodu: **Wdróż → Zarządzaj wdrożeniami → Edytuj → Nowa wersja**.
+3. Zapytanie: `POST` na adres `/exec`, treść `{"a":"skrzynka","sekret":"…","od":"2026-12-01T00:00:00Z"}` (`od` jest opcjonalne). Sekret idzie w treści, bo Apps Script nie widzi nagłówków żądania, a parametry adresu trafiają do logów.
+
+Bez ustawionego sekretu (albo z krótszym niż 32 znaki) skrzynka odpowiada „Brak dostępu.”. Sekretu nie wpisujemy do `Code.gs`, bo ten plik jest w publicznym repozytorium.
+
 ## Ograniczenia
 
 - Konto Gmail wysyła do 100 e-maili dziennie. Jedno zgłoszenie to 2 maile, potwierdzenie to 1. Wystarczy na ok. 30 zgłoszeń dziennie.

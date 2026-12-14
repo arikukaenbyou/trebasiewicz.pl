@@ -81,6 +81,7 @@ function doPost(e) {
       case 'potwierdz': return json_(zZamkiem_(function () { return potwierdz(p.t); }));
       case 'wycofaj': return json_(zZamkiem_(function () { return wycofaj(p.t); }));
       case 'firma': return json_(zZamkiem_(function () { return firma(p); }));
+      case 'skrzynka': return json_(skrzynka(p));
       default: return json_({ok: false, blad: 'Nieznana operacja.'});
     }
   } catch (err) {
@@ -289,6 +290,44 @@ function firma(p) {
       return '<tr><td>' + k + '</td><td><b>' + esc_(o[k]) + '</b></td></tr>';
     }).join('') + '</table><p>Obiecaliśmy oddzwonić najpóźniej następnego dnia roboczego.</p>');
   return {ok: true};
+}
+
+/* ============ skrzynka dla panelu ariku.pl/wapno ============ */
+/* Tylko POST {a:'skrzynka', sekret:'…', od:'2026-12-01T00:00:00Z' (opcjonalnie)}.
+ * Apps Script nie daje dostępu do nagłówków żądania, a parametr GET trafia do logów, więc sekret idzie w treści.
+ * Sekret: Ustawienia projektu → Właściwości skryptu → SKRZYNKA_SEKRET (min. 32 znaki). Nie wpisujemy go do kodu,
+ * bo ten plik leży w publicznym repozytorium. Bez ustawionego sekretu operacja jest wyłączona.
+ * Zwraca zgłoszenia bez danych osobowych: bez imienia, gospodarstwa, telefonu, e-maila, kodu, uwag i tokenu. */
+function skrzynka(p) {
+  // Bez blokady po nieudanych próbach: obcy mógłby nią celowo odciąć panel, a sekretu z 32+ znaków i tak nie zgadnie.
+  var wzor = PropertiesService.getScriptProperties().getProperty('SKRZYNKA_SEKRET') || '';
+  if (wzor.length < 32 || !rowne_(String(p.sekret || ''), wzor)) return {ok: false, blad: 'Brak dostępu.'};
+  var od = p.od ? new Date(p.od).getTime() : 0;
+  if (isNaN(od)) od = 0;
+  // Tekst zostaje z apostrofem z tekst_() przed =+-@, żeby nie stał się formułą przy eksporcie do arkusza lub CSV.
+  var txt = function (v) { return String(v); };
+  var iso = function (d) { var t = new Date(d); return isNaN(t.getTime()) ? '' : t.toISOString(); };
+  var zgl = wiersze_('Zgloszenia');
+  var zgloszenia = zgl.filter(function (z) { return new Date(z.utworzono).getTime() >= od; }).map(function (z) {
+    var bb = Number(z.bb) || 0;
+    return {id: z.id, auto_id: z.auto_id, data: iso(z.utworzono), rola: z.rola, miejscowosc: txt(z.miejscowosc),
+            bb: bb, tony: Math.round(bb * KONF.BB_T * 10) / 10, status: z.status,
+            potwierdzono_email: iso(z.potwierdzono_email), potwierdzono_tel: iso(z.potwierdzono_tel)};
+  });
+  var auta = wiersze_('Auta').map(function (a) {
+    var s = stan_(a.id, zgl);
+    return {id: a.id, data: iso(a.utworzono), okolica: txt(a.okolica), miesiac: String(a.miesiac), status: a.status,
+            bb: s.bb, tony: Math.round(s.bb * KONF.BB_T * 10) / 10, gospodarstwa: s.gosp};
+  });
+  var firmyNowe = wiersze_('Firmy').filter(function (f) { return f.status === 'nowe' || f.status === ''; }).length;
+  return {ok: true, czas: new Date().toISOString(), auto_bb: KONF.AUTO_BB, bb_t: KONF.BB_T,
+          zgloszenia: zgloszenia, auta: auta, firmy_nowe: firmyNowe};
+}
+/* Porównanie bez wczesnego wyjścia, żeby czas odpowiedzi nie zdradzał sekretu. */
+function rowne_(a, b) {
+  var r = a.length ^ b.length;
+  for (var i = 0; i < b.length; i++) r |= (a.charCodeAt(i) || 0) ^ b.charCodeAt(i);
+  return r === 0;
 }
 
 /* ============ poczta ============ */
