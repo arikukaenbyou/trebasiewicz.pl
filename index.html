@@ -298,6 +298,14 @@ input[type=range]::-moz-range-thumb{width:26px; height:26px; border-radius:50%; 
 @media (min-width:800px){
   .b2b-grid{grid-template-columns:1fr 1fr; column-gap:48px;}
 }
+/* ---------- mniej niż 25 t ---------- */
+.small-grid{display:grid; gap:0; border-top:1px solid var(--line-2);}
+.small-item{padding:24px 0; border-bottom:1px solid var(--line); display:grid; gap:12px; align-content:start;}
+.small-item p{margin:0; color:var(--ink-2); font-size:17px;}
+.small-item p b{color:var(--ink);}
+.small-item .btn{justify-self:start;}
+@media (min-width:800px){ .small-grid{grid-template-columns:1fr 1fr; column-gap:48px; border-top:0;} .small-item{border-bottom:0; border-top:2px solid var(--line-2);} }
+.hero-where a{color:inherit;}
 .b2b-bar{margin-top:28px; padding-top:22px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;}
 .b2b-bar p{margin:0; font-size:17px; color:var(--ink-2);}
 
@@ -463,11 +471,11 @@ td{font-weight:700;}
     </a>
     <nav class="nav" aria-label="Sekcje strony">
       <a href="#kalkulator">Kalkulator</a>
-      <a href="#gospodarstwa">Gospodarstwa</a>
+      <a href="/zbiorka/">Wspólne auto</a>
+      <a href="#odbior">Odbiór z zakładu</a>
+      <a href="/dla-firm/">Dla firm</a>
       <a href="#parametry">Parametry</a>
       <a href="#dostawa">Dostawa</a>
-      <a href="#o-nas">O nas</a>
-      <a href="#pytania">Pytania</a>
     </nav>
     <button class="theme-btn" type="button" id="themeBtn" aria-label="Tryb ciemny" aria-pressed="false" title="Przełącz jasny / ciemny">
       <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
@@ -504,7 +512,7 @@ td{font-weight:700;}
       </a>
       <a class="btn btn-line" href="#kalkulator">Policz koszt dowozu</a>
     </div>
-    <p class="hero-where num">Powiat koniński · dostawy po 25 t · Pn–pt 7:00–15:00, sob 7:00–14:00.</p>
+    <p class="hero-where num">Powiat koniński · pełne auto 25 t, <a href="/zbiorka/">wspólne auto z sąsiadami</a> albo <a href="#odbior">odbiór od 1 big-baga</a> · Pn–pt 7:00–15:00, sob 7:00–14:00.</p>
   </div>
 </section>
 
@@ -607,6 +615,28 @@ td{font-weight:700;}
   </div>
 </section>
 
+<!-- 3a. MNIEJ NIŻ 25 TON -->
+<section class="sec" id="odbior" aria-labelledby="h-small">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-small">Mniej niż 25 ton?</h2>
+      <p>Pełne auto jest najtańsze, ale nie trzeba go brać samemu.</p>
+    </div>
+    <div class="small-grid">
+      <div class="small-item">
+        <h3>Wspólne auto z sąsiadami</h3>
+        <p>Kilka gospodarstw zbiera się na jedno auto przez stronę. Każdy bierze tyle big-bagów, ile potrzebuje, i płaci jak za pełne auto z dowozem. Auto wyjeżdża, gdy wszyscy potwierdzą udział.</p>
+        <a class="btn btn-line" href="/zbiorka/">Zobacz auta, które się zbierają</a>
+      </div>
+      <div class="small-item" data-confirm="cena LOCO za big-bag i warunki odbioru">
+        <h3>Odbiór własny z zakładu</h3>
+        <p>Od 1 big-baga (600 kg). Ładujemy na Pana przyczepę ładowarką w Golinie-Kolonii. Cena: <b class="num"><span id="bbCena">220</span> zł netto za big-bag</b> (ok. <span class="num" id="locoT">367</span> zł/t). Przy kilku big-bagach taniej, proszę zapytać. Prosimy zadzwonić dzień wcześniej.</p>
+        <a class="btn btn-line num" href="tel:+48575377793">Umów odbiór: 575 377 793</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 4. DLA DUŻYCH GOSPODARSTW (B2B) -->
 <section class="sec sec-alt" id="gospodarstwa" aria-labelledby="h-b2b">
   <div class="wrap">
@@ -636,9 +666,9 @@ td{font-weight:700;}
         <p>Do każdej dostawy dołączamy świadectwo badań PCBC z aktualnej partii, potrzebne do dokumentacji i kontroli.</p>
       </div>
 
-      <div class="b2b-item" data-confirm="dzielenie auta">
+      <div class="b2b-item">
         <h3>Podział auta z sąsiadem</h3>
-        <p>Gdy końcówka zamówienia nie zapełnia ostatniego składu, można podzielić auto z sąsiednim gospodarstwem po drodze.</p>
+        <p>Gdy końcówka zamówienia nie zapełnia ostatniego składu, wolne miejsce może wziąć sąsiad. Wystarczy wysłać mu link do <a href="/zbiorka/">wspólnego auta</a>.</p>
       </div>
 
       <div class="b2b-item" data-confirm="warunki handlowe przy większych ilościach">
@@ -650,6 +680,10 @@ td{font-weight:700;}
     <div class="b2b-bar">
       <p>Planuje Pan wapnowanie większego areału? Proszę podać łączny tonaż i orientacyjny miesiąc — przygotujemy harmonogram.</p>
       <a class="btn btn-line num" href="tel:+48575377793">Ustal harmonogram: 575 377 793</a>
+    </div>
+    <div class="b2b-bar">
+      <p>Prowadzi Pan skład nawozowy albo rozsiewa wapno usługowo? Mamy ceny hurtowe i dostawy prosto do Pana klientów.</p>
+      <a class="btn btn-line" href="/dla-firm/">Oferta dla firm</a>
     </div>
   </div>
 </section>
@@ -757,10 +791,10 @@ td{font-weight:700;}
       <p>Wszystko, co warto wiedzieć przed zamówieniem.</p>
     </div>
     <dl class="terms">
-      <div class="term" data-confirm="24 czy 25 t?"><dt>Najmniejsza dostawa</dt><dd>Pełne auto, 25 ton.</dd></div>
+      <div class="term" data-confirm="24 czy 25 t?"><dt>Dostawa autem</dt><dd>Pełne auto, 25 ton, albo <a href="/zbiorka/">wspólne auto z sąsiadami</a>.</dd></div>
       <div class="term"><dt>Transport w cenie</dt><dd>Do 100 km od zakładu w Golinie-Kolonii.</dd></div>
       <div class="term" data-confirm="stawka za km"><dt>Powyżej 100 km</dt><dd>Dopłata za kilometr — kalkulator liczy ją automatycznie.</dd></div>
-      <div class="term" data-confirm="dzielenie auta"><dt>Wspólne auto z sąsiadem</dt><dd>Jeden skład można podzielić między dwa gospodarstwa w pobliżu.</dd></div>
+      <div class="term" data-confirm="limit rozładunków"><dt>Odbiór własny</dt><dd>Z zakładu w Golinie-Kolonii, od 1 big-baga. <a href="#odbior">Cena i warunki</a>.</dd></div>
       <div class="term" data-confirm="wymagania rozładunku"><dt>Rozładunek</dt><dd>Potrzebna ładowarka lub wózek do big-bagów.</dd></div>
       <div class="term"><dt>Dokumenty</dt><dd>Świadectwo badań z partii przy każdej dostawie. Na życzenie wysyłamy je wcześniej.</dd></div>
     </dl>
@@ -851,7 +885,7 @@ td{font-weight:700;}
     <div class="about-grid">
       <div class="about-copy">
         <p data-confirm="własne złoże i szczegóły produkcji">Jesteśmy rodzinnym zakładem w Golinie-Kolonii w powiecie konińskim. Korzystamy z własnego złoża kredy — suszenie, granulacja i pakowanie w big-bagi odbywają się u nas na miejscu.</p>
-        <p>Sprzedajemy bezpośrednio rolnikom, bez pośredników i składów handlowych. Telefon odbiera rodzina — z tą samą osobą ustala Pan dawkę, wycenę i termin wyjazdu auta na pole.</p>
+        <p>Rolnikom sprzedajemy bezpośrednio, bez pośredników. Składom nawozowym i firmom usługowym — <a href="/dla-firm/">hurtowo</a>. Telefon odbiera rodzina — z tą samą osobą ustala Pan dawkę, wycenę i termin wyjazdu auta na pole.</p>
       </div>
       <dl class="about-facts">
         <div class="about-fact">
@@ -864,7 +898,7 @@ td{font-weight:700;}
         </div>
         <div class="about-fact">
           <dt>Model sprzedaży</dt>
-          <dd>Bezpośrednio z zakładu, bez pośredników</dd>
+          <dd>Rolnikom bezpośrednio z zakładu, firmom hurtowo</dd>
         </div>
         <div class="about-fact">
           <dt>Obsługa zamówienia</dt>
@@ -918,7 +952,7 @@ td{font-weight:700;}
       </details>
       <details>
         <summary>Mam mniej niż 25 ton. Co wtedy?</summary>
-        <p>Najtaniej wychodzi pełne auto. Resztę może wziąć sąsiad — dzielimy skład między dwa gospodarstwa w pobliżu. Kalkulator pokazuje, ile ton zostaje wolnych.</p>
+        <p>Są dwie drogi. <a href="/zbiorka/">Wspólne auto</a>: kilka gospodarstw z okolicy zbiera się na jedno auto, każdy płaci za swoją część jak za pełne auto z dowozem. Albo <a href="#odbior">odbiór własny z zakładu</a> od jednego big-baga.</p>
       </details>
       <details>
         <summary>Czy dostanę dokumenty do kontroli i dopłat?</summary>
@@ -971,6 +1005,8 @@ td{font-weight:700;}
       </div>
     </div>
     <div class="foot-bar">
+      <a href="/zbiorka/">Wspólne auto</a>
+      <a href="/dla-firm/">Dla firm</a>
       <a href="polityka-prywatnosci.html">Polityka prywatności</a>
       <a href="https://www.google.com/maps/search/?api=1&amp;query=Wapno+granulowane+kredowe+Tomasz+Tr%C4%99basiewicz" target="_blank" rel="noopener">Opinie w Google</a>
       <span class="foot-meta">Strona nie używa plików cookies ani śledzenia.</span>
@@ -1016,10 +1052,14 @@ td{font-weight:700;}
     STREFA:      100,   // km
     AUTO:        25,    // t
     HURTOWNIA:   435,   // zł/t z dowozem — punkt odniesienia (przypis 3)
-    TEL:         '+48575377793'
+    TEL:         '+48575377793',
+    BB_T:        0.6,   // t w big-bagu
+    BB_ODBIOR:   220    // zł netto za 1 big-bag przy odbiorze własnym (rynek 210–230, analiza 14.12) — DO POTWIERDZENIA
   };
 
   var $ = function(id){ return document.getElementById(id); };
+  (function(){ var b = $('bbCena'), l = $('locoT');
+    if (b) b.textContent = CFG.BB_ODBIOR; if (l) l.textContent = Math.round(CFG.BB_ODBIOR / CFG.BB_T); })();
   var haIn = $('ha'), km = $('km'), err = $('haErr'), out = document.querySelector('.calc-out');
   /* Grupowanie zawsze (pl-PL domyślnie nie grupuje 4 cyfr: „2250” obok „19 500”). */
   function grp(str){ return str.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
@@ -1089,6 +1129,10 @@ td{font-weight:700;}
             zl(CFG.HURTOWNIA - perTon) + ' na tonie.';
     }
     note.textContent = msg;
+    if (spare >= 5 && perTon < CFG.HURTOWNIA){
+      var a = document.createElement('a'); a.href = '/zbiorka/'; a.textContent = 'Załóż wspólne auto';
+      note.appendChild(document.createTextNode(' ')); note.appendChild(a);
+    }
     note.classList.toggle('is-attn', attn);
 
     var body = 'Dzień dobry, proszę o wycenę wapna kredowego. ' +
