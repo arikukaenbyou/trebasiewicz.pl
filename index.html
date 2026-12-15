@@ -74,6 +74,8 @@ try{n===sys()?localStorage.removeItem(k):localStorage.setItem(k,n);}catch(e){}do
   --on-slab-2:#CED5CF;
   --go:#006B2E;          /* jedyny akcent: CTA (6,6:1 z białym) */
   --go-hover:#005022;
+  --go-2:#2E7D4F;        /* drugi telefon: jaśniejszy ton zieleni */
+  --go-2-hover:#256640;
   --on-go:#FFFFFF;
   --focus:#C77A00;
   --r-s:6px; --r-m:8px;
@@ -85,14 +87,14 @@ try{n===sys()?localStorage.removeItem(k):localStorage.setItem(k,n);}catch(e){}do
     --stone:#000000; --paper:#121212; --ink:#FFFFFF; --ink-2:#E6E6E6;
     --line:rgba(255,255,255,.32); --line-2:rgba(255,255,255,.65);
     --graphite:#D3D8D2; --slab:#0B0D0C; --on-slab:#F1F3EE; --on-slab-2:#C2CAC4;
-    --go:#46D67E; --go-hover:#6BE399; --on-go:#000000; --focus:#F0A63A; color-scheme:dark;
+    --go:#46D67E; --go-hover:#6BE399; --go-2:#9EE6B8; --go-2-hover:#B8EFCB; --on-go:#000000; --focus:#F0A63A; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --stone:#000000; --paper:#121212; --ink:#FFFFFF; --ink-2:#E6E6E6;
   --line:rgba(255,255,255,.32); --line-2:rgba(255,255,255,.65);
   --graphite:#D3D8D2; --slab:#0B0D0C; --on-slab:#F1F3EE; --on-slab-2:#C2CAC4;
-  --go:#46D67E; --go-hover:#6BE399; --on-go:#000000; --focus:#F0A63A; color-scheme:dark;
+  --go:#46D67E; --go-hover:#6BE399; --go-2:#9EE6B8; --go-2-hover:#B8EFCB; --on-go:#000000; --focus:#F0A63A; color-scheme:dark;
 }
 
 *,*::before,*::after{box-sizing:border-box;}
@@ -143,6 +145,8 @@ a{color:inherit; text-underline-offset:3px; text-decoration-thickness:1.5px;}
 .btn svg{flex:0 0 auto;}
 .btn-go{background:var(--go); color:var(--on-go);}
 .btn-go:hover{background:var(--go-hover);}
+.btn-go-2{background:var(--go-2); color:var(--on-go);}
+.btn-go-2:hover{background:var(--go-2-hover);}
 .btn-line{background:transparent; color:var(--ink); border-color:var(--line-2);}
 .btn-line:hover{border-color:var(--ink);}
 .btn:active{transform:translateY(1px);}
@@ -545,9 +549,12 @@ td{font-weight:700;}
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
         Zadzwoń: 575 377 793
       </a>
+      <a class="btn btn-go-2 num" href="tel:+48601733421">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+        Zadzwoń: 601 733 421
+      </a>
       <a class="btn btn-line" href="#kalkulator">Policz dla swoich hektarów</a>
     </div>
-    <p class="tel2">Tomasz Trębasiewicz: <a href="tel:+48601733421" class="num">601 733 421</a></p>
     <p class="hero-where num">Powiat koniński · pełne auto 25 t, <a href="/zbiorka/">wspólne auto z sąsiadami</a> albo <a href="#odbior">odbiór od 1 big-baga</a> · Pn–pt 7:00–15:00, sob 7:00–14:00.</p>
   </div>
 </section>
@@ -676,7 +683,10 @@ td{font-weight:700;}
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
             Zadzwoń: 575 377 793
           </a>
-          <p class="tel2">Drugi numer: <a href="tel:+48601733421" class="num">601 733 421</a></p>
+          <a class="btn btn-line num" href="tel:+48601733421">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            Zadzwoń: 601 733 421
+          </a>
         </div>
       </div>
     </div>
@@ -993,12 +1003,15 @@ td{font-weight:700;}
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
         Zadzwoń: 575 377 793
       </a>
+      <a class="btn btn-go-2 num" href="tel:+48601733421">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+        Zadzwoń: 601 733 421
+      </a>
       <a class="btn btn-line" id="smsBtn2" href="sms:+48575377793">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
         Wyślij SMS z zapytaniem
       </a>
     </div>
-    <p class="tel2">Tomasz Trębasiewicz: <a href="tel:+48601733421" class="num">601 733 421</a></p>
   </div>
 </section>
 
