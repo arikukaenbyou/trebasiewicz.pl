@@ -8,7 +8,7 @@ Dopóki w `js/zbiorka.js` pole `CFG.API` jest puste, strony działają w **trybi
 
 1. Rolnik zakłada auto albo dołącza do istniejącego. Arkusz `Zgloszenia` dostaje nowy wiersz.
 2. Jeśli podał e-mail, dostaje link `trebasiewicz.pl/zbiorka/potwierdz.html#t=…`. Na tej stronie klika „Potwierdzam udział”. Samo otwarcie linku niczego nie potwierdza, więc skanery poczty nie zrobią tego za niego.
-3. Jeśli nie podał e-maila, rodzina dostaje mail „ZADZWOŃ”. Po rozmowie ustawia w arkuszu status `potwierdzone_tel`.
+3. Jeśli nie podał e-maila, rodzina dostaje mail „ZADZWOŃ”. Po rozmowie ustawia w arkuszu status `potwierdzone_tel`. Jeśli to dopełnia auto, komplet ustawia się sam.
 4. Do auta liczą się tylko zgłoszenia potwierdzone. Gdy auto ma komplet, sam ustawia się status `pelne`, a rodzina dostaje listę telefonów do obdzwonienia.
 5. Przed wyjazdem rodzina dzwoni do każdego, wpisuje datę w `potwierdzono_tel`, a w arkuszu `Auta` ustawia `zaplanowane`, potem `dostarczone`.
 6. Codziennie o 3:00 skrypt kasuje niepotwierdzone zgłoszenia e-mailowe starsze niż 7 dni.

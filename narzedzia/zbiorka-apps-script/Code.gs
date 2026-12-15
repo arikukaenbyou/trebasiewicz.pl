@@ -53,8 +53,9 @@ function przygotuj() {
   lista_(ss.getSheetByName('Firmy'), 'status', STATUS_FIRMY);
   var arkusz1 = ss.getSheetByName('Arkusz1') || ss.getSheetByName('Sheet1');
   if (arkusz1 && ss.getSheets().length > 1 && arkusz1.getLastRow() === 0) ss.deleteSheet(arkusz1);
-  var jest = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'sprzatanie'; });
-  if (!jest) ScriptApp.newTrigger('sprzatanie').timeBased().everyDays(1).atHour(3).create();
+  var sa = ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); });
+  if (sa.indexOf('sprzatanie') < 0) ScriptApp.newTrigger('sprzatanie').timeBased().everyDays(1).atHour(3).create();
+  if (sa.indexOf('poEdycji') < 0) ScriptApp.newTrigger('poEdycji').forSpreadsheet(ss).onEdit().create();
   // wymusza zgodę na wysyłkę poczty przy pierwszym uruchomieniu
   Logger.log('Limit e-maili na dziś: ' + MailApp.getRemainingDailyQuota());
 }
@@ -378,6 +379,23 @@ function pelneAuto_(auto, zgl) {
 }
 function powiadom_(temat, html) {
   MailApp.sendEmail({to: KONF.POWIADOM, subject: '[zbiórka] ' + temat, htmlBody: html, name: 'Strona trebasiewicz.pl'});
+}
+
+/* ============ komplet po potwierdzeniu telefonicznym (wyzwalacz edycji arkusza z przygotuj()) ============ */
+function poEdycji(e) {
+  if (!e || !e.range || e.range.getSheet().getName() !== 'Zgloszenia') return;
+  var blokada = LockService.getScriptLock();
+  blokada.waitLock(20000);
+  try { komplety_(); } finally { blokada.releaseLock(); }
+}
+function komplety_() {
+  var zgl = wiersze_('Zgloszenia');
+  wiersze_('Auta').forEach(function (a) {
+    if (a.status !== 'zbiera' || stan_(a.id, zgl).bb < KONF.KOMPLET_BB) return;
+    ustaw_('Auta', a._wiersz, 'status', 'pelne');
+    pelneAuto_(a, zgl);
+  });
+  CacheService.getScriptCache().remove('lista');
 }
 
 /* ============ codzienne sprzątanie (wyzwalacz z przygotuj()) ============ */
