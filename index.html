@@ -235,7 +235,7 @@ a{color:inherit; text-underline-offset:3px; text-decoration-thickness:1.5px;}
 .field{margin:0 0 26px; border:0; padding:0; min-width:0;}
 .field:last-child{margin-bottom:0;}
 .field-label{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-weight:700; font-size:17px; margin-bottom:10px; padding:0;}
-.field-val{font-weight:700; font-size:19px;}
+.field-val{font-weight:700; font-size:19px; white-space:nowrap;}
 .field-hint{font-size:15px; color:var(--ink-2); margin:10px 0 0; line-height:1.5;}
 .field-err{font-size:15px; color:#B3261E; margin:8px 0 0; font-weight:700;}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .field-err{color:#FF8A80;} :root:not([data-theme="light"]) .ha:has(input[aria-invalid="true"]){border-color:#FF8A80;} }
@@ -246,7 +246,9 @@ a{color:inherit; text-underline-offset:3px; text-decoration-thickness:1.5px;}
 .ha:has(input[aria-invalid="true"]){border-color:#B3261E;}
 .ha:focus-within{border-color:var(--ink); box-shadow:0 0 0 2px var(--line);}
 .ha input{flex:1; min-width:0; width:100%; min-height:52px; border:0; background:transparent; color:var(--ink); font:inherit; font-size:24px; font-weight:700; padding:12px 14px; font-variant-numeric:tabular-nums;}
-.ha input:focus{outline:none;}
+.ha input:focus,.ha select:focus{outline:none;}
+.ha select{flex:1; min-width:0; width:100%; min-height:52px; border:0; background:transparent; color:var(--ink); font:inherit; font-size:18px; font-weight:700; padding:12px 14px; cursor:pointer;}
+.ha select option{background:var(--paper); color:var(--ink);}
 .ha span{padding:0 16px; color:var(--ink-2); font-weight:700; font-size:18px;}
 
 .seg{display:grid; gap:10px;}
@@ -566,13 +568,20 @@ td{font-weight:700;}
         </fieldset>
 
         <div class="field">
+          <label class="field-label" for="miasto">Najbliższe miasto</label>
+          <div class="ha">
+            <select id="miasto" aria-describedby="kmHint"><option value="">Proszę wybrać z listy</option></select>
+          </div>
+        </div>
+
+        <div class="field">
           <div class="field-label">
-            <label for="km">Odległość od Goliny</label>
+            <label for="km">Odległość od zakładu</label>
             <output class="field-val num" id="kmOut" for="km">40 km</output>
           </div>
-          <input id="km" type="range" min="10" max="300" step="5" value="40" aria-describedby="kmHint">
-          <div class="range-ends num" aria-hidden="true"><span>10 km</span><span class="range-zone">50 km w cenie</span><span>300 km</span></div>
-          <p class="field-hint" id="kmHint">Odległość drogowa do pola lub gospodarstwa — najprościej sprawdzić w mapach w telefonie.</p>
+          <input id="km" type="range" min="1" max="300" step="1" value="40" aria-describedby="kmHint">
+          <div class="range-ends num" aria-hidden="true"><span>1 km</span><span class="range-zone">50 km w cenie</span><span>300 km</span></div>
+          <p class="field-hint" id="kmHint">Po wyborze miasta kilometry wpisują się same, w przybliżeniu. Suwakiem można je poprawić. <a id="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=Golina-Kolonia+71%2C+62-590+Golina&amp;travelmode=driving" target="_blank" rel="noopener">Sprawdź dokładną trasę w Google Maps</a></p>
         </div>
 
         <div class="field">
@@ -613,7 +622,7 @@ td{font-weight:700;}
         </div>
       </div>
     </div>
-    <p class="calc-foot">Wyliczenie orientacyjne. Ostateczną cenę i termin potwierdzamy telefonicznie.</p>
+    <p class="calc-foot">Wyliczenie orientacyjne. Ostateczną cenę i termin potwierdzamy telefonicznie. Kilometry do miast policzone na danych <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© autorów OpenStreetMap</a>.</p>
   </div>
 </section>
 
@@ -1028,6 +1037,11 @@ td{font-weight:700;}
     TEL:         '+48575377793'
   };
 
+  /* Miejscowość:kilometry drogą od zakładu (Golina-Kolonia 71). Policzone 12.2026 na danych OpenStreetMap:
+     najkrótsza trasa, która trwa najwyżej 15% dłużej od najszybszej. Porównane z Google Maps na próbie miast. */
+  var MIASTA = 'Aleksandrów Kujawski:102|Aleksandrów Łódzki:115|Barcin:84|Bełchatów:176|Borek Wielkopolski:85|Brodnica:183|Brzeg Dolny:177|Brześć Kujawski:83|Brzeziny:142|Bydgoszcz:124|Chełmno:157|Chełmża:134|Chodzież:141|Ciechocinek:109|Czerniejewo:57|Częstochowa:265|Dobrzyca:69|Dopiewo:108|Głowno:141|Gniewkowo:92|Gniezno:58|Golina:3|Gorzów Wielkopolski:246|Gostynin:110|Gostyń:104|Grodzisk Wielkopolski:135|Grudziądz:184|Inowrocław:78|Izbica Kujawska:60|Janikowo:74|Janowiec Wielkopolski:88|Jarocin:63|Jelcz-Laskowice:176|Kalisz:65|Kazimierz Biskupi:15|Kępno:138|Kleczew:24|Kluczbork:183|Kłecko:76|Kłodawa:60|Koluszki:161|Koło:39|Konin:10|Konstantynów Łódzki:121|Kostrzyn:71|Kościan:136|Kowal:91|Koźmin Wielkopolski:80|Kórnik:92|Kramsk:24|Krośniewice:79|Krotoszyn:95|Kruszwica:63|Książ Wielkopolski:87|Kutno:95|Legnica:264|Leszno:164|Lipno:122|Luboń:92|Lubraniec:75|Łabiszyn:95|Łask:132|Łęczyca:101|Łowicz:164|Łódź:137|Mieścisko:91|Miłosław:60|Mogilno:61|Mosina:103|Murowana Goślina:108|Nakło nad Notecią:131|Namysłów:176|Nekla:57|Nowe Skalmierzyce:74|Nowy Tomyśl:152|Oborniki:140|Odolanów:103|Oleśnica:159|Opatówek:73|Opole:230|Ostrów Wielkopolski:88|Ostrzeszów:121|Ozorków:109|Pabianice:132|Pakość:80|Piła:167|Piotrków Kujawski:58|Piotrków Trybunalski:192|Pleszew:61|Płock:134|Pobiedziska:80|Poddębice:100|Poznań:92|Pyzdry:35|Radziejów:67|Rawicz:131|Rychwał:28|Rypin:153|Sieradz:102|Sierpc:159|Skierniewice:173|Skoki:99|Słupca:20|Sochaczew:179|Solec Kujawski:133|Sompolno:40|Stare Miasto:15|Strzałkowo:25|Strzelno:57|Sulmierzyce:108|Swarzędz:82|Szamotuły:136|Ślesin:28|Śrem:94|Środa Wielkopolska:70|Świecie:198|Tarnowo Podgórne:111|Toruń:114|Trzcianka:191|Trzebnica:150|Trzemeszno:56|Tuliszków:28|Turek:45|Uniejów:71|Warszawa:239|Warta:85|Wąbrzeźno:162|Wągrowiec:103|Wieluń:146|Witkowo:41|Włocławek:98|Wolsztyn:158|Wołów:173|Wrocław:195|Września:42|Wschowa:180|Zagórów:25|Zduny:102|Zduńska Wola:114|Zgierz:108|Zielona Góra:236|Złotów:206|Żnin:97';
+  var miasto = '';
+
   var $ = function(id){ return document.getElementById(id); };
   var haIn = $('ha'), km = $('km'), err = $('haErr'), out = document.querySelector('.calc-out');
   /* Grupowanie zawsze (pl-PL domyślnie nie grupuje 4 cyfr: „2250” obok „19 500”). */
@@ -1108,10 +1122,27 @@ td{font-weight:700;}
 
     var body = 'Dzień dobry, proszę o wycenę wapna kredowego. ' +
       'Powierzchnia: ' + nf1.format(ha) + ' ha, dawka ' + nf1.format(dw) + ' t/ha (' + nf1.format(need) + ' t). ' +
-      'Odległość od Goliny: ok. ' + d + ' km. Miejscowość: ';
+      'Odległość od Goliny: ok. ' + d + ' km. ' + (miasto ? 'Najbliższe miasto: ' + miasto + '. ' : '') + 'Miejscowość: ';
     var href = 'sms:' + CFG.TEL + '?&body=' + encodeURIComponent(body);
     $('smsBtn').href = href; $('smsBtn2').href = href;
   }
+
+  /* Wybór miasta ustawia suwak. Ręczna zmiana suwaka nie kasuje miasta (klient poprawia kilometry do swojej wsi). */
+  (function(){
+    var sel = $('miasto'), trasa = $('trasa'), baza = trasa.href;
+    MIASTA.split('|').map(function(x){ var p = x.split(':'); return {n:p[0], km:+p[1]}; }).forEach(function(m){
+      var o = document.createElement('option'); o.value = m.km; o.textContent = m.n + ', ok. ' + m.km + ' km';
+      o.setAttribute('data-n', m.n); sel.appendChild(o);
+    });
+    function zmiana(){
+      var o = sel.options[sel.selectedIndex]; miasto = o.getAttribute('data-n') || '';
+      trasa.href = baza + (miasto ? '&destination=' + encodeURIComponent(miasto + ', Polska') : '');
+      if (miasto) km.value = o.value;
+      calc();
+    }
+    sel.addEventListener('change', zmiana);
+    if (sel.value) zmiana();  // przeglądarka przywróciła wybór po odświeżeniu
+  })();
 
   haIn.addEventListener('input', calc);
   km.addEventListener('input', calc);
