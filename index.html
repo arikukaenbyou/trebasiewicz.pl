@@ -366,7 +366,7 @@ td{font-weight:700;}
 
 .cert-box{margin-top:36px; padding-top:28px; border-top:1px solid var(--line-2);}
 .cert-grid{display:grid; gap:14px;}
-@media (min-width:600px){ .cert-grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px;} }
+@media (min-width:600px){ .cert-grid{grid-template-columns:repeat(2,minmax(0,280px)); gap:20px;} }
 .cert-card{
   display:grid; grid-template-columns:72px minmax(0,1fr); gap:14px; align-items:center;
   min-height:88px; padding:10px; border:1.5px solid var(--line-2); border-radius:var(--r-m);
@@ -713,10 +713,6 @@ td{font-weight:700;}
         <p>Wystawiamy pełną fakturę VAT na gospodarstwo lub spółkę rolną. Dokumenty są gotowe do rozliczenia.</p>
       </div>
 
-      <div class="b2b-item">
-        <h3>Świadectwo badań z każdej partii</h3>
-        <p>Do każdej dostawy dołączamy świadectwo badań PCBC z aktualnej partii, potrzebne do dokumentacji i kontroli.</p>
-      </div>
 
       <div class="b2b-item">
         <h3>Podział auta z sąsiadem</h3>
@@ -772,10 +768,10 @@ td{font-weight:700;}
   <div class="wrap">
     <div class="sec-head">
       <h2 id="h-spec">Parametry z badania laboratoryjnego</h2>
-      <p>Te same wartości, które znajdzie Pan w świadectwie dołączanym do dostawy.</p>
+      <p>Cały surowiec pochodzi z jednego złoża, więc skład niewiele się zmienia.</p>
     </div>
     <div class="spec-layout">
-      <div class="table-wrap" data-confirm="wartości z aktualnego świadectwa">
+      <div class="table-wrap" data-confirm="reaktywność 96%: brak badania w skanach">
         <table>
           <caption class="sr">Parametry wapna kredowego granulowanego</caption>
           <tbody>
@@ -797,13 +793,6 @@ td{font-weight:700;}
 
     <div class="cert-box">
       <div class="cert-grid">
-        <a class="cert-card" href="media/certyfikaty/certyfikat-zgodnosci-we.webp" target="_blank" rel="noopener" data-lightbox data-title="Certyfikat zgodności WE (PCBC)">
-          <img src="media/certyfikaty/certyfikat-zgodnosci-we.webp" alt="Skan certyfikatu zgodności WE wydanego przez PCBC" width="987" height="1330" loading="lazy" decoding="async">
-          <span class="cert-meta">
-            <span class="cert-title">Certyfikat zgodności WE</span>
-            <span class="cert-open">Powiększ skan</span>
-          </span>
-        </a>
         <a class="cert-card" href="media/certyfikaty/sprawozdanie-z-badan.webp" target="_blank" rel="noopener" data-lightbox data-title="Sprawozdanie z badań (PCBC)">
           <img src="media/certyfikaty/sprawozdanie-z-badan.webp" alt="Skan sprawozdania z badań laboratoryjnych PCBC" width="988" height="1397" loading="lazy" decoding="async">
           <span class="cert-meta">
@@ -822,13 +811,13 @@ td{font-weight:700;}
       <div class="cert-row">
         <a class="btn btn-line" href="/swiadectwo.pdf" download>
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
-          Pobierz świadectwo (PDF)
+          Pobierz wyniki badań (PDF)
         </a>
         <span class="cert-note">Plik można przesłać dalej, np. doradcy ODR.</span>
       </div>
     </div>
     <ol class="foot-notes">
-      <li>¹ Reaktywność według świadectwa badań PCBC. Numer i data świadectwa w pliku PDF.</li>
+      <li>¹ Reaktywność według badania PCBC.</li>
       <li>² Ceny netto. Stawkę VAT podajemy na fakturze zgodnie z obowiązującymi przepisami.</li>
       <li>³ Porównanie z ceną wpisaną w kalkulatorze. 380 zł/t netto z dowozem to przykładowa wartość początkowa, nie oferta konkretnej hurtowni.</li>
     </ol>
@@ -948,7 +937,7 @@ td{font-weight:700;}
       </details>
       <details>
         <summary>Czy dostanę dokumenty do kontroli i dopłat?</summary>
-        <p>Tak. Do każdej dostawy dołączamy świadectwo badań z partii. Świadectwo w PDF można pobrać wyżej, w sekcji z parametrami.</p>
+        <p>Sprawozdanie z badań PCBC i deklarację producenta można pobrać wyżej, w <a href="#parametry">sekcji z parametrami</a>. Jeśli urząd albo doradca wymaga innego dokumentu, proszę o tym powiedzieć przed zamówieniem.</p>
       </details>
       <details>
         <summary>Dlaczego „kredowe”, skoro to granulat?</summary>
@@ -1332,7 +1321,7 @@ td{font-weight:700;}
       b.setAttribute('aria-pressed', dark?'true':'false');};
     sync(); b.addEventListener('click', function(){ window.zmienMotyw && window.zmienMotyw(); });
     document.addEventListener('motyw', sync);})();
-  /* Podgląd skanów świadectwa (natywny dialog z fallbackiem do nowej karty) */
+  /* Podgląd skanów badań (natywny dialog z fallbackiem do nowej karty) */
   (function certLightbox(){
     var dlg = $('certDialog');
     if (!dlg || typeof dlg.showModal !== 'function') return;
