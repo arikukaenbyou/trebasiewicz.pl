@@ -6,42 +6,43 @@
 <title>Polityka prywatności — Trębasiewicz, Golina</title>
 <meta name="description" content="Polityka prywatności strony trebasiewicz.pl. Strona nie używa plików cookies, analityki ani formularzy. Kontakt wyłącznie telefoniczny, SMS lub e-mail.">
 <link rel="canonical" href="https://trebasiewicz.pl/polityka-prywatnosci.html">
-<meta name="theme-color" content="#ECEEE9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 :root{
-  --stone:#ECEEE9;
-  --paper:#FAFBF9;
-  --ink:#161A17;
-  --ink-2:#3D4540;
-  --line:rgba(22,26,23,.14);
-  --line-2:rgba(22,26,23,.28);
+  --stone:#FFFFFF;
+  --paper:#F2F2F2;
+  --ink:#000000;
+  --ink-2:#1E1E1E;
+  --line:rgba(0,0,0,.28);
+  --line-2:rgba(0,0,0,.60);
   --graphite:#404040;
   --slab:#1D221F;
   --on-slab:#F4F6F2;
   --on-slab-2:#CED5CF;
-  --go:#007A37;
-  --go-hover:#00632C;
+  --go:#006B2E;
+  --go-hover:#005022;
   --on-go:#FFFFFF;
   --focus:#C77A00;
-  --r-s:8px; --r-m:14px;
+  --r-s:6px; --r-m:8px;
   --wrap:1080px;
-  --text:18px;
+  --text:20px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --stone:#121513; --paper:#1B201D; --ink:#F1F3EE; --ink-2:#C2CAC4;
-    --line:rgba(241,243,238,.14); --line-2:rgba(241,243,238,.28);
+    --stone:#000000; --paper:#121212; --ink:#FFFFFF; --ink-2:#E6E6E6;
+    --line:rgba(255,255,255,.32); --line-2:rgba(255,255,255,.65);
     --graphite:#D3D8D2; --slab:#0B0D0C; --on-slab:#F1F3EE; --on-slab-2:#C2CAC4;
-    --go:#3DBE72; --go-hover:#5BCF8A; --on-go:#06210F; --focus:#F0A63A; color-scheme:dark;
+    --go:#46D67E; --go-hover:#6BE399; --on-go:#000000; --focus:#F0A63A; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --stone:#121513; --paper:#1B201D; --ink:#F1F3EE; --ink-2:#C2CAC4;
-  --line:rgba(241,243,238,.14); --line-2:rgba(241,243,238,.28);
+  --stone:#000000; --paper:#121212; --ink:#FFFFFF; --ink-2:#E6E6E6;
+  --line:rgba(255,255,255,.32); --line-2:rgba(255,255,255,.65);
   --graphite:#D3D8D2; --slab:#0B0D0C; --on-slab:#F1F3EE; --on-slab-2:#C2CAC4;
-  --go:#3DBE72; --go-hover:#5BCF8A; --on-go:#06210F; --focus:#F0A63A; color-scheme:dark;
+  --go:#46D67E; --go-hover:#6BE399; --on-go:#000000; --focus:#F0A63A; color-scheme:dark;
 }
 
 *,*::before,*::after{box-sizing:border-box;}
@@ -88,12 +89,18 @@ a{color:inherit;}
 .top{position:sticky; top:0; z-index:50; background:var(--stone); border-bottom:1px solid var(--line);}
 .top-row{display:flex; align-items:center; gap:12px; min-height:68px;}
 .brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; margin-right:auto; min-height:48px;}
-.brand-name{font-weight:800; font-size:19px; letter-spacing:-.02em;}
+.brand{min-width:0;}
+.brand img{display:block; width:auto; height:auto; max-width:min(100%,300px); max-height:42px;}
+.top .wrap{max-width:1200px;}  /* szerokie logo i całe menu w jednym rzędzie */
+:root:not([data-theme="dark"]) .logo-c{display:none;}
+:root[data-theme="dark"] .logo-j{display:none;}
+@media (prefers-color-scheme:dark){ :root:not([data-theme]) .logo-j{display:none;} :root:not([data-theme]) .logo-c{display:block;} }
 .nav{display:none; gap:2px;}
 .nav a{display:inline-flex; align-items:center; min-height:48px; padding:0 12px; text-decoration:none; font-size:16px; font-weight:600; color:var(--ink-2); border-radius:6px;}
 .nav a:hover{color:var(--ink); background:var(--paper);}
 .top .btn{display:none; min-height:48px; padding:0 18px; font-size:16px;}
-@media (min-width:960px){ .nav{display:flex;} .top .btn{display:inline-flex;} }
+@media (min-width:700px){ .top .btn{display:inline-flex;} }
+@media (min-width:1200px){ .nav{display:flex;} }
 
 .doc{padding:40px 0 72px;}
 @media (min-width:900px){ .doc{padding:56px 0 96px;} }
@@ -152,14 +159,9 @@ a{color:inherit;}
 
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="/" aria-label="Trębasiewicz — strona główna">
-      <svg width="42" height="27" viewBox="0 0 680 430" aria-hidden="true">
-        <path d="M30 205C120 132 245 142 336 180 235 222 120 248 30 205Z" fill="#009242"/>
-        <path d="M642 205C552 132 427 142 336 180 437 222 552 248 642 205Z" fill="#009242"/>
-        <path d="M168 207C212 160 272 150 336 166 400 150 460 160 504 202" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round"/>
-        <path d="M322 168H350L346 392H326Z" fill="currentColor"/>
-      </svg>
-      <span class="brand-name">Trębasiewicz</span>
+    <a class="brand" href="/" aria-label="Trębasiewicz, strona główna">
+      <img class="logo-j" src="/media/logo/logo.webp" alt="Trębasiewicz, wapno kredowe" width="884" height="120">
+      <img class="logo-c" src="/media/logo/logo-ciemne.webp" alt="Trębasiewicz, wapno kredowe" width="884" height="120">
     </a>
     <nav class="nav" aria-label="Sekcje strony głównej">
       <a href="/#kalkulator">Kalkulator</a>
@@ -199,7 +201,7 @@ a{color:inherit;}
       <section class="doc-sec">
         <h2>1. Administrator danych</h2>
         <p data-confirm="adres siedziby z CEIDG (Poznań?)">
-          Administratorem Pana danych osobowych jest <strong>Tomasz Trębasiewicz</strong>,
+          Administratorem Pana danych osobowych jest <strong>Tomasz Trębasiewicz</strong>, ul. Bułgarska 59A/125, 60-320 Poznań,
           <span class="num">NIP 782-120-19-15</span>, <span class="num">REGON 630722719</span>.
           Adres zakładu: Golina-Kolonia 71, 62-590 Golina, powiat koniński.
         </p>
@@ -289,7 +291,7 @@ a{color:inherit;}
       </div>
       <div data-confirm="adres siedziby z CEIDG (Poznań?)">
         <h2>Dane firmy</h2>
-        <p>Tomasz Trębasiewicz<br><span class="num">NIP 782-120-19-15</span><br><span class="num">REGON 630722719</span></p>
+        <p>Tomasz Trębasiewicz<br>ul. Bułgarska 59A/125<br>60-320 Poznań<br><span class="num">NIP 782-120-19-15</span><br><span class="num">REGON 630722719</span></p>
       </div>
     </div>
     <div class="foot-bar">

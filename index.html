@@ -6,8 +6,8 @@
 <title>Wapno kredowe granulowane prosto z zakładu — Trębasiewicz, Golina</title>
 <meta name="description" content="Wapno kredowe granulowane prosto z zakładu w Golinie-Kolonii. Reaktywność 96% (badanie PCBC). Dowóz własnym autem, 320 zł/t netto z transportem do 50 km.">
 <link rel="canonical" href="https://trebasiewicz.pl/">
-<meta name="theme-color" content="#ECEEE9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <script>
 /* Motyw: domyślnie jak w urządzeniu; wybór z przełącznika zapamiętany (localStorage "motyw"). */
 (function(){var d=document.documentElement,k='motyw',m=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
@@ -23,14 +23,17 @@ try{n===sys()?localStorage.removeItem(k):localStorage.setItem(k,n);}catch(e){}do
 <meta property="og:url" content="https://trebasiewicz.pl/">
 <meta property="og:title" content="Wapno kredowe prosto z zakładu — Trębasiewicz">
 <meta property="og:description" content="Reaktywność 96%. Dowóz własnym autem, 320 zł/t netto z transportem do 50 km. Policz koszt dla swojego gospodarstwa.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Trębasiewicz — wapno kredowe granulowane",
+  "legalName": "Tomasz Trębasiewicz",
   "url": "https://trebasiewicz.pl/",
+  "logo": "https://trebasiewicz.pl/media/logo/logo.webp",
   "telephone": "+48575377793",
   "address": {
     "@type": "PostalAddress",
@@ -45,6 +48,7 @@ try{n===sys()?localStorage.removeItem(k):localStorage.setItem(k,n);}catch(e){}do
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "07:00", "closes": "14:00"}
   ],
   "areaServed": "Wielkopolska",
+  "taxID": "7821201915",
   "vatID": "PL7821201915"
 }
 </script>
@@ -58,37 +62,37 @@ try{n===sys()?localStorage.removeItem(k):localStorage.setItem(k,n);}catch(e){}do
    Zielony = WYŁĄCZNIE akcja (telefon/SMS). Nigdzie indziej.
    ============================================================ */
 :root{
-  --stone:#ECEEE9;       /* tło — chłodny, jasny wapień */
-  --paper:#FAFBF9;       /* powierzchnie */
-  --ink:#161A17;         /* tekst */
-  --ink-2:#3D4540;       /* tekst drugorzędny (8,4:1 na --stone, 9,5:1 na --paper) */
-  --line:rgba(22,26,23,.14);
-  --line-2:rgba(22,26,23,.28);
+  --stone:#FFFFFF;       /* tło — biały, największy kontrast */
+  --paper:#F2F2F2;       /* powierzchnie */
+  --ink:#000000;         /* tekst */
+  --ink-2:#1E1E1E;       /* tekst drugorzędny  */
+  --line:rgba(0,0,0,.28);
+  --line-2:rgba(0,0,0,.60);
   --graphite:#404040;    /* logo */
   --slab:#1D221F;        /* ciemne sekcje */
   --on-slab:#F4F6F2;
   --on-slab-2:#CED5CF;
-  --go:#007A37;          /* jedyny akcent: CTA (5,3:1 z białym) */
-  --go-hover:#00632C;
+  --go:#006B2E;          /* jedyny akcent: CTA (6,6:1 z białym) */
+  --go-hover:#005022;
   --on-go:#FFFFFF;
   --focus:#C77A00;
   --r-s:6px; --r-m:8px;
   --wrap:1080px;
-  --text:18px;
+  --text:20px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --stone:#121513; --paper:#1B201D; --ink:#F1F3EE; --ink-2:#C2CAC4;
-    --line:rgba(241,243,238,.14); --line-2:rgba(241,243,238,.28);
+    --stone:#000000; --paper:#121212; --ink:#FFFFFF; --ink-2:#E6E6E6;
+    --line:rgba(255,255,255,.32); --line-2:rgba(255,255,255,.65);
     --graphite:#D3D8D2; --slab:#0B0D0C; --on-slab:#F1F3EE; --on-slab-2:#C2CAC4;
-    --go:#3DBE72; --go-hover:#5BCF8A; --on-go:#06210F; --focus:#F0A63A; color-scheme:dark;
+    --go:#46D67E; --go-hover:#6BE399; --on-go:#000000; --focus:#F0A63A; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --stone:#121513; --paper:#1B201D; --ink:#F1F3EE; --ink-2:#C2CAC4;
-  --line:rgba(241,243,238,.14); --line-2:rgba(241,243,238,.28);
+  --stone:#000000; --paper:#121212; --ink:#FFFFFF; --ink-2:#E6E6E6;
+  --line:rgba(255,255,255,.32); --line-2:rgba(255,255,255,.65);
   --graphite:#D3D8D2; --slab:#0B0D0C; --on-slab:#F1F3EE; --on-slab-2:#C2CAC4;
-  --go:#3DBE72; --go-hover:#5BCF8A; --on-go:#06210F; --focus:#F0A63A; color-scheme:dark;
+  --go:#46D67E; --go-hover:#6BE399; --on-go:#000000; --focus:#F0A63A; color-scheme:dark;
 }
 
 *,*::before,*::after{box-sizing:border-box;}
@@ -108,7 +112,7 @@ img{display:block; max-width:100%; height:auto;}
 
 /* wyraźna hierarchia nagłówków dla czytania na telefonie */
 h1,h2,h3{margin:0; line-height:1.14; letter-spacing:-.022em; text-wrap:balance; font-weight:700;}
-h1{font-size:clamp(36px,8.8vw,60px); letter-spacing:-.03em; line-height:1.06;}
+h1{font-size:clamp(38px,9vw,60px); letter-spacing:-.03em; line-height:1.06;}
 h2{font-size:clamp(28px,6vw,38px);}
 h3{font-size:22px; line-height:1.24; letter-spacing:-.01em; font-weight:700;}
 p{margin:0 0 1em; max-width:65ch; line-height:1.58;}
@@ -131,9 +135,9 @@ a{color:inherit; text-underline-offset:3px; text-decoration-thickness:1.5px;}
 /* ---------- przyciski (cele dotyku min. 48–52 px) ---------- */
 .btn{
   display:inline-flex; align-items:center; justify-content:center; gap:10px;
-  min-height:52px; padding:10px 24px; border-radius:var(--r-s);
-  font:inherit; font-weight:700; text-decoration:none; cursor:pointer;
-  border:1.5px solid transparent; text-align:center;
+  min-height:58px; padding:10px 24px; border-radius:var(--r-s);
+  font:inherit; font-size:19px; font-weight:700; text-decoration:none; cursor:pointer;
+  border:2px solid transparent; text-align:center;
   transition:background-color .15s ease, border-color .15s ease;
 }
 .btn svg{flex:0 0 auto;}
@@ -156,45 +160,35 @@ a{color:inherit; text-underline-offset:3px; text-decoration-thickness:1.5px;}
 .theme-btn .ico-sun{display:none;}
 :root[data-theme="dark"] .theme-btn .ico-sun{display:block;}
 :root[data-theme="dark"] .theme-btn .ico-moon{display:none;}
-.top-row{display:flex; align-items:center; gap:12px; min-height:68px;}
+.top-row{display:flex; align-items:center; gap:12px; min-height:72px;}
 .brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; margin-right:auto; min-height:48px;}
-.brand-name{font-weight:700; font-size:19px; letter-spacing:-.02em;}
+.brand{min-width:0;}
+.brand img{display:block; width:auto; height:auto; max-width:min(100%,300px); max-height:42px;}
+.top .wrap{max-width:1200px;}  /* szerokie logo i całe menu w jednym rzędzie */
+:root:not([data-theme="dark"]) .logo-c{display:none;}
+:root[data-theme="dark"] .logo-j{display:none;}
+@media (prefers-color-scheme:dark){ :root:not([data-theme]) .logo-j{display:none;} :root:not([data-theme]) .logo-c{display:block;} }
 .nav{display:none; gap:2px;}
 .nav a{display:inline-flex; align-items:center; min-height:48px; padding:0 12px; text-decoration:none; font-size:16px; font-weight:600; color:var(--ink-2); border-radius:6px; white-space:nowrap; transition:color .15s ease, background-color .15s ease;}
 .nav a:hover{color:var(--ink); background:var(--paper);}
 .top .btn{display:none; min-height:48px; padding:0 18px; font-size:16px; white-space:nowrap;}
-@media (min-width:960px){ .nav{display:flex;} .top .btn{display:inline-flex;} }
+@media (min-width:700px){ .top .btn{display:inline-flex;} }
+@media (min-width:1200px){ .nav{display:flex;} }
 
-/* ---------- hero ---------- */
-.hero{
-  position:relative; overflow:hidden; isolation:isolate;
-  background:var(--slab); color:var(--on-slab);
-  min-height:calc(100svh - 68px - 78px); display:flex; align-items:flex-end;
-}
-@media (min-width:900px){ .hero{min-height:min(82svh,700px);} }
-.hero-media{position:absolute; inset:0; z-index:-2;}
-.hero-media picture{display:block; width:100%; height:100%;}
-.hero-img{width:100%; height:100%; object-fit:cover; object-position:50% 35%;}
-@media (min-width:900px){ .hero-img{object-position:62% 45%;} }
-.hero-scrim{
-  position:absolute; inset:0; z-index:-1;
-  background:linear-gradient(180deg, rgba(16,20,17,0) 0%, rgba(16,20,17,.08) 38%, rgba(16,20,17,.56) 72%, rgba(16,20,17,.60) 100%);
-}
-@media (min-width:900px){
-  .hero-scrim{
-    background:linear-gradient(90deg, rgba(16,20,17,.58) 0%, rgba(16,20,17,.46) 44%, rgba(16,20,17,.08) 76%, rgba(16,20,17,0) 100%);
-  }
-}
-.hero-body{padding-top:120px; padding-bottom:36px; width:100%;}
-@media (min-width:900px){ .hero-body{padding-top:72px; padding-bottom:64px;} }
-.hero h1{max-width:14ch; color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.48);}
-.hero-lede{font-size:20px; line-height:1.5; color:#F1F4F1; margin:18px 0 28px; max-width:38ch; text-shadow:0 1px 10px rgba(0,0,0,.45);}
-.hero-lede strong{color:#fff;}
+/* ---------- hero: tekst na jednolitym tle, pod nim czyste zdjęcie ---------- */
+.hero{display:flex; flex-direction:column;}
+.hero-body{order:1; width:100%; padding-top:40px; padding-bottom:32px;}
+@media (min-width:900px){ .hero-body{padding-top:56px; padding-bottom:40px;} }
+.hero h1{max-width:16ch;}
+.hero-lede{font-size:21px; line-height:1.5; margin:18px 0 28px; max-width:44ch;}
 .hero-cta{display:grid; gap:12px;}
 @media (min-width:560px){ .hero-cta{display:flex; flex-wrap:wrap; align-items:center;} .hero-cta .btn{white-space:nowrap;} }
-.hero .btn-line{color:#fff; border-color:rgba(255,255,255,.68); background:rgba(16,20,17,.48);}
-.hero .btn-line:hover{border-color:#fff; background:rgba(16,20,17,.64);}
-.hero-where{margin:24px 0 0; padding-top:16px; border-top:1px solid rgba(244,246,242,.32); font-size:16px; color:#E8EDE9; max-width:none; text-shadow:0 1px 8px rgba(0,0,0,.45);}
+.hero .btn-line{border-color:var(--ink);}
+.hero .btn-line:hover{background:var(--paper);}
+.hero-where{margin:24px 0 0; padding-top:16px; border-top:2px solid var(--line-2); font-size:17px; color:var(--ink-2); max-width:none;}
+.hero-media{order:2; width:100%; height:clamp(220px,34vw,380px); border-top:2px solid var(--line-2);}
+.hero-media picture{display:block; width:100%; height:100%;}
+.hero-img{width:100%; height:100%; object-fit:cover; object-position:50% 45%;}
 .review .hero-media[data-confirm]{outline-offset:-6px;}
 .review .hero-media[data-confirm]::before{top:8px; left:8px;}
 
@@ -228,7 +222,7 @@ a{color:inherit; text-underline-offset:3px; text-decoration-thickness:1.5px;}
 
 /* ---------- kalkulator (jedyny „głośny” element strony) ---------- */
 .calc{display:grid; gap:20px; grid-template-columns:minmax(0,1fr);}
-@media (min-width:900px){ .calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; align-items:start;} }
+@media (min-width:900px){ .calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:start;} }
 .calc-in{background:var(--paper); border:1px solid var(--line-2); border-radius:var(--r-m); padding:24px 20px;}
 @media (min-width:700px){ .calc-in{padding:32px;} }
 .calc-bar{font-size:14px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); padding-bottom:14px; margin:0 0 24px; border-bottom:1px solid var(--line);}
@@ -270,7 +264,11 @@ input[type=range]::-moz-range-thumb{width:26px; height:26px; border-radius:50%; 
 
 .calc-out{background:var(--slab); color:var(--on-slab); border-radius:var(--r-m); padding:28px 20px; position:relative;}
 @media (min-width:700px){ .calc-out{padding:32px;} }
-@media (min-width:900px){ .calc-out{position:sticky; top:92px;} }
+@media (min-width:900px){
+  .calc-out{grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); column-gap:48px;}
+  .calc-out .calc-bar,.calc-out .out-cta{grid-column:1 / -1; max-width:none;}
+  .calc-out .out-cta{display:flex; flex-wrap:wrap;}
+}
 .calc-out .calc-bar{color:var(--on-slab-2); border-bottom-color:rgba(244,246,242,.2);}
 .out-cap{font-size:16px; color:var(--on-slab-2); margin:0 0 6px;}
 .out-price{font-size:clamp(36px,9vw,48px); font-weight:700; letter-spacing:-.025em; line-height:1.08; color:#fff;}
@@ -278,12 +276,12 @@ input[type=range]::-moz-range-thumb{width:26px; height:26px; border-radius:50%; 
 .out-rows{margin:0; border-top:1px solid rgba(244,246,242,.2);}
 .out-row{display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-bottom:1px solid rgba(244,246,242,.2); font-size:17px;}
 .out-row[hidden]{display:none;}
-@media (max-width:620px){ .map-svg text{font-size:16px;} }
 .out-row dt{color:var(--on-slab-2);}
 .out-row dd{margin:0; font-weight:700; text-align:right; color:#fff;}
-.out-note{margin:20px 0 0; padding:14px 16px; border-radius:var(--r-s); background:rgba(244,246,242,.08); border:1px solid rgba(244,246,242,.24); font-size:16px; line-height:1.5; max-width:none; color:var(--on-slab);}
+.out-note{margin:0 0 24px; padding:14px 16px; border-radius:var(--r-s); background:rgba(244,246,242,.08); border:1px solid rgba(244,246,242,.24); font-size:16px; line-height:1.5; max-width:none; color:var(--on-slab);}
 .out-note.is-attn{border-color:var(--focus); background:rgba(240,166,58,.12);}
 .out-cta{display:grid; gap:12px; margin-top:24px;}
+.out-cta .btn{padding:10px 14px;}
 .out-cta .btn-line{color:var(--on-slab); border-color:rgba(244,246,242,.45);}
 .out-cta .btn-line:hover{border-color:#fff;}
 .calc-out.is-stale .out-price,.calc-out.is-stale .out-rows,.calc-out.is-stale .out-note{opacity:.35;}
@@ -293,6 +291,39 @@ input[type=range]::-moz-range-thumb{width:26px; height:26px; border-radius:50%; 
   .tick{animation:tick .28s ease;}
   @keyframes tick{from{opacity:.35}to{opacity:1}}
 }
+
+/* ---------- mapa zasięgu przy kalkulatorze ----------
+   Kolor punktu = co obejmuje cena. Kilometry drogą, okręgi są tylko orientacyjne. */
+:root{ --z1:#006B2E; --z2:#B45309; --z3:#6B7280; }
+:root[data-theme="dark"]{ --z1:#46D67E; --z2:#F0A63A; --z3:#9CA3AF; }
+.zasieg{margin:0; background:var(--paper); border:1px solid var(--line-2); border-radius:var(--r-m); overflow:hidden; min-width:0;}
+.zas-head{padding:20px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 20px;}
+.zas-head p{margin:0;}
+.zas-gdzie{font-weight:700; font-size:18px;}
+.zas-cena{font-size:17px; color:var(--ink-2);}
+.zas-cena b{font-size:26px; letter-spacing:-.02em; color:var(--ink);}
+.zas-zoom{display:flex; flex-wrap:wrap; gap:8px; padding:12px 20px 0;}
+.zas-zoom button{min-height:48px; padding:0 14px; font:inherit; font-size:16px; font-weight:600; color:var(--ink-2); background:transparent; border:1.5px solid var(--line-2); border-radius:var(--r-s); cursor:pointer;}
+.zas-zoom button[aria-pressed="true"]{color:var(--ink); border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink);}
+.zas-svg{display:block; width:100%; height:auto; aspect-ratio:250/232;}
+.zas-svg text{paint-order:stroke; stroke:var(--paper); stroke-linejoin:round; fill:var(--ink); pointer-events:none;}
+.zas-svg .pt{cursor:pointer;}
+.z1{fill:var(--z1);} .z2{fill:var(--z2);} .z3{fill:var(--z3);}
+.zas-blisko{padding:14px 20px; margin:0; max-width:none; font-size:16px; line-height:1.5; border-top:1px solid var(--line); color:var(--ink-2);}
+.zas-blisko b{color:var(--ink);}
+.zas-strefy details{border-top:1px solid var(--line);}
+.zas-strefy summary{display:flex; align-items:center; gap:12px; min-height:56px; padding:10px 20px; cursor:pointer; list-style:none; font-size:17px; line-height:1.35;}
+.zas-strefy summary::-webkit-details-marker{display:none;}
+.zas-strefy summary > span{flex:1;}
+.zas-strefy .cala{white-space:nowrap;}
+.zas-strefy summary small{font-size:15px; color:var(--ink-2); text-decoration:underline; text-underline-offset:3px; white-space:nowrap;}
+.zas-strefy .kol{flex:0 0 14px; width:14px; height:14px; border-radius:50%;}
+.zas-strefy details.tu{box-shadow:inset 5px 0 0 var(--ink);}
+.zas-strefy details.tu summary span{font-weight:700;}
+.zas-lista{max-height:300px; overflow:auto; padding:0 20px 12px; margin:0; list-style:none;}
+.zas-lista button{display:flex; justify-content:space-between; gap:12px; width:100%; min-height:48px; align-items:center; padding:6px 0; font:inherit; font-size:16px; text-align:left; color:var(--ink); background:transparent; border:0; border-bottom:1px solid var(--line); cursor:pointer;}
+.zas-lista button:hover{text-decoration:underline;}
+.zas-lista em{font-style:normal; color:var(--ink-2); white-space:nowrap;}
 
 /* ---------- dla dużych gospodarstw (B2B) ---------- */
 .b2b-grid{display:grid; gap:0; border-top:1px solid var(--line-2);}
@@ -364,21 +395,12 @@ td{font-weight:700;}
 .lb-foot a{display:inline-flex; align-items:center; min-height:48px; font-size:15px; font-weight:600; color:var(--ink-2); text-decoration:underline; text-underline-offset:3px;}
 .lb-foot a:hover{color:var(--ink);}
 
-/* ---------- dostawa + mapa zasięgu ---------- */
+/* ---------- warunki dostawy ---------- */
 .terms{display:grid; gap:0; margin:0; border-top:1px solid var(--line-2);}
 .term{padding:20px 0; border-bottom:1px solid var(--line);}
 .term dt{font-weight:700; font-size:18px;}
 .term dd{margin:6px 0 0; color:var(--ink-2); font-size:17px;}
 @media (min-width:800px){ .terms{grid-template-columns:1fr 1fr; column-gap:48px;} }
-
-.map-fig{margin:36px 0 0; border:1px solid var(--line-2); border-radius:var(--r-m); background:var(--paper); overflow:hidden;}
-.map-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 20px; padding:16px 20px; border-bottom:1px solid var(--line);}
-.map-title{font-weight:700; font-size:17px;}
-.map-legend{font-size:15px; color:var(--ink-2);}
-.map-svg{display:block; width:100%; height:auto;}
-.map-miasta text{paint-order:stroke; stroke:var(--paper); stroke-width:4px; stroke-linejoin:round;}
-.map-cap{padding:16px 20px; border-top:1px solid var(--line); font-size:16px; color:var(--ink-2); line-height:1.55;}
-.map-cap strong{color:var(--ink);}
 
 /* ---------- o nas ---------- */
 .about-grid{display:grid; gap:32px;}
@@ -443,7 +465,7 @@ td{font-weight:700;}
 
 /* ---------- tryb przeglądu: ?sprawdz ----------
    Podświetla wszystko, co wymaga potwierdzenia przed publikacją. */
-.review .table-wrap,.review .map-fig{overflow:visible;}
+.review .table-wrap{overflow:visible;}
 .review [data-confirm]{outline:2px dashed #D97706 !important; outline-offset:3px; position:relative;}
 .review [data-confirm]::before{
   content:"⚠ " attr(data-confirm); position:absolute; left:0; top:-22px; z-index:5;
@@ -457,14 +479,9 @@ td{font-weight:700;}
 
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="/" aria-label="Trębasiewicz — strona główna">
-      <svg width="42" height="27" viewBox="0 0 680 430" aria-hidden="true">
-        <path d="M30 205C120 132 245 142 336 180 235 222 120 248 30 205Z" fill="#009242"/>
-        <path d="M642 205C552 132 427 142 336 180 437 222 552 248 642 205Z" fill="#009242"/>
-        <path d="M168 207C212 160 272 150 336 166 400 150 460 160 504 202" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round"/>
-        <path d="M322 168H350L346 392H326Z" fill="currentColor"/>
-      </svg>
-      <span class="brand-name">Trębasiewicz</span>
+    <a class="brand" href="/" aria-label="Trębasiewicz, strona główna">
+      <img class="logo-j" src="/media/logo/logo.webp" alt="Trębasiewicz, wapno kredowe" width="884" height="120">
+      <img class="logo-c" src="/media/logo/logo-ciemne.webp" alt="Trębasiewicz, wapno kredowe" width="884" height="120">
     </a>
     <nav class="nav" aria-label="Sekcje strony">
       <a href="#kalkulator">Kalkulator</a>
@@ -495,7 +512,6 @@ td{font-weight:700;}
       <img class="hero-img" src="media/pole-zniwa.webp" alt="" width="1920" height="900" decoding="async" fetchpriority="high">
     </picture>
   </div>
-  <div class="hero-scrim"></div>
   <div class="wrap hero-body">
     <h1 id="h1">Wapno kredowe prosto z&nbsp;zakładu</h1>
     <p class="hero-lede">
@@ -544,7 +560,7 @@ td{font-weight:700;}
   <div class="wrap">
     <div class="sec-head">
       <h2 id="h-calc">Policz koszt dla swoich pól</h2>
-      <p>Cena zawiera towar i dowóz. Wynik można wysłać SMS-em — oddzwonimy z terminem.</p>
+      <p>Proszę wybrać miejscowość z listy albo z mapy. Cena i zasięg zmieniają się od razu, a wynik można wysłać SMS-em.</p>
     </div>
 
     <div class="calc">
@@ -570,7 +586,16 @@ td{font-weight:700;}
         </fieldset>
 
         <div class="field">
-          <label class="field-label" for="miasto">Najbliższe miasto</label>
+          <label class="field-label" for="inna">Cena, z którą Pan porównuje</label>
+          <div class="ha">
+            <input id="inna" name="inna" type="text" inputmode="decimal" autocomplete="off" maxlength="7" value="380" aria-describedby="innaHint">
+            <span aria-hidden="true">zł/t</span>
+          </div>
+          <p class="field-hint" id="innaHint">Netto, z dowozem. Proszę wpisać cenę ze swojej hurtowni albo innej oferty.</p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="miasto">Pana miejscowość albo najbliższa z listy</label>
           <div class="ha">
             <select id="miasto" aria-describedby="kmHint"><option value="">Proszę wybrać z listy</option></select>
           </div>
@@ -583,24 +608,32 @@ td{font-weight:700;}
           </div>
           <input id="km" type="range" min="1" max="300" step="1" value="40" aria-describedby="kmHint">
           <div class="range-ends num" aria-hidden="true"><span>1 km</span><span class="range-zone">50 km w cenie</span><span>300 km</span></div>
-          <p class="field-hint" id="kmHint">Dowozimy do ok. 135 km, dalej zostaje odbiór z zakładu. Po wyborze miasta kilometry wpisują się same, w przybliżeniu. Suwakiem można je poprawić. <a id="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=Golina-Kolonia+71%2C+62-590+Golina&amp;travelmode=driving" target="_blank" rel="noopener">Sprawdź dokładną trasę w Google Maps</a></p>
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="inna">Cena, z którą Pan porównuje</label>
-          <div class="ha">
-            <input id="inna" name="inna" type="text" inputmode="decimal" autocomplete="off" maxlength="7" value="380" aria-describedby="innaHint">
-            <span aria-hidden="true">zł/t</span>
-          </div>
-          <p class="field-hint" id="innaHint">Netto, z dowozem. Proszę wpisać cenę ze swojej hurtowni albo innej oferty.</p>
+          <p class="field-hint" id="kmHint">Po wyborze miejscowości kilometry wpisują się same, w przybliżeniu. Suwakiem można je poprawić. <a id="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=Golina-Kolonia+71%2C+62-590+Golina&amp;travelmode=driving" target="_blank" rel="noopener">Sprawdź dokładną trasę w Google Maps</a></p>
         </div>
       </form>
 
+      <figure class="zasieg" id="zasieg" aria-label="Zasięg dostaw i ceny">
+        <div class="zas-head">
+          <p class="zas-gdzie num" id="zGdzie">40 km od zakładu</p>
+          <p class="zas-cena num"><b id="zCena">320 zł/t</b> <span id="zOpis">netto, dowóz w cenie</span></p>
+        </div>
+        <div class="zas-zoom" role="group" aria-label="Widok mapy">
+          <button type="button" data-widok="zasieg" aria-pressed="true">Cały zasięg</button>
+          <button type="button" data-widok="poznan" aria-pressed="false">Okolice Poznania</button>
+        </div>
+        <svg class="zas-svg" id="zMapa" role="img" aria-label="Mapa miejscowości wokół Goliny-Kolonii z podziałem na dowóz w cenie, dowóz z dopłatą i odbiór w zakładzie. Te same dane są na listach pod mapą."></svg>
+        <p class="zas-blisko" id="zBlisko"></p>
+        <div class="zas-strefy" id="zStrefy"></div>
+      </figure>
+
       <div class="calc-out" aria-live="polite" aria-atomic="false">
         <p class="calc-bar">Wyliczenie orientacyjne</p>
+        <div>
         <p class="out-cap" id="cap">Cena za tonę z dowozem</p>
         <div class="out-price num" id="pT">320 zł</div>
         <p class="out-unit">netto, do ceny doliczamy VAT²</p>
+        <p class="out-note" id="note">Transport w cenie: jest Pan w strefie do 50 km.</p>
+        </div>
 
         <dl class="out-rows">
           <div class="out-row"><dt>Potrzebna ilość</dt><dd class="num" id="need">50 t</dd></div>
@@ -609,8 +642,6 @@ td{font-weight:700;}
           <div class="out-row"><dt>Koszt na hektar</dt><dd class="num" id="perHa">160 zł/ha</dd></div>
           <div class="out-row" id="saveRow"><dt id="saveL">Taniej niż przy 380 zł/t³</dt><dd class="num" id="save">3 000 zł</dd></div>
         </dl>
-
-        <p class="out-note" id="note">Transport w cenie: jest Pan w strefie do 50 km.</p>
 
         <div class="out-cta">
           <a class="btn btn-go" id="smsBtn" href="sms:+48575377793">
@@ -624,7 +655,7 @@ td{font-weight:700;}
         </div>
       </div>
     </div>
-    <p class="calc-foot">Wyliczenie orientacyjne. Ostateczną cenę i termin potwierdzamy telefonicznie. Kilometry do miast policzone na danych <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© autorów OpenStreetMap</a>.</p>
+    <p class="calc-foot">Wyliczenie orientacyjne. Ostateczną cenę i termin potwierdzamy telefonicznie. O cenie decydują kilometry drogą, okręgi na mapie są przybliżone. Kilometry i położenie miejscowości na danych <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© autorów OpenStreetMap</a>.</p>
   </div>
 </section>
 
@@ -770,7 +801,7 @@ td{font-weight:700;}
   </div>
 </section>
 
-<!-- 7. WARUNKI DOSTAWY + STATYCZNA MAPA ZASIĘGU -->
+<!-- 7. WARUNKI DOSTAWY (mapa zasięgu jest przy kalkulatorze) -->
 <section class="sec" id="dostawa" aria-labelledby="h-terms">
   <div class="wrap">
     <div class="sec-head">
@@ -780,10 +811,9 @@ td{font-weight:700;}
     <dl class="terms">
       <div class="term" data-confirm="24 czy 25 t?"><dt>Najmniejsza dostawa</dt><dd>Pełne auto, 25 ton.</dd></div>
       <div class="term"><dt>Transport w cenie</dt><dd>Do 50 km od zakładu w Golinie-Kolonii, przy pełnym aucie 25 t.</dd></div>
-      <div class="term"><dt>Powyżej 50 km</dt><dd>5 zł netto za każdy kilometr ponad 50, za całe auto. Dowozimy do ok. 135 km. Dalej sprzedajemy z odbiorem w zakładzie, własnym transportem albo przez przewoźnika.</dd></div>
+      <div class="term"><dt>Powyżej 50 km</dt><dd>5 zł netto za każdy kilometr ponad 50, za całe auto. Dowozimy do ok. 135 km. Dalej sprzedajemy z odbiorem w zakładzie, własnym transportem albo przez przewoźnika. <a href="#zasieg">Zobacz miejscowości na mapie</a>.</dd></div>
       <div class="term" data-confirm="dzielenie auta"><dt>Wspólne auto z sąsiadem</dt><dd>Jeden skład można podzielić między dwa gospodarstwa w pobliżu.</dd></div>
       <div class="term" data-confirm="wymagania rozładunku"><dt>Rozładunek</dt><dd>Potrzebna ładowarka lub wózek do big-bagów.</dd></div>
-      <div class="term"><dt>Dokumenty</dt><dd>Świadectwo badań z partii przy każdej dostawie. Na życzenie wysyłamy je wcześniej.</dd></div>
     </dl>
 
     <div class="photo-grid-2">
@@ -797,70 +827,6 @@ td{font-weight:700;}
       </figure>
     </div>
 
-    <figure class="map-fig">
-      <div class="map-head">
-        <span class="map-title">Zasięg dostaw z Goliny-Kolonii</span>
-        <span class="map-legend num">Schemat · do ok. 50 km transport w cenie, dowóz do ok. 135 km</span>
-      </div>
-      <svg class="map-svg" viewBox="55 -22 640 470" data-vb-mobile="160 -22 470 470" role="img" aria-label="Schematyczna mapa dostaw z Goliny-Kolonii: strefa do około 50 km drogą z transportem w cenie i granica dowozu około 135 km. Zaznaczone miasta: Konin, Września, Gniezno, Poznań, Dopiewo, Koło, Turek, Kalisz.">
-        <!-- delikatna siatka techniczna -->
-        <g stroke="var(--line)" stroke-width="1">
-          <line x1="55" y1="215" x2="695" y2="215" stroke-dasharray="3 5"/>
-          <line x1="395" y1="-22" x2="395" y2="448" stroke-dasharray="3 5"/>
-        </g>
-
-        <!-- granica dowozu ok. 135 km drogą (ok. 105 km w linii prostej) i strefa ok. 50 km z transportem w cenie -->
-        <circle cx="395" cy="215" r="223" fill="none" stroke="var(--line-2)" stroke-width="1" stroke-dasharray="4 4"/>
-        <circle cx="395" cy="215" r="82.5" fill="var(--stone)" fill-opacity=".65" stroke="var(--ink)" stroke-width="1.5"/>
-
-        <text x="395" y="14" text-anchor="middle" fill="var(--ink-2)" font-size="13">dowóz do ~135 km</text>
-        <text x="385" y="256" text-anchor="middle" fill="var(--ink-2)" font-size="13" font-weight="700" letter-spacing="0.04em">W CENIE</text>
-        <text x="385" y="272" text-anchor="middle" fill="var(--ink-2)" font-size="12">do ~50 km</text>
-
-        <!-- kierunek północny -->
-        <g transform="translate(605 12)" fill="var(--ink-2)" stroke="var(--ink-2)" stroke-width="1.2">
-          <line x1="0" y1="18" x2="0" y2="0"/>
-          <path d="M-3.5 5L0 0L3.5 5" fill="none"/>
-          <text x="0" y="-5" text-anchor="middle" stroke="none" font-size="12" font-weight="700">N</text>
-        </g>
-
-        <!-- miasta: położenie wg współrzędnych, 2,1 px/km w linii prostej od Goliny -->
-        <g font-size="14" fill="var(--ink)" class="map-miasta">
-          <circle cx="250" cy="177" r="4" fill="var(--ink)"/>
-          <text x="250" y="164" text-anchor="middle" font-weight="700">Poznań</text>
-
-          <circle cx="223" cy="188" r="3.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
-          <text x="223" y="209" text-anchor="middle" fill="var(--ink-2)">Dopiewo</text>
-
-          <circle cx="345" cy="147" r="3.5" fill="var(--ink)"/>
-          <text x="345" y="135" text-anchor="middle">Gniezno</text>
-
-          <circle cx="343" cy="196" r="3.5" fill="var(--ink)"/>
-          <text x="335" y="201" text-anchor="end">Września</text>
-
-          <circle cx="442" cy="220" r="3.5" fill="var(--ink)"/>
-          <text x="442" y="238" text-anchor="middle">Konin</text>
-
-          <circle cx="497" cy="225" r="3.5" fill="var(--ink)"/>
-          <text x="506" y="230" text-anchor="start">Koło</text>
-
-          <circle cx="477" cy="268" r="3.5" fill="var(--ink)"/>
-          <text x="486" y="273" text-anchor="start">Turek</text>
-
-          <circle cx="418" cy="328" r="3.5" fill="var(--ink)"/>
-          <text x="418" y="346" text-anchor="middle">Kalisz</text>
-
-          <!-- Golina-Kolonia (zakład) -->
-          <line x1="398" y1="208" x2="406" y2="190" stroke="var(--ink)" stroke-width="1.2"/>
-          <circle cx="395" cy="215" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
-          <circle cx="395" cy="215" r="3" fill="var(--ink)"/>
-          <text x="404" y="184" text-anchor="start" font-weight="800" font-size="15">Golina-Kolonia</text>
-        </g>
-      </svg>
-      <figcaption class="map-cap">
-        <strong>Do gminy Dopiewo i w okolice Poznania (ok. 103–110 km)</strong> też dowozimy. Dopłata wynosi tam 265–300 zł netto za auto, czyli ok. 331–332 zł/t z dowozem.
-      </figcaption>
-    </figure>
   </div>
 </section>
 
@@ -939,6 +905,10 @@ td{font-weight:700;}
         <p>Nie. Granulat trzyma formę do wysiewu i rozpada się dopiero pod wpływem wilgoci w glebie. Dlatego dokładnie go suszymy przed pakowaniem.</p>
       </details>
       <details>
+        <summary>Czy dowozicie pod Poznań, na przykład do Dopiewa?</summary>
+        <p>Tak. Gmina Dopiewo (między innymi Dopiewo, Dopiewiec, Konarzewo, Skórzewo, Palędzie, Dąbrówka i Więckowice) leży ok. 102–116 km od zakładu, więc tona z dowozem kosztuje ok. 330–333 zł netto przy pełnym aucie. Dojeżdżamy też w okolice Komornik, Tarnowa Podgórnego, Stęszewa, Buku, Rokietnicy, Mosiny i Kórnika. <a href="#kalkulator">Sprawdź cenę dla swojej miejscowości</a>.</p>
+      </details>
+      <details>
         <summary>Mam mniej niż 25 ton. Co wtedy?</summary>
         <p>Najtaniej wychodzi pełne auto. Resztę może wziąć sąsiad — dzielimy skład między dwa gospodarstwa w pobliżu. Kalkulator pokazuje, ile ton zostaje wolnych.</p>
       </details>
@@ -987,9 +957,9 @@ td{font-weight:700;}
         <h2>Zakład</h2>
         <p>Golina-Kolonia 71<br>62-590 Golina<br>powiat koniński</p>
       </div>
-      <div data-confirm="adres siedziby z CEIDG (Poznań?)">
+      <div>
         <h2>Dane firmy</h2>
-        <p>Tomasz Trębasiewicz<br><span class="num">NIP 782-120-19-15</span><br><span class="num">REGON 630722719</span></p>
+        <p>Tomasz Trębasiewicz<br>ul. Bułgarska 59A/125<br>60-320 Poznań<br><span class="num">NIP 782-120-19-15</span><br><span class="num">REGON 630722719</span></p>
       </div>
     </div>
     <div class="foot-bar">
@@ -1021,6 +991,7 @@ td{font-weight:700;}
   <a class="btn btn-line" href="#kalkulator">Policz</a>
 </div>
 
+<script src="/js/miejscowosci.js"></script>
 <script>
 (function(){
   'use strict';
@@ -1042,9 +1013,6 @@ td{font-weight:700;}
     BB_ODBIOR:   192    // zł netto za 1 big-bag przy odbiorze w zakładzie (ustalone 12.2026)
   };
 
-  /* Miejscowość:kilometry drogą od zakładu (Golina-Kolonia 71). Policzone 12.2026 na danych OpenStreetMap:
-     najkrótsza trasa, która trwa najwyżej 15% dłużej od najszybszej. Porównane z Google Maps na próbie miast. */
-  var MIASTA = 'Aleksandrów Kujawski:102|Aleksandrów Łódzki:115|Barcin:84|Bełchatów:176|Borek Wielkopolski:85|Brodnica:183|Brzeg Dolny:177|Brześć Kujawski:83|Brzeziny:142|Bydgoszcz:124|Chełmno:157|Chełmża:134|Chodzież:141|Ciechocinek:109|Czerniejewo:57|Częstochowa:265|Dobrzyca:69|Dopiewo:108|Głowno:141|Gniewkowo:92|Gniezno:58|Golina:3|Gorzów Wielkopolski:246|Gostynin:110|Gostyń:104|Grodzisk Wielkopolski:135|Grudziądz:184|Inowrocław:78|Izbica Kujawska:60|Janikowo:74|Janowiec Wielkopolski:88|Jarocin:63|Jelcz-Laskowice:176|Kalisz:65|Kazimierz Biskupi:15|Kępno:138|Kleczew:24|Kluczbork:183|Kłecko:76|Kłodawa:60|Koluszki:161|Koło:39|Konin:10|Konstantynów Łódzki:121|Kostrzyn:71|Kościan:136|Kowal:91|Koźmin Wielkopolski:80|Kórnik:92|Kramsk:24|Krośniewice:79|Krotoszyn:95|Kruszwica:63|Książ Wielkopolski:87|Kutno:95|Legnica:264|Leszno:164|Lipno:122|Luboń:92|Lubraniec:75|Łabiszyn:95|Łask:132|Łęczyca:101|Łowicz:164|Łódź:137|Mieścisko:91|Miłosław:60|Mogilno:61|Mosina:103|Murowana Goślina:108|Nakło nad Notecią:131|Namysłów:176|Nekla:57|Nowe Skalmierzyce:74|Nowy Tomyśl:152|Oborniki:140|Odolanów:103|Oleśnica:159|Opatówek:73|Opole:230|Ostrów Wielkopolski:88|Ostrzeszów:121|Ozorków:109|Pabianice:132|Pakość:80|Piła:167|Piotrków Kujawski:58|Piotrków Trybunalski:192|Pleszew:61|Płock:134|Pobiedziska:80|Poddębice:100|Poznań:92|Pyzdry:35|Radziejów:67|Rawicz:131|Rychwał:28|Rypin:153|Sieradz:102|Sierpc:159|Skierniewice:173|Skoki:99|Słupca:20|Sochaczew:179|Solec Kujawski:133|Sompolno:40|Stare Miasto:15|Strzałkowo:25|Strzelno:57|Sulmierzyce:108|Swarzędz:82|Szamotuły:136|Ślesin:28|Śrem:94|Środa Wielkopolska:70|Świecie:198|Tarnowo Podgórne:111|Toruń:114|Trzcianka:191|Trzebnica:150|Trzemeszno:56|Tuliszków:28|Turek:45|Uniejów:71|Warszawa:239|Warta:85|Wąbrzeźno:162|Wągrowiec:103|Wieluń:146|Witkowo:41|Włocławek:98|Wolsztyn:158|Wołów:173|Wrocław:195|Września:42|Wschowa:180|Zagórów:25|Zduny:102|Zduńska Wola:114|Zgierz:108|Zielona Góra:236|Złotów:206|Żnin:97';
   var miasto = '';
 
   var $ = function(id){ return document.getElementById(id); };
@@ -1135,27 +1103,177 @@ td{font-weight:700;}
 
     var body = 'Dzień dobry, proszę o wycenę wapna kredowego. ' +
       'Powierzchnia: ' + nf1.format(ha) + ' ha, dawka ' + nf1.format(dw) + ' t/ha (' + nf1.format(need) + ' t). ' +
-      'Odległość od Goliny: ok. ' + d + ' km. ' + (miasto ? 'Najbliższe miasto: ' + miasto + '. ' : '') +
+      'Odległość od Goliny: ok. ' + d + ' km. ' + (miasto ? 'Najbliższa miejscowość z listy: ' + miasto + '. ' : '') +
       (odbior ? 'Odbiór w zakładzie (' + nf.format(bb) + ' big-bag.). ' : '') + 'Miejscowość: ';
     var href = 'sms:' + CFG.TEL + '?&body=' + encodeURIComponent(body);
+    pokazZasieg(d, perTon, odbior);
     $('smsBtn').href = href; $('smsBtn2').href = href;
   }
 
-  /* Wybór miasta ustawia suwak. Ręczna zmiana suwaka nie kasuje miasta (klient poprawia kilometry do swojej wsi). */
+  /* ---------- miejscowości: lista wyboru, mapa i listy stref (dane: js/miejscowosci.js) ---------- */
+  function strefa(k){ return k <= CFG.STREFA ? 1 : (k <= CFG.DOWOZ_MAX ? 2 : 3); }
+  function cenaT(k){
+    return strefa(k) === 3 ? CFG.BB_ODBIOR / CFG.BB_T : CFG.CENA + Math.max(0, k - CFG.STREFA) * CFG.STAWKA_KM / CFG.AUTO;
+  }
+  var ZAKLAD = {lat:52.248, lon:18.129};
+  /* Dane są ułożone od największych miejscowości: ta kolejność decyduje, czyja nazwa mieści się na mapie. */
+  var MIEJSCA = (window.MIEJSCOWOSCI || []).map(function(m){
+    return {n:m[0], km:m[1], g:m[4] || '', s:strefa(m[1]),
+      x:(m[3] - ZAKLAD.lon) * 68.15, y:(ZAKLAD.lat - m[2]) * 111.3};  // km w linii prostej od zakładu
+  });
+  function nazwa(m){ return m.g && m.g !== m.n ? m.n + ' (gm. ' + m.g + ')' : m.n; }
+  function odmien(n, a, b, c){ return n === 1 ? a : (n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? b : c); }
+
+  /* Kadry mapy w km od zakładu: [lewa, góra, szerokość, wysokość] */
+  var KADRY = {zasieg:[-125, -116, 250, 232], poznan:[-117, -50, 70, 65], daleko:[-222, -200, 440, 408.3]};
+  var kadr = 'zasieg', wybrane = null, pokazZasieg = function(){};
+
   (function(){
-    var sel = $('miasto'), trasa = $('trasa'), baza = trasa.href;
-    MIASTA.split('|').map(function(x){ var p = x.split(':'); return {n:p[0], km:+p[1]}; }).forEach(function(m){
-      var o = document.createElement('option'); o.value = m.km; o.textContent = m.n + ', ok. ' + m.km + ' km';
-      o.setAttribute('data-n', m.n); sel.appendChild(o);
+    var svg = $('zMapa'), sel = $('miasto'), trasa = $('trasa'), baza = trasa.href, stan = {d:40};
+    if (!MIEJSCA.length) return;
+    var pl = function(a, b){ return a.n.localeCompare(b.n, 'pl'); };
+
+    /* lista wyboru: najpierw miasta, potem wsie pod Poznaniem według gmin */
+    function opcja(m){
+      var o = document.createElement('option'); o.value = MIEJSCA.indexOf(m);
+      o.textContent = m.n + ', ok. ' + m.km + ' km'; return o;
+    }
+    function grupa(etykieta, lista){
+      var g = document.createElement('optgroup'); g.label = etykieta;
+      lista.sort(pl).forEach(function(m){ g.appendChild(opcja(m)); }); sel.appendChild(g);
+    }
+    var gminy = {};
+    MIEJSCA.forEach(function(m){ if (m.g) (gminy[m.g] = gminy[m.g] || []).push(m); });
+    grupa('Miasta i większe miejscowości', MIEJSCA.filter(function(m){ return !m.g; }));
+    Object.keys(gminy).sort(function(a, b){ return a.localeCompare(b, 'pl'); }).forEach(function(g){ grupa('Pod Poznaniem: gmina ' + g, gminy[g]); });
+
+    /* listy: co się łapie w którą cenę */
+    var opis = [
+      ['Dowóz w cenie, do ' + CFG.STREFA + ' km', CFG.CENA + ' zł/t'],
+      ['Dowóz z dopłatą, ' + (CFG.STREFA + 1) + '–' + CFG.DOWOZ_MAX + ' km', CFG.CENA + '–' + Math.round(cenaT(CFG.DOWOZ_MAX)) + ' zł/t'],
+      ['Odbiór w zakładzie, ponad ' + CFG.DOWOZ_MAX + ' km', Math.round(cenaT(CFG.DOWOZ_MAX + 1)) + ' zł/t bez dowozu']
+    ];
+    var boxy = opis.map(function(o, i){
+      var lista = MIEJSCA.filter(function(m){ return m.s === i + 1; }).sort(function(a, b){ return a.km - b.km || pl(a, b); });
+      var d = document.createElement('details'), h = document.createElement('summary'), ul = document.createElement('ul');
+      h.innerHTML = '<svg class="kol" viewBox="0 0 14 14" aria-hidden="true"><circle class="z' + (i + 1) + '" cx="7" cy="7" r="7"/></svg><span class="num"></span><small class="num"></small>';
+      h.querySelector('span').innerHTML = o[0] + ': <span class="cala">' + o[1] + '</span>';
+      h.querySelector('small').textContent = lista.length + ' ' + odmien(lista.length, 'miejscowość', 'miejscowości', 'miejscowości');
+      ul.className = 'zas-lista num';
+      lista.forEach(function(m){
+        var li = document.createElement('li'), b = document.createElement('button'), e = document.createElement('em');
+        b.type = 'button'; b.textContent = nazwa(m); e.textContent = m.km + ' km · ' + zl(cenaT(m.km)) + '/t';
+        b.appendChild(e); b.addEventListener('click', function(){ wybierz(m); }); li.appendChild(b); ul.appendChild(li);
+      });
+      d.appendChild(h); d.appendChild(ul); $('zStrefy').appendChild(d); return d;
     });
-    function zmiana(){
-      var o = sel.options[sel.selectedIndex]; miasto = o.getAttribute('data-n') || '';
-      trasa.href = baza + (miasto ? '&destination=' + encodeURIComponent(miasto + ', Polska') : '');
-      if (miasto) km.value = o.value;
+
+    function odl(m){ return Math.hypot(m.x - wybrane.x, m.y - wybrane.y); }
+    function bliskie(m, d){ return Math.abs(m.km - d) <= 5; }
+
+    function rysuj(){
+      var v = KADRY[kadr], w = svg.clientWidth || 500, k = v[2] / w;  // k = ile km ma jeden piksel
+      var h = v[3] / k, html = '', zajete = [];
+      svg.setAttribute('viewBox', v.join(' '));
+      function X(p){ return (p - v[0]) / k; } function Y(p){ return (p - v[1]) / k; }
+      function wolne(b){
+        if (b[0] < 4 || b[1] < 2 || b[2] > w - 4 || b[3] > h - 2) return false;
+        return !zajete.some(function(z){ return b[0] < z[2] && b[2] > z[0] && b[1] < z[3] && b[3] > z[1]; });
+      }
+      function podpis(m, px, waga, odst){
+        var x = X(m.x), y = Y(m.y), sz = m.n.length * px * (waga > 600 ? .62 : .57), r = odst;
+        var proby = [[x + r, y + px * .36, 'start'], [x - r, y + px * .36, 'end'], [x, y - r - 1, 'middle'], [x, y + r + px * .8, 'middle']];
+        for (var i = 0; i < 4; i++){
+          var p = proby[i], lewa = p[2] === 'start' ? p[0] : (p[2] === 'end' ? p[0] - sz : p[0] - sz / 2);
+          var b = [lewa - 3, p[1] - px * .85, lewa + sz + 3, p[1] + px * .3];
+          if (wolne(b)){
+            zajete.push(b);
+            return '<text x="' + (p[0] * k + v[0]) + '" y="' + (p[1] * k + v[1]) + '" text-anchor="' + p[2] + '" font-size="' + px * k +
+              '" font-weight="' + waga + '" stroke-width="' + 4 * k + '">' + m.n + '</text>';
+          }
+        }
+        return '';
+      }
+      /* okręgi: dobrane tak, żeby dzieliły miejscowości jak najbliżej kilometrów drogą (50 km drogą to ok. 39 km w linii prostej) */
+      html += '<circle r="111" fill="none" stroke="var(--z2)" stroke-width="' + 2 * k + '" stroke-dasharray="' + 7 * k + ' ' + 5 * k + '"/>' +
+              '<circle r="39" fill="var(--z1)" fill-opacity=".10" stroke="var(--z1)" stroke-width="' + 2 * k + '"/>';
+      if (wybrane) html += '<line x1="0" y1="0" x2="' + wybrane.x + '" y2="' + wybrane.y + '" stroke="var(--ink)" stroke-width="' + 2.5 * k + '"/>';
+      var kropki = '', mocne = '';
+      MIEJSCA.forEach(function(m, i){
+        if (m === wybrane) return;
+        var b = bliskie(m, stan.d), r = (m.g ? (kadr === 'poznan' ? 4.5 : 2) : 4) + (b ? 1.5 : 0);
+        var c = '<circle class="pt z' + m.s + '" data-i="' + i + '" cx="' + m.x.toFixed(2) + '" cy="' + m.y.toFixed(2) + '" r="' + r * k + '"' +
+          (b ? ' stroke="var(--ink)" stroke-width="' + 2 * k + '"' : '') + '><title>' + nazwa(m) + ', ok. ' + m.km + ' km, ' + zl(cenaT(m.km)) + '/t' + (m.s === 3 ? ' w zakładzie' : ' z dowozem') + '</title></circle>';
+        if (b) mocne += c; else kropki += c;
+      });
+      html += kropki + mocne;
+      /* zakład i wybrana miejscowość */
+      html += '<circle r="' + 8 * k + '" fill="var(--paper)" stroke="var(--ink)" stroke-width="' + 3 * k + '"/><circle r="' + 3 * k + '" fill="var(--ink)"/>';
+      zajete.push([X(0) - 10, Y(0) - 10, X(0) + 10, Y(0) + 10]);
+      if (wybrane){
+        html += '<circle class="z' + wybrane.s + '" cx="' + wybrane.x + '" cy="' + wybrane.y + '" r="' + 8 * k + '" stroke="var(--ink)" stroke-width="' + 3 * k + '"/>';
+        html += podpis(wybrane, 18, 700, 13);
+      }
+      html += podpis({n:'Golina-Kolonia', x:0, y:0}, 16, 700, 13);
+      var ile = 0, limit = kadr === 'poznan' ? 60 : (w < 420 ? 14 : 24);
+      MIEJSCA.some(function(m){
+        if (m === wybrane || (m.g && kadr !== 'poznan')) return false;
+        var t = podpis(m, kadr === 'poznan' ? 13.5 : 14.5, 500, 8); if (t){ html += t; ile++; }
+        return ile >= limit;
+      });
+      svg.innerHTML = html;
+    }
+
+    function widok(n){
+      kadr = n;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-widok]'), function(b){
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-widok') === n)); });
+      rysuj();
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-widok]'), function(b){
+      b.addEventListener('click', function(){ widok(b.getAttribute('data-widok')); }); });
+
+    /* Wybór miejscowości ustawia suwak. Ręczna zmiana suwaka nie kasuje wyboru (klient poprawia kilometry do swojej wsi). */
+    function wybierz(m){
+      wybrane = m; miasto = m ? nazwa(m) : ''; sel.value = m ? String(MIEJSCA.indexOf(m)) : '';
+      trasa.href = baza + (m ? '&destination=' + encodeURIComponent((m.g ? m.n + ', gmina ' + m.g : m.n) + ', Polska') : '');
+      if (m){
+        km.value = m.km;
+        var v = KADRY[kadr], poza = m.x < v[0] || m.x > v[0] + v[2] || m.y < v[1] || m.y > v[1] + v[3];
+        var z = KADRY.zasieg, wZasiegu = m.x > z[0] && m.x < z[0] + z[2] && m.y > z[1] && m.y < z[1] + z[3];
+        if (poza || (kadr === 'daleko' && wZasiegu)) widok(wZasiegu ? 'zasieg' : 'daleko');
+      }
       calc();
     }
-    sel.addEventListener('change', zmiana);
-    if (sel.value) zmiana();  // przeglądarka przywróciła wybór po odświeżeniu
+    sel.addEventListener('change', function(){ wybierz(sel.value === '' ? null : MIEJSCA[+sel.value]); });
+
+    /* Punkty są małe, więc dotknięcie mapy wybiera najbliższą miejscowość w promieniu 24 px. */
+    svg.addEventListener('click', function(e){
+      var r = svg.getBoundingClientRect(), v = KADRY[kadr], k = v[2] / r.width;
+      var x = (e.clientX - r.left) * k + v[0], y = (e.clientY - r.top) * k + v[1], naj = null, min = 24 * k;
+      MIEJSCA.forEach(function(m){ var o = Math.hypot(m.x - x, m.y - y); if (o < min){ min = o; naj = m; } });
+      if (naj) wybierz(naj);
+    });
+
+    pokazZasieg = function(d, perTon, odbior){
+      stan.d = d;
+      $('zGdzie').textContent = !wybrane ? d + ' km od zakładu' : (wybrane.km === d ? wybrane.n + ', ok. ' + d + ' km' : 'Okolice: ' + wybrane.n + ', ' + d + ' km');
+      $('zCena').textContent = zl(perTon) + '/t';
+      $('zOpis').textContent = odbior ? 'netto, odbiór w zakładzie' : (d <= CFG.STREFA ? 'netto, dowóz w cenie' : 'netto z dowozem');
+      boxy.forEach(function(b, i){ b.classList.toggle('tu', strefa(d) === i + 1); });
+      var obok = MIEJSCA.filter(function(m){ return m !== wybrane && bliskie(m, d); }), p = $('zBlisko');
+      p.hidden = !obok.length; p.textContent = '';
+      if (obok.length){
+        if (wybrane) obok.sort(function(a, c){ return odl(a) - odl(c); });
+        var b = document.createElement('b'); b.textContent = 'Podobnie daleko (' + Math.max(1, d - 5) + '–' + (d + 5) + ' km): '; p.appendChild(b);
+        var reszta = obok.length - 8;
+        p.appendChild(document.createTextNode(obok.slice(0, 8).map(function(m){ return m.n; }).join(', ') +
+          (reszta > 0 ? ' i ' + reszta + ' ' + odmien(reszta, 'inna', 'inne', 'innych') : '') + '.'));
+      }
+      rysuj();
+    };
+    var czas; window.addEventListener('resize', function(){ clearTimeout(czas); czas = setTimeout(rysuj, 120); });
+    if (sel.value) wybierz(MIEJSCA[+sel.value]);  // przeglądarka przywróciła wybór po odświeżeniu
   })();
 
   haIn.addEventListener('input', calc);
@@ -1205,15 +1323,6 @@ td{font-weight:700;}
   }
 })();
 
-  /* Mapa strefy: na wąskim ekranie przycinamy viewBox do okręgu, żeby napisy były czytelne */
-  (function(){
-    var m = document.querySelector('.map-svg[data-vb-mobile]');
-    if(!m || !window.matchMedia) return;
-    var full = m.getAttribute('viewBox'), crop = m.getAttribute('data-vb-mobile');
-    var mq = window.matchMedia('(max-width: 620px)');
-    function fit(){ m.setAttribute('viewBox', mq.matches ? crop : full); }
-    fit(); if(mq.addEventListener) mq.addEventListener('change', fit);
-  })();
 </script>
 </body>
 </html>
