@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wapno kredowe granulowane prosto z zakładu — Trębasiewicz, Golina</title>
-<meta name="description" content="Wapno kredowe granulowane prosto z zakładu w Golinie-Kolonii. Reaktywność 96% (badanie PCBC). Dowóz własnym autem, 320 zł/t netto z transportem do 50 km.">
+<meta name="description" content="Wapno kredowe granulowane prosto z zakładu w Golinie-Kolonii. Reaktywność 96% (badanie PCBC). Od 1 big-baga z zakładu albo pełnym autem, 320 zł/t netto z transportem do 50 km.">
 <link rel="canonical" href="https://trebasiewicz.pl/">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -22,7 +22,7 @@ try{n===sys()?localStorage.removeItem(k):localStorage.setItem(k,n);}catch(e){}do
 <meta property="og:locale" content="pl_PL">
 <meta property="og:url" content="https://trebasiewicz.pl/">
 <meta property="og:title" content="Wapno kredowe prosto z zakładu — Trębasiewicz">
-<meta property="og:description" content="Reaktywność 96%. Dowóz własnym autem, 320 zł/t netto z transportem do 50 km. Policz koszt dla swojego gospodarstwa.">
+<meta property="og:description" content="Reaktywność 96%. Od 1 big-baga z zakładu albo pełnym autem, 320 zł/t netto z transportem do 50 km. Policz koszt dla swojego gospodarstwa.">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
@@ -34,7 +34,7 @@ try{n===sys()?localStorage.removeItem(k):localStorage.setItem(k,n);}catch(e){}do
   "legalName": "Tomasz Trębasiewicz",
   "url": "https://trebasiewicz.pl/",
   "logo": "https://trebasiewicz.pl/media/logo/logo.webp",
-  "telephone": "+48575377793",
+  "telephone": ["+48575377793", "+48601733421"],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Golina-Kolonia 71",
@@ -412,6 +412,20 @@ td{font-weight:700;}
 .about-fact dt{font-size:15px; color:var(--ink-2);}
 .about-fact dd{margin:0; font-weight:700; font-size:17px;}
 
+/* ---------- mniej niż 25 t ---------- */
+.small-grid{display:grid; gap:0; border-top:1px solid var(--line-2);}
+.small-item{padding:24px 0; border-bottom:1px solid var(--line); display:grid; gap:12px; align-content:start;}
+.small-item p{margin:0; color:var(--ink-2); font-size:17px;}
+.small-item p b{color:var(--ink);}
+.small-item .btn{justify-self:start;}
+@media (min-width:800px){ .small-grid{grid-template-columns:1fr 1fr; column-gap:48px; border-top:0;} .small-item{border-bottom:0; border-top:2px solid var(--line-2);} }
+.small-tab{margin-top:20px;}
+.small-tab th{width:25%;}
+.small-tab caption{text-align:left; font-size:17px; color:var(--ink-2); padding-bottom:10px;}
+.hero-where a{color:inherit;}
+.tel2{margin:12px 0 0; font-size:17px;}
+.tel2 a{color:inherit; font-weight:700; white-space:nowrap; display:inline-block; padding:8px 0;}
+
 /* ---------- opinie ---------- */
 .quotes{display:grid; gap:0; border-top:1px solid var(--line-2);}
 .quote{margin:0; padding:24px 0; border-bottom:1px solid var(--line);}
@@ -485,7 +499,7 @@ td{font-weight:700;}
     </a>
     <nav class="nav" aria-label="Sekcje strony">
       <a href="#kalkulator">Kalkulator</a>
-      <a href="#gospodarstwa">Gospodarstwa</a>
+      <a href="#odbior">Od 1 big-baga</a>
       <a href="#parametry">Parametry</a>
       <a href="#dostawa">Dostawa</a>
       <a href="#o-nas">O nas</a>
@@ -515,17 +529,18 @@ td{font-weight:700;}
   <div class="wrap hero-body">
     <h1 id="h1">Wapno kredowe prosto z&nbsp;zakładu</h1>
     <p class="hero-lede">
-      Granulat o reaktywności <strong class="num">96%</strong>. Dowozimy własnym autem —
-      <strong class="num">320&nbsp;zł/t netto</strong> z&nbsp;transportem do 50&nbsp;km.
+      Granulat o reaktywności <strong class="num">96%</strong>. Od 1 big-baga z&nbsp;zakładu albo pełnym autem do Pana —
+      <strong class="num">320&nbsp;zł/t netto</strong>, z&nbsp;dowozem 25&nbsp;t do 50&nbsp;km w&nbsp;cenie.
     </p>
     <div class="hero-cta">
       <a class="btn btn-go num" href="tel:+48575377793">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
         Zadzwoń: 575 377 793
       </a>
-      <a class="btn btn-line" href="#kalkulator">Policz koszt dowozu</a>
+      <a class="btn btn-line" href="#kalkulator">Policz dla swoich hektarów</a>
     </div>
-    <p class="hero-where num">Powiat koniński · dostawy po 25 t · Pn–pt 7:00–15:00, sob 7:00–14:00.</p>
+    <p class="tel2">Tomasz Trębasiewicz: <a href="tel:+48601733421" class="num">601 733 421</a></p>
+    <p class="hero-where num">Powiat koniński · <a href="#odbior">odbiór od 1 big-baga</a>, dowóz autem 25 t · Pn–pt 7:00–15:00, sob 7:00–14:00.</p>
   </div>
 </section>
 
@@ -547,9 +562,9 @@ td{font-weight:700;}
         <p>Złoże, granulacja i transport są nasze. Nie płaci Pan dystrybutorowi ani składowi.</p>
       </div>
       <div class="why-item">
-        <span class="why-fig num">1 numer telefonu</span>
+        <span class="why-fig num">2 numery telefonu</span>
         <h3>Odbiera rodzina, nie infolinia</h3>
-        <p>Pod jednym numerem wycena, termin dostawy i dobór dawki. Jeśli nie odbierzemy — oddzwaniamy.</p>
+        <p>Wycena, termin i dobór dawki w jednej rozmowie. Gdy <a href="tel:+48575377793" class="num">575 377 793</a> jest zajęty, proszę dzwonić pod <a href="tel:+48601733421" class="num">601 733 421</a>.</p>
       </div>
     </div>
   </div>
@@ -569,7 +584,7 @@ td{font-weight:700;}
         <div class="field">
           <label class="field-label" for="ha">Powierzchnia do wapnowania</label>
           <div class="ha">
-            <input id="ha" name="ha" type="text" inputmode="numeric" autocomplete="off" value="100" aria-describedby="haErr">
+            <input id="ha" name="ha" type="text" inputmode="numeric" autocomplete="off" value="15" aria-describedby="haErr">
             <span aria-hidden="true">ha</span>
           </div>
           <p class="field-err" id="haErr" role="alert" hidden></p>
@@ -615,7 +630,7 @@ td{font-weight:700;}
       <figure class="zasieg" id="zasieg" aria-label="Zasięg dostaw i ceny">
         <div class="zas-head">
           <p class="zas-gdzie num" id="zGdzie">40 km od zakładu</p>
-          <p class="zas-cena num"><b id="zCena">320 zł/t</b> <span id="zOpis">netto, dowóz w cenie</span></p>
+          <p class="zas-cena num"><b id="zCena">320 zł/t</b> <span id="zOpis">netto przy 25 t, dowóz w cenie</span></p>
         </div>
         <div class="zas-zoom" role="group" aria-label="Widok mapy">
           <button type="button" data-widok="zasieg" aria-pressed="true">Cały zasięg</button>
@@ -632,14 +647,15 @@ td{font-weight:700;}
         <p class="out-cap" id="cap">Cena za tonę z dowozem</p>
         <div class="out-price num" id="pT">320 zł</div>
         <p class="out-unit">netto, do ceny doliczamy VAT²</p>
-        <p class="out-note" id="note">Transport w cenie: jest Pan w strefie do 50 km.</p>
+        <p class="out-note" id="note"></p>
         </div>
 
         <dl class="out-rows">
-          <div class="out-row"><dt>Potrzebna ilość</dt><dd class="num" id="need">50 t</dd></div>
-          <div class="out-row"><dt id="trucksL">Dostawa</dt><dd class="num" id="trucks">2 auta × 25 t</dd></div>
-          <div class="out-row"><dt>Razem netto</dt><dd class="num" id="total">16 000 zł</dd></div>
-          <div class="out-row"><dt>Koszt na hektar</dt><dd class="num" id="perHa">160 zł/ha</dd></div>
+          <div class="out-row"><dt>Potrzebna ilość</dt><dd class="num" id="need">7,5 t</dd></div>
+          <div class="out-row"><dt id="trucksL">Do odbioru, po 600 kg</dt><dd class="num" id="trucks">13 big-bagów</dd></div>
+          <div class="out-row"><dt id="totalL">Razem netto przy odbiorze</dt><dd class="num" id="total">2 496 zł</dd></div>
+          <div class="out-row" id="shareRow"><dt>Wspólne auto, z dowozem</dt><dd class="num" id="share">2 496 zł</dd></div>
+          <div class="out-row"><dt>Koszt na hektar</dt><dd class="num" id="perHa">166 zł/ha</dd></div>
           <div class="out-row" id="saveRow"><dt id="saveL">Taniej niż przy 380 zł/t³</dt><dd class="num" id="save">3 000 zł</dd></div>
         </dl>
 
@@ -652,10 +668,45 @@ td{font-weight:700;}
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
             Zadzwoń: 575 377 793
           </a>
+          <p class="tel2">Drugi numer: <a href="tel:+48601733421" class="num">601 733 421</a></p>
         </div>
       </div>
     </div>
     <p class="calc-foot">Wyliczenie orientacyjne. Ostateczną cenę i termin potwierdzamy telefonicznie. O cenie decydują kilometry drogą, okręgi na mapie są przybliżone. Kilometry i położenie miejscowości na danych <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© autorów OpenStreetMap</a>.</p>
+  </div>
+</section>
+
+<!-- 3a. MNIEJ NIŻ 25 TON: większość gospodarstw w Wielkopolsce ma do 20 ha (GUS, spis rolny 2020) -->
+<section class="sec" id="odbior" aria-labelledby="h-small">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-small">Mniej niż 25 ton?</h2>
+      <p>Gospodarstwo do 20 ha zwykle potrzebuje kilku ton, nie całego auta. Cena za tonę jest taka sama.</p>
+    </div>
+    <div class="small-grid">
+      <div class="small-item" data-confirm="załadunek i telefon dzień wcześniej">
+        <h3>Odbiór własny z zakładu</h3>
+        <p>Od 1 big-baga (600 kg). Ładujemy na Pana przyczepę ładowarką w Golinie-Kolonii. Cena: <b class="num"><span id="bbCena">192</span> zł netto za big-bag</b> (<span class="num" id="locoT">320</span> zł/t). Można też przysłać przewoźnika. Prosimy zadzwonić dzień wcześniej.</p>
+        <a class="btn btn-line num" href="tel:+48575377793">Umów odbiór: 575 377 793</a>
+      </div>
+      <div class="small-item" data-confirm="dzielenie auta">
+        <h3>Wspólne auto z sąsiadami</h3>
+        <p>Razem z sąsiadami zamawia Pan jedno auto 25 t. Każdy bierze tyle big-bagów, ile potrzebuje, i płaci za swoją część jak za pełne auto z dowozem. Auto jedzie na jeden plac, stamtąd każdy odbiera swoje big-bagi.</p>
+        <a class="btn btn-line" href="#kalkulator">Policz swoją część</a>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="small-tab">
+        <caption>Ile to kosztuje z odbiorem w zakładzie, przy dawce 0,5 t/ha (gleba lekko kwaśna)</caption>
+        <thead><tr><th scope="col">Pole</th><th scope="col">Wapno</th><th scope="col">Big-bagi</th><th scope="col">Razem netto</th></tr></thead>
+        <tbody id="smallTab">
+          <tr data-ha="5"><td class="num">5 ha</td><td class="num">2,5 t</td><td class="num">5</td><td class="num">960 zł</td></tr>
+          <tr data-ha="10"><td class="num">10 ha</td><td class="num">5 t</td><td class="num">9</td><td class="num">1 728 zł</td></tr>
+          <tr data-ha="15"><td class="num">15 ha</td><td class="num">7,5 t</td><td class="num">13</td><td class="num">2 496 zł</td></tr>
+          <tr data-ha="20"><td class="num">20 ha</td><td class="num">10 t</td><td class="num">17</td><td class="num">3 264 zł</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -798,10 +849,11 @@ td{font-weight:700;}
       <p>Wszystko, co warto wiedzieć przed zamówieniem.</p>
     </div>
     <dl class="terms">
-      <div class="term" data-confirm="24 czy 25 t?"><dt>Najmniejsza dostawa</dt><dd>Pełne auto, 25 ton.</dd></div>
+      <div class="term"><dt>Odbiór własny</dt><dd>Z zakładu w Golinie-Kolonii, od 1 big-baga, bez limitu kilometrów. <a href="#odbior">Cena i warunki</a>.</dd></div>
+      <div class="term"><dt>Dostawa autem</dt><dd>Pełne auto, 25 ton: dla jednego gospodarstwa albo na spółkę z sąsiadami.</dd></div>
       <div class="term"><dt>Transport w cenie</dt><dd>Do 50 km od zakładu w Golinie-Kolonii, przy pełnym aucie 25 t.</dd></div>
       <div class="term"><dt>Powyżej 50 km</dt><dd>5 zł netto za każdy kilometr ponad 50, za całe auto. Dowozimy do ok. 135 km. Dalej sprzedajemy z odbiorem w zakładzie, własnym transportem albo przez przewoźnika. <a href="#zasieg">Zobacz miejscowości na mapie</a>.</dd></div>
-      <div class="term" data-confirm="dzielenie auta"><dt>Wspólne auto z sąsiadem</dt><dd>Jeden skład można podzielić między dwa gospodarstwa w pobliżu.</dd></div>
+      <div class="term" data-confirm="dzielenie auta"><dt>Wspólne auto z sąsiadem</dt><dd>Każdy płaci za swoją część. Rozładunek na jednym umówionym placu.</dd></div>
       <div class="term" data-confirm="wymagania rozładunku"><dt>Rozładunek</dt><dd>Potrzebna ładowarka lub wózek do big-bagów.</dd></div>
     </dl>
 
@@ -867,15 +919,15 @@ td{font-weight:700;}
 <section class="sec" aria-labelledby="h-rev">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="h-rev">Opinie rolników</h2>
-      <p data-confirm="aktualna ocena w Google" class="num">Ocena 5,0 z 11 opinii w Google.</p>
+      <h2 id="h-rev">Opinie w Google</h2>
+      <p class="num">Ocena 5,0 na podstawie 15 opinii (stan na 15 grudnia 2026).</p>
     </div>
     <div class="quotes">
       <blockquote class="quote"><p>Wapno suche w BB, równomiernie się rozsiewa, dobrej jakości. Szybka i miła obsługa.</p><cite>Łukasz Ż., opinia w Google</cite></blockquote>
       <blockquote class="quote"><p>Wapno dobrze wysuszone, dobrze się wysiewa, widać efekty działania.</p><cite>Agata G., opinia w Google</cite></blockquote>
       <blockquote class="quote"><p>Naprawdę dobra jakość i świetna cena, do tego profesjonalna obsługa.</p><cite>Mateusz K., opinia w Google</cite></blockquote>
     </div>
-    <a class="rev-link" href="https://www.google.com/maps/search/?api=1&amp;query=Wapno+granulowane+kredowe+Tomasz+Tr%C4%99basiewicz" target="_blank" rel="noopener">
+    <a class="rev-link" href="https://search.google.com/local/reviews?placeid=ChIJI2NwtR01G0cRgjB-dJrandc&amp;hl=pl" target="_blank" rel="noopener">
       Zobacz wszystkie opinie w Google
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14L21 3"/></svg>
     </a>
@@ -899,7 +951,7 @@ td{font-weight:700;}
       </details>
       <details>
         <summary>Mam mniej niż 25 ton. Co wtedy?</summary>
-        <p>Najtaniej wychodzi pełne auto. Resztę może wziąć sąsiad — dzielimy skład między dwa gospodarstwa w pobliżu. Kalkulator pokazuje, ile ton zostaje wolnych.</p>
+        <p>Są dwie drogi: <a href="#odbior">odbiór własny z zakładu</a>, już od jednego big-baga, albo wspólne auto z sąsiadami, gdzie każdy płaci za swoją część jak za pełne auto z dowozem. Kalkulator pokazuje obie kwoty.</p>
       </details>
       <details>
         <summary>Czy dostanę dokumenty do kontroli i dopłat?</summary>
@@ -928,6 +980,7 @@ td{font-weight:700;}
         Wyślij SMS z zapytaniem
       </a>
     </div>
+    <p class="tel2">Tomasz Trębasiewicz: <a href="tel:+48601733421" class="num">601 733 421</a></p>
   </div>
 </section>
 
@@ -939,6 +992,7 @@ td{font-weight:700;}
       <div>
         <h2>Kontakt</h2>
         <p><a href="tel:+48575377793" class="num">575 377 793</a></p>
+        <p><a href="tel:+48601733421" class="num">601 733 421</a><br>Tomasz Trębasiewicz</p>
         <p><a href="mailto:biuro@trebasiewicz.pl">biuro@trebasiewicz.pl</a></p>
         <p class="num">Pn–pt 7:00–15:00<br>Sob 7:00–14:00</p>
       </div>
@@ -953,7 +1007,7 @@ td{font-weight:700;}
     </div>
     <div class="foot-bar">
       <a href="polityka-prywatnosci.html">Polityka prywatności</a>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Wapno+granulowane+kredowe+Tomasz+Tr%C4%99basiewicz" target="_blank" rel="noopener">Opinie w Google</a>
+      <a href="https://search.google.com/local/reviews?placeid=ChIJI2NwtR01G0cRgjB-dJrandc&amp;hl=pl" target="_blank" rel="noopener">Opinie w Google</a>
       <span class="foot-meta">Strona nie używa plików cookies ani śledzenia.</span>
     </div>
   </div>
@@ -1005,12 +1059,18 @@ td{font-weight:700;}
   var miasto = '';
 
   var $ = function(id){ return document.getElementById(id); };
+  $('bbCena').textContent = CFG.BB_ODBIOR; $('locoT').textContent = Math.round(CFG.BB_ODBIOR / CFG.BB_T);
   var haIn = $('ha'), km = $('km'), err = $('haErr'), out = document.querySelector('.calc-out');
   /* Grupowanie zawsze (pl-PL domyślnie nie grupuje 4 cyfr: „2250” obok „19 500”). */
   function grp(str){ return str.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   var nf = {format:function(n){ return grp(String(Math.round(n))); }};
   var nf1 = {format:function(n){ var r = Math.round(n*10)/10, p = String(r).split('.'); return grp(p[0]) + (p[1] ? ',' + p[1] : ''); }};
   function zl(n){ return nf.format(Math.round(n)) + ' zł'; }
+  function bagi(n){ return nf.format(n) + ' big-bag' + (n === 1 ? '' : (n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? 'i' : 'ów')); }
+  Array.prototype.forEach.call(document.querySelectorAll('#smallTab tr'), function(w){
+    var t = w.getAttribute('data-ha') * .5, b = Math.ceil(t / CFG.BB_T - 1e-9), k = w.children;
+    k[1].textContent = nf1.format(t) + ' t'; k[2].textContent = b; k[3].textContent = zl(b * CFG.BB_ODBIOR);
+  });
   function dose(){ var r = document.querySelector('input[name=dose]:checked'); return r ? +r.value : 0.5; }
 
   function set(id, text){
@@ -1023,7 +1083,7 @@ td{font-weight:700;}
   function parseHa(){
     var raw = (haIn.value || '').replace(/\s/g,'').replace(',', '.');
     var v = Number(raw);
-    if (raw === '' || !isFinite(v)) return {err:'Wpisz powierzchnię w hektarach, np. 80.'};
+    if (raw === '' || !isFinite(v)) return {err:'Wpisz powierzchnię w hektarach, np. 15.'};
     if (v < 1) return {err:'Powierzchnia musi wynosić co najmniej 1 ha.'};
     if (v > 5000) return {err:'Przy ponad 5000 ha proszę zadzwonić — wycenimy indywidualnie.'};
     return {v:v};
@@ -1058,16 +1118,22 @@ td{font-weight:700;}
     var inna = parseInna(), save = (inna - perTon) * tons;
     var spare = tons - need;
     var odbior = d > CFG.DOWOZ_MAX, bb = Math.ceil(need / CFG.BB_T - 1e-9);
-    if (odbior){ perTon = CFG.BB_ODBIOR / CFG.BB_T; total = bb * CFG.BB_ODBIOR; }
+    /* Do 20 t: liczymy dokładnie potrzebne big-bagi, a nie całe auto. Typowe gospodarstwo w Wielkopolsce ma ok. 15 ha. */
+    var malo = !odbior && trucks === 1 && spare >= 5, zDowozem = perTon, caleAuto = total;
+    var loco = odbior || malo;
+    if (loco){ perTon = CFG.BB_ODBIOR / CFG.BB_T; total = bb * CFG.BB_ODBIOR; }
 
-    $('cap').textContent = odbior ? 'Cena za tonę w zakładzie, bez dowozu' : 'Cena za tonę z dowozem';
-    $('trucksL').textContent = odbior ? 'Do odbioru, po 600 kg' : 'Dostawa';
-    $('saveRow').hidden = odbior;  // cena do porównania jest z dowozem
+    $('cap').textContent = loco ? 'Cena za tonę w zakładzie, bez dowozu' : 'Cena za tonę z dowozem';
+    $('trucksL').textContent = loco ? 'Do odbioru, po 600 kg' : 'Dostawa';
+    $('totalL').textContent = loco ? 'Razem netto przy odbiorze' : 'Razem netto';
+    $('shareRow').hidden = !malo;
+    if (malo) set('share', zl(bb * CFG.BB_T * zDowozem));
+    $('saveRow').hidden = loco;  // cena do porównania jest z dowozem
     set('pT', zl(perTon));
     set('need', nf1.format(need) + ' t');
-    set('trucks', odbior ? nf.format(bb) + ' big-bag' + (bb === 1 ? '' : (bb % 10 > 1 && bb % 10 < 5 && (bb % 100 < 12 || bb % 100 > 14) ? 'i' : 'ów')) : trucks + (trucks === 1 ? ' auto' : (trucks < 5 ? ' auta' : ' aut')) + ' × ' + CFG.AUTO + ' t');
+    set('trucks', loco ? bagi(bb) : trucks + (trucks === 1 ? ' auto' : (trucks < 5 ? ' auta' : ' aut')) + ' × ' + CFG.AUTO + ' t');
     set('total', zl(total));
-    set('perHa', nf.format(perTon * dw) + ' zł/ha');
+    set('perHa', nf.format(loco ? total / ha : perTon * dw) + ' zł/ha');
     $('saveL').textContent = inna ? 'Taniej niż przy ' + nf1.format(inna) + ' zł/t³' : 'Taniej niż w innej ofercie³';
     set('save', save > 0 ? zl(save) : '—');
 
@@ -1075,6 +1141,8 @@ td{font-weight:700;}
     if (odbior){
       msg = 'Dowozimy do ok. ' + CFG.DOWOZ_MAX + ' km. Z dalszych miejsc wapno odbiera się w Golinie-Kolonii, własnym transportem albo przez przewoźnika. Proszę zadzwonić, ustalimy termin.';
       attn = true;
+    } else if (malo){
+      msg = 'Tyle odbierze Pan w Golinie-Kolonii własnym transportem. Dowozimy pełnym autem 25 t: na spółkę z sąsiadami płaci Pan tylko za swoją część, a całe auto to ' + zl(caleAuto) + ' netto.';
     } else if (inna && perTon >= inna){
       msg = 'Przy ' + d + ' km nasza cena nie jest niższa od wpisanej. Proszę zadzwonić, ustalimy warunki indywidualnie.';
       attn = true;
@@ -1093,9 +1161,9 @@ td{font-weight:700;}
     var body = 'Dzień dobry, proszę o wycenę wapna kredowego. ' +
       'Powierzchnia: ' + nf1.format(ha) + ' ha, dawka ' + nf1.format(dw) + ' t/ha (' + nf1.format(need) + ' t). ' +
       'Odległość od Goliny: ok. ' + d + ' km. ' + (miasto ? 'Najbliższa miejscowość z listy: ' + miasto + '. ' : '') +
-      (odbior ? 'Odbiór w zakładzie (' + nf.format(bb) + ' big-bag.). ' : '') + 'Miejscowość: ';
+      (odbior ? 'Odbiór w zakładzie (' + bagi(bb) + '). ' : (malo ? 'To ' + bagi(bb) + ': odbiór w zakładzie albo wspólne auto. ' : '')) + 'Miejscowość: ';
     var href = 'sms:' + CFG.TEL + '?&body=' + encodeURIComponent(body);
-    pokazZasieg(d, perTon, odbior);
+    pokazZasieg(d, odbior ? perTon : zDowozem, odbior);
     $('smsBtn').href = href; $('smsBtn2').href = href;
   }
 
@@ -1248,7 +1316,7 @@ td{font-weight:700;}
       stan.d = d;
       $('zGdzie').textContent = !wybrane ? d + ' km od zakładu' : (wybrane.km === d ? wybrane.n + ', ok. ' + d + ' km' : 'Okolice: ' + wybrane.n + ', ' + d + ' km');
       $('zCena').textContent = zl(perTon) + '/t';
-      $('zOpis').textContent = odbior ? 'netto, odbiór w zakładzie' : (d <= CFG.STREFA ? 'netto, dowóz w cenie' : 'netto z dowozem');
+      $('zOpis').textContent = odbior ? 'netto, odbiór w zakładzie' : (d <= CFG.STREFA ? 'netto przy 25 t, dowóz w cenie' : 'netto z dowozem, przy 25 t');
       boxy.forEach(function(b, i){ b.classList.toggle('tu', strefa(d) === i + 1); });
       var obok = MIEJSCA.filter(function(m){ return m !== wybrane && bliskie(m, d); }), p = $('zBlisko');
       p.hidden = !obok.length; p.textContent = '';
