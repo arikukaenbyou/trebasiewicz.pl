@@ -380,6 +380,7 @@ td{font-weight:700;}
 .map-title{font-weight:700; font-size:17px;}
 .map-legend{font-size:15px; color:var(--ink-2);}
 .map-svg{display:block; width:100%; height:auto;}
+.map-miasta text{paint-order:stroke; stroke:var(--paper); stroke-width:4px; stroke-linejoin:round;}
 .map-cap{padding:16px 20px; border-top:1px solid var(--line); font-size:16px; color:var(--ink-2); line-height:1.55;}
 .map-cap strong{color:var(--ink);}
 
@@ -838,7 +839,7 @@ td{font-weight:700;}
         </g>
 
         <!-- miasta: położenie wg współrzędnych, 2,1 px/km w linii prostej od Goliny -->
-        <g font-size="14" fill="var(--ink)">
+        <g font-size="14" fill="var(--ink)" class="map-miasta">
           <circle cx="250" cy="177" r="4" fill="var(--ink)"/>
           <text x="250" y="164" text-anchor="middle" font-weight="700">Poznań</text>
 
