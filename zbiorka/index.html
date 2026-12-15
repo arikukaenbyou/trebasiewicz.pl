@@ -62,7 +62,7 @@ try{n===sys()?localStorage.removeItem(k):localStorage.setItem(k,n);}catch(e){}do
       Strona główna
     </a>
     <h1>Wspólne auto z&nbsp;sąsiadami</h1>
-    <p class="lede">Nie potrzebuje Pan 25 ton? Zbierzcie się w kilka gospodarstw na jedno auto. Każdy bierze tyle big-bagów, ile potrzebuje, i płaci jak za pełne auto: <b class="num">320&nbsp;zł/t netto z dowozem</b> do 50&nbsp;km od Goliny.</p>
+    <p class="lede">Nie potrzebuje Pan 25 ton? Zbierzcie się w kilka gospodarstw na jedno auto. Każdy bierze tyle big-bagów, ile potrzebuje, i płaci jak za pełne auto: <b class="num">320&nbsp;zł/t netto z dowozem</b> do 50&nbsp;km od Goliny. Auto jedzie na jeden plac, a sąsiedzi odbierają stamtąd swoje big-bagi.</p>
   </div>
 </section>
 
@@ -70,10 +70,10 @@ try{n===sys()?localStorage.removeItem(k):localStorage.setItem(k,n);}catch(e){}do
   <div class="wrap">
     <div class="sec-head"><h2 id="h-jak">Jak to działa</h2></div>
     <ol class="steps">
-      <li><b>Zakłada Pan auto albo dołącza</b><span>Podaje Pan miejscowość, liczbę big-bagów i telefon. Auto pojawia się na liście poniżej.</span></li>
+      <li><b>Zakłada Pan auto albo dołącza</b><span>Auto zakłada gospodarstwo, które ma plac i ładowarkę. Sąsiedzi dołączają z dowolną liczbą big-bagów, od 2.</span></li>
       <li><b>Potwierdza Pan e-mailem</b><span>Klika Pan link z e-maila. Kto nie ma e-maila, potwierdza przez telefon. Niepotwierdzone zgłoszenia nie liczą się do auta.</span></li>
       <li><b>Wysyła Pan link sąsiadom</b><span>WhatsAppem albo SMS-em. Auto jedzie, gdy zbierze się <span class="num">42 big-bagi (ok. 25 t)</span>.</span></li>
-      <li><b>Dzwonimy i dowozimy</b><span>Przed wyjazdem dzwonimy do każdego gospodarstwa, potwierdzamy ilość, adres i rozładunek. Bez tego auto nie wyjeżdża.</span></li>
+      <li><b>Dzwonimy i dowozimy</b><span>Przed wyjazdem dzwonimy do każdego i potwierdzamy ilość, plac oraz odbiór. Bez tego auto nie wyjeżdża.</span></li>
     </ol>
   </div>
 </section>
@@ -106,9 +106,9 @@ try{n===sys()?localStorage.removeItem(k):localStorage.setItem(k,n);}catch(e){}do
       <div id="zNew">
         <div class="grid2">
           <div class="f">
-            <label for="zOkolica">Okolica auta</label>
+            <label for="zOkolica">Miejscowość placu rozładunkowego</label>
             <input type="text" id="zOkolica" name="okolica" maxlength="60" placeholder="np. Konarzewo, gm. Dopiewo" autocomplete="off">
-            <p class="f-hint">Tę nazwę zobaczą sąsiedzi na liście aut.</p>
+            <p class="f-hint">Tu przyjedzie auto. Tę nazwę zobaczą sąsiedzi na liście, bez dokładnego adresu.</p>
           </div>
           <div class="f">
             <label for="zMies">Kiedy wysiew</label>
@@ -146,7 +146,7 @@ try{n===sys()?localStorage.removeItem(k):localStorage.setItem(k,n);}catch(e){}do
           <p class="f-hint">Bez e-maila potwierdzimy zgłoszenie telefonicznie.</p>
         </div>
         <div class="f">
-          <label for="zMiejsc">Miejscowość dostawy</label>
+          <label for="zMiejsc">Pana miejscowość</label>
           <input type="text" id="zMiejsc" name="miejscowosc" maxlength="60" autocomplete="address-level2">
         </div>
         <div class="f">
@@ -157,11 +157,11 @@ try{n===sys()?localStorage.removeItem(k):localStorage.setItem(k,n);}catch(e){}do
 
       <div class="f">
         <label for="zUwagi">Uwagi <span class="opt">(opcjonalnie)</span></label>
-        <textarea id="zUwagi" name="uwagi" maxlength="500" placeholder="np. dojazd od strony lasu, pora rozładunku"></textarea>
+        <textarea id="zUwagi" name="uwagi" maxlength="500" placeholder="np. dojazd do placu, pora odbioru"></textarea>
       </div>
 
       <div class="f">
-        <label class="check"><input type="checkbox" name="rozladunek"> <span>Mam ładowarkę lub wózek do rozładunku big-bagów.</span></label>
+        <label class="check"><input type="checkbox" name="plac"> <span id="zPlacTxt">Mam plac z dojazdem dla zestawu ciężarowego i ładowarkę lub wózek do rozładunku całego auta. Sąsiedzi odbiorą ode mnie swoje big-bagi, więc dostaną adres placu i mój telefon.</span></label>
       </div>
       <div class="f">
         <label class="check"><input type="checkbox" name="zgoda"> <span>Zgadzam się na przetwarzanie podanych danych w celu zorganizowania dostawy i kontaktu w tej sprawie. Szczegóły w <a href="/polityka-prywatnosci.html#zbiorka">polityce prywatności</a>.</span></label>
@@ -181,12 +181,13 @@ try{n===sys()?localStorage.removeItem(k):localStorage.setItem(k,n);}catch(e){}do
   <div class="wrap">
     <div class="sec-head"><h2 id="h-war">Warunki wspólnego auta</h2></div>
     <dl class="terms">
-      <div class="term"><dt>Cena</dt><dd>Jak za pełne auto: 320 zł/t netto z dowozem do 50 km. Liczą się kilometry od zakładu w Golinie-Kolonii. Powyżej 50 km dopłata wynosi 5 zł netto za kilometr za całe auto i dzielimy ją według ton.</dd></div>
+      <div class="term"><dt>Cena</dt><dd>Jak za pełne auto: 320 zł/t netto z dowozem do 50 km. Liczą się kilometry od zakładu w Golinie-Kolonii do placu rozładunkowego. Powyżej 50 km dopłata wynosi 5 zł netto za kilometr za całe auto i dzielimy ją według ton.</dd></div>
       <div class="term"><dt>Ile mieści auto</dt><dd>Auto wyjeżdża od 42 big-bagów po 600 kg (ok. 25 t). Najwięcej wejdzie 45 (27 t), na lekki zestaw aluminiowy.</dd></div>
-      <div class="term" data-confirm="limit rozładunków i odległość"><dt>Rozładunki</dt><dd>Do 8 gospodarstw na jedno auto, w promieniu ok. 15 km od siebie.</dd></div>
-      <div class="term"><dt>Najmniejsza ilość</dt><dd>Zależy od tego, ile miejsca i rozładunków zostało w aucie. Formularz od razu pokazuje dopuszczalny zakres.</dd></div>
+      <div class="term"><dt>Jeden plac</dt><dd>Całe auto rozładowujemy w jednym miejscu, u gospodarstwa, które je założyło. Potrzebny jest dojazd dla zestawu ciężarowego i ładowarka lub wózek do big-bagów.</dd></div>
+      <div class="term" data-confirm="TT: czy i kiedy drugie miejsce rozładunku"><dt>Drugie miejsce</dt><dd>Tylko po uzgodnieniu przez telefon, gdy rozładunek w obu miejscach jest bezproblemowy.</dd></div>
+      <div class="term"><dt>Najmniejsza ilość</dt><dd>2 big-bagi. Najwięcej tyle, ile zostało miejsca w aucie. Formularz od razu to pokazuje.</dd></div>
       <div class="term" data-confirm="płatność i faktury"><dt>Płatność</dt><dd>Każde gospodarstwo dostaje własną fakturę VAT i płaci za swoją część. Nikt nie płaci z góry.</dd></div>
-      <div class="term"><dt>Rozładunek</dt><dd>Każde gospodarstwo potrzebuje ładowarki lub wózka do big-bagów.</dd></div>
+      <div class="term"><dt>Odbiór z placu</dt><dd>Sąsiedzi odbierają swoje big-bagi własnym transportem. Adres placu i telefon gospodarza podajemy im przy ustalaniu dnia dostawy.</dd></div>
       <div class="term"><dt>Potwierdzenie</dt><dd>Link z e-maila trzeba kliknąć w ciągu 72 godzin. Przed wyjazdem auta i tak dzwonimy do każdego.</dd></div>
       <div class="term" data-confirm="co gdy auto się nie zapełni"><dt>Gdy auto się nie zapełnia</dt><dd>Po 6 tygodniach dzwonimy i proponujemy połączenie z sąsiednim autem albo dowóz niepełnego składu z dopłatą.</dd></div>
     </dl>

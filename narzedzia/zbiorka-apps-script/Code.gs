@@ -18,7 +18,6 @@ var KONF = {
   BB_T: 0.6,              // t w jednym big-bagu
   KOMPLET_BB: 42,         // od tylu potwierdzonych big-bagów auto jedzie (25,2 t; cena jest liczona przy 25 t)
   AUTO_BB: 45,            // najwięcej big-bagów na aucie (27 t, lekki zestaw aluminiowy)
-  MAX_ROZLADUNKOW: 8,     // ile gospodarstw na jedno auto. DO POTWIERDZENIA
   MIN_BB: 2,              // najmniejszy udział
   WAZNOSC_H: 72,          // ile godzin rezerwacja czeka na kliknięcie linku
   USUN_NIEPOTW_DNI: 7,    // po ilu dniach kasujemy niepotwierdzone zgłoszenia e-mailowe
@@ -138,21 +137,20 @@ function mies_(ym) { if (!ym || ym === 'asap') return 'jak najszybciej'; var p =
 
 /* Stan auta: potwierdzone big-bagi i rezerwacje (potwierdzone + czekające). */
 function stan_(autoId, zgl, pomin) {
-  var teraz = Date.now(), s = {bb: 0, gosp: 0, zajete: 0, miejsca: 0};
+  var teraz = Date.now(), s = {bb: 0, gosp: 0, zajete: 0};
   zgl.forEach(function (z) {
     if (z.auto_id !== autoId || z.token === pomin) return;
     var bb = Number(z.bb) || 0;
     var swieze = z.status === 'czeka_na_email' && (teraz - new Date(z.utworzono).getTime()) < KONF.WAZNOSC_H * 3600e3;
     if (POTWIERDZONE[z.status]) { s.bb += bb; s.gosp++; }
-    if (POTWIERDZONE[z.status] || z.status === 'czeka_na_telefon' || swieze) { s.zajete += bb; s.miejsca++; }
+    if (POTWIERDZONE[z.status] || z.status === 'czeka_na_telefon' || swieze) s.zajete += bb;
   });
   return s;
 }
 function zakres_(s) {
-  var wolne = Math.max(0, KONF.AUTO_BB - s.zajete), miejsca = Math.max(0, KONF.MAX_ROZLADUNKOW - s.miejsca);
-  if (!wolne || !miejsca) return {min: 0, max: 0};
-  var brak = Math.max(0, KONF.KOMPLET_BB - s.zajete);  // ile brakuje do wyjazdu
-  return {min: Math.min(wolne, Math.max(KONF.MIN_BB, Math.ceil(brak / miejsca))), max: wolne};
+  // Całe auto rozładowujemy na jednym placu, więc liczba gospodarstw nie ma limitu.
+  var wolne = Math.max(0, KONF.AUTO_BB - s.zajete);
+  return {min: Math.min(wolne, KONF.MIN_BB), max: wolne};
 }
 
 /* ============ operacje ============ */
@@ -164,9 +162,9 @@ function lista() {
     return a.status === 'zbiera' || a.status === 'pelne' || a.status === 'zaplanowane';
   }).map(function (a) {
     var s = stan_(a.id, zgl);
-    return {id: a.id, okolica: a.okolica, miesiac: a.miesiac, status: a.status, bb: s.bb, gospodarstwa: s.gosp, zajete_bb: s.zajete, miejsca: s.miejsca};
+    return {id: a.id, okolica: a.okolica, miesiac: a.miesiac, status: a.status, bb: s.bb, gospodarstwa: s.gosp, zajete_bb: s.zajete};
   }).filter(function (a) { return a.bb > 0; });
-  var w = {ok: true, auta: auta, bb_t: KONF.BB_T, auto_bb: KONF.AUTO_BB, komplet_bb: KONF.KOMPLET_BB, max_rozladunkow: KONF.MAX_ROZLADUNKOW, min_bb: KONF.MIN_BB};
+  var w = {ok: true, auta: auta, bb_t: KONF.BB_T, auto_bb: KONF.AUTO_BB, komplet_bb: KONF.KOMPLET_BB, min_bb: KONF.MIN_BB};
   c.put('lista', JSON.stringify(w), 60);
   return w;
 }
@@ -181,12 +179,14 @@ function limit_() {
 function zgloszenie(p) {
   if (p.hp) blad_('Odrzucone.');
   if (p.zgoda !== true) blad_('Brak zgody na przetwarzanie danych.');
+  // Zakładający: ma plac i sprzęt, sąsiedzi dostaną adres placu i telefon. Dołączający: odbierze swoje big-bagi z tego placu.
+  if (p.plac !== true) blad_('Proszę zaznaczyć zgodę dotyczącą placu rozładunkowego.');
   var imie = tekst_(p.imie, 80), tel = String(p.telefon || '').replace(/\D/g, ''), email = tekst_(p.email, 100).toLowerCase();
   var miejsc = tekst_(p.miejscowosc, 60), kod = tekst_(p.kod, 6), bb = parseInt(p.bb, 10);
   if (imie.length < 3) blad_('Proszę wpisać imię i nazwisko.');
   if (!/^\d{9}$/.test(tel)) blad_('Proszę wpisać 9-cyfrowy numer telefonu.');
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) blad_('Proszę sprawdzić adres e-mail.');
-  if (miejsc.length < 2) blad_('Proszę wpisać miejscowość dostawy.');
+  if (miejsc.length < 2) blad_('Proszę wpisać miejscowość.');
   if (!/^\d{2}-?\d{3}$/.test(kod)) blad_('Proszę wpisać kod pocztowy.');
   if (!(bb > 0)) blad_('Proszę podać liczbę big-bagów.');
   limit_();
@@ -194,10 +194,10 @@ function zgloszenie(p) {
   var zgl = wiersze_('Zgloszenia'), auto, nowe = !p.auto_id;
   if (nowe) {
     var okolica = tekst_(p.okolica, 60), miesiac = String(p.miesiac || '');
-    if (okolica.length < 2) blad_('Proszę wpisać okolicę auta.');
+    if (okolica.length < 2) blad_('Proszę wpisać miejscowość placu rozładunkowego.');
     if (!/^(asap|\d{4}-\d{2})$/.test(miesiac)) blad_('Proszę wybrać miesiąc.');
     auto = {id: idAuta_(), utworzono: new Date(), okolica: okolica, miesiac: miesiac, status: 'zbiera'};
-    var zk = zakres_({zajete: 0, miejsca: 0});
+    var zk = zakres_({zajete: 0});
     if (bb < zk.min || bb > zk.max) blad_('Przy zakładaniu auta można wziąć od ' + zk.min + ' do ' + zk.max + ' big-bagów.');
     dopisz_('Auta', auto);
   } else {
@@ -275,7 +275,8 @@ function wycofaj(t) {
   var wraca = auto.status === 'pelne' && stan_(auto.id, f.zgl).bb < KONF.KOMPLET_BB;
   if (wraca) ustaw_('Auta', auto._wiersz, 'status', 'zbiera');
   powiadom_('Wycofane: ' + z.imie + ', auto ' + auto.okolica, opis_(z, auto) +
-    (wraca ? '<p><b>Auto wróciło do zbierania.</b></p>' : ''));
+    (wraca ? '<p><b>Auto wróciło do zbierania.</b></p>' : '') +
+    (z.rola === 'organizator' ? '<p><b>Wycofał się gospodarz placu.</b> Trzeba ustalić z pozostałymi nowe miejsce rozładunku albo anulować auto.</p>' : ''));
   return {ok: true};
 }
 
@@ -344,7 +345,8 @@ function mailPotwierdz_(z, auto) {
     '<p>dziękujemy za zgłoszenie do wspólnego auta wapna kredowego:</p>' +
     '<ul><li>auto: <b>' + esc_(auto.okolica) + '</b>, ' + esc_(mies_(auto.miesiac)) + '</li>' +
     '<li>ilość: <b>' + z.bb + ' big-bagów (' + t_(z.bb) + ' t)</b></li>' +
-    '<li>dostawa: ' + esc_(z.miejscowosc) + ' ' + esc_(z.kod) + '</li></ul>' +
+    (z.rola === 'organizator' ? '<li>rozładunek całego auta: <b>na Pana placu</b>, ' + esc_(auto.okolica) + '</li></ul>'
+      : '<li>odbiór własnym transportem z placu rozładunkowego: <b>' + esc_(auto.okolica) + '</b></li></ul>') +
     '<p>Żeby zgłoszenie liczyło się do auta, proszę je potwierdzić w ciągu ' + KONF.WAZNOSC_H + ' godzin:</p>' +
     '<p><a href="' + link + '" style="display:inline-block;padding:12px 20px;background:#007A37;color:#fff;text-decoration:none;border-radius:6px;font-weight:bold">Potwierdzam udział</a></p>' +
     '<p>Gdy auto się zapełni, zadzwonimy z numeru ' + KONF.TEL + ' i ustalimy dzień dostawy. Nikt nie płaci z góry.</p>' +
@@ -362,7 +364,7 @@ function opis_(z, auto) {
     '<tr><td>kto</td><td><b>' + esc_(z.imie) + '</b> ' + esc_(z.gospodarstwo || '') + ' (' + esc_(z.rola) + ')</td></tr>' +
     '<tr><td>telefon</td><td><b>' + esc_(z.telefon) + '</b></td></tr>' +
     '<tr><td>e-mail</td><td>' + esc_(z.email || 'brak') + '</td></tr>' +
-    '<tr><td>dostawa</td><td>' + esc_(z.miejscowosc) + ' ' + esc_(z.kod) + '</td></tr>' +
+    '<tr><td>' + (z.rola === 'organizator' ? 'PLAC' : 'skąd') + '</td><td>' + esc_(z.miejscowosc) + ' ' + esc_(z.kod) + '</td></tr>' +
     '<tr><td>ilość</td><td><b>' + z.bb + ' BB (' + t_(z.bb) + ' t)</b></td></tr>' +
     '<tr><td>uwagi</td><td>' + esc_(z.uwagi || '') + '</td></tr></table>' +
     '<p><a href="' + SpreadsheetApp.getActiveSpreadsheet().getUrl() + '">Otwórz arkusz</a></p>';
@@ -370,11 +372,11 @@ function opis_(z, auto) {
 function pelneAuto_(auto, zgl) {
   var lista = zgl.filter(function (z) { return z.auto_id === auto.id && POTWIERDZONE[z.status]; });
   powiadom_('KOMPLET: auto ' + auto.okolica + ', trzeba dzwonić i ustalić termin',
-    '<p>Auto <b>' + esc_(auto.okolica) + '</b> (' + esc_(mies_(auto.miesiac)) + ') ma komplet. Przed wyjazdem zadzwoń do każdego, ' +
-    'potwierdź ilość, adres i rozładunek, wpisz datę w kolumnie „potwierdzono_tel”, a w arkuszu Auta ustaw „zaplanowane”.</p>' +
-    '<table cellpadding="4" border="1" style="border-collapse:collapse"><tr><th>kto</th><th>telefon</th><th>dostawa</th><th>BB</th></tr>' +
+    '<p>Auto <b>' + esc_(auto.okolica) + '</b> (' + esc_(mies_(auto.miesiac)) + ') ma komplet. Przed wyjazdem zadzwoń do gospodarza placu: adres, dojazd dla zestawu, ładowarka. ' +
+    'Potem do pozostałych: ilość i odbiór z placu. Po każdej rozmowie wpisz datę w kolumnie „potwierdzono_tel”, a w arkuszu Auta ustaw „zaplanowane”.</p>' +
+    '<table cellpadding="4" border="1" style="border-collapse:collapse"><tr><th>kto</th><th>telefon</th><th>skąd</th><th>BB</th></tr>' +
     lista.map(function (z) {
-      return '<tr><td>' + esc_(z.imie) + '</td><td>' + esc_(z.telefon) + '</td><td>' + esc_(z.miejscowosc) + ' ' + esc_(z.kod) + '</td><td>' + z.bb + '</td></tr>';
+      return '<tr><td>' + esc_(z.imie) + (z.rola === 'organizator' ? ' <b>(plac)</b>' : '') + '</td><td>' + esc_(z.telefon) + '</td><td>' + esc_(z.miejscowosc) + ' ' + esc_(z.kod) + '</td><td>' + z.bb + '</td></tr>';
     }).join('') + '</table>');
 }
 function powiadom_(temat, html) {

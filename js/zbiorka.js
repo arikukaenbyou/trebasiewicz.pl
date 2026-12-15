@@ -11,7 +11,7 @@
     TEL_TXT: '575 377 793',
     STRONA: 'https://trebasiewicz.pl/zbiorka/',
     // Wartości domyślne do trybu demo; w trybie produkcyjnym przychodzą z serwera.
-    BB_T: 0.6, AUTO_BB: 45, KOMPLET_BB: 42, MAX_ROZLADUNKOW: 8, MIN_BB: 2
+    BB_T: 0.6, AUTO_BB: 45, KOMPLET_BB: 42, MIN_BB: 2
   };
   var DEMO = !CFG.API || /[?&]demo\b/.test(location.search);
 
@@ -32,15 +32,15 @@
 
   /* ---------- API ---------- */
   var demoAuta = [
-    {id:'DEMO01', okolica:'Konarzewo (gm. Dopiewo)', miesiac:'2027-03', status:'zbiera', bb:23, gospodarstwa:3, zajete_bb:26, miejsca:4},
-    {id:'DEMO02', okolica:'Słupca', miesiac:'2027-04', status:'zbiera', bb:9, gospodarstwa:1, zajete_bb:9, miejsca:1},
-    {id:'DEMO03', okolica:'Kleczew', miesiac:'2027-03', status:'pelne', bb:43, gospodarstwa:5, zajete_bb:43, miejsca:5}
+    {id:'DEMO01', okolica:'Konarzewo (gm. Dopiewo)', miesiac:'2027-03', status:'zbiera', bb:23, gospodarstwa:3, zajete_bb:26},
+    {id:'DEMO02', okolica:'Słupca', miesiac:'2027-04', status:'zbiera', bb:9, gospodarstwa:1, zajete_bb:9},
+    {id:'DEMO03', okolica:'Kleczew', miesiac:'2027-03', status:'pelne', bb:43, gospodarstwa:5, zajete_bb:43}
   ];
   function api(payload){
     if (DEMO){
       return new Promise(function(res){ setTimeout(function(){
         var a = payload.a;
-        if (a === 'lista') res({ok:true, auta:demoAuta, bb_t:CFG.BB_T, auto_bb:CFG.AUTO_BB, komplet_bb:CFG.KOMPLET_BB, max_rozladunkow:CFG.MAX_ROZLADUNKOW, min_bb:CFG.MIN_BB});
+        if (a === 'lista') res({ok:true, auta:demoAuta, bb_t:CFG.BB_T, auto_bb:CFG.AUTO_BB, komplet_bb:CFG.KOMPLET_BB, min_bb:CFG.MIN_BB});
         else if (a === 'zgloszenie') res({ok:true, auto_id: payload.auto_id || 'DEMO99', nowe_auto: !payload.auto_id, email: !!payload.email});
         else if (a === 'status') res({ok:true, status:'czeka_na_email', auto:demoAuta[0], bb:6, imie:'Jan Przykładowy'});
         else if (a === 'potwierdz') res({ok:true, auto:demoAuta[0]});
@@ -72,7 +72,7 @@
   function msg(el, cls, html){ el.className = 'form-msg ' + cls; el.innerHTML = html; el.hidden = false; el.scrollIntoView({block:'nearest'}); }
   function shareLinks(id, okolica){
     var url = CFG.STRONA + '#auto=' + encodeURIComponent(id);
-    var txt = 'Zbieram wspólne auto wapna kredowego (' + okolica + '). Każdy bierze tyle big-bagów, ile potrzebuje, cena jak za pełne auto z dowozem. Dołącz: ' + url;
+    var txt = 'Zbieram wspólne auto wapna kredowego (' + okolica + '). Każdy bierze tyle big-bagów, ile potrzebuje, cena jak za pełne auto z dowozem. Auto jedzie na jeden plac i stamtąd każdy odbiera swoje. Dołącz: ' + url;
     return '<div class="form-foot" style="margin-top:12px">' +
       '<a class="btn btn-go btn-s" href="https://wa.me/?text=' + encodeURIComponent(txt) + '" target="_blank" rel="noopener">Wyślij przez WhatsApp</a>' +
       '<a class="btn btn-line btn-s" href="sms:?&body=' + encodeURIComponent(txt) + '">Wyślij SMS-em</a>' +
@@ -90,7 +90,7 @@
      ========================================================== */
   var listEl = $('auta');
   if (listEl){
-    var S = {auta:[], bbT:CFG.BB_T, autoBB:CFG.AUTO_BB, komplet:CFG.KOMPLET_BB, maxR:CFG.MAX_ROZLADUNKOW, minBB:CFG.MIN_BB, wybrane:null};
+    var S = {auta:[], bbT:CFG.BB_T, autoBB:CFG.AUTO_BB, komplet:CFG.KOMPLET_BB, minBB:CFG.MIN_BB, wybrane:null};
     var form = $('zForm'), bbIn = $('zBB'), out = $('zBBOut'), fMsg = $('zMsg');
     var joinBox = $('zJoin'), newBox = $('zNew');
 
@@ -107,14 +107,8 @@
     })();
 
     function wolne(a){ return Math.max(0, S.autoBB - (a.zajete_bb || 0)); }
-    function miejsca(a){ return Math.max(0, S.maxR - (a.miejsca || 0)); }
-    /* Najmniejszy udział: tyle, żeby pozostałe rozładunki wystarczyły do kompletu. Największy: ile jeszcze wejdzie na auto. */
-    function zakres(a){
-      if (!a){ return {min: Math.max(S.minBB, Math.ceil(S.komplet / S.maxR)), max: S.autoBB}; }
-      var w = wolne(a), m = miejsca(a), brak = Math.max(0, S.komplet - (a.zajete_bb || 0));
-      if (!w || !m) return {min:0, max:0};
-      return {min: Math.min(w, Math.max(S.minBB, Math.ceil(brak / m))), max: w};
-    }
+    /* Całe auto jedzie na jeden plac, więc liczba gospodarstw nie ma limitu: ogranicza tylko wolne miejsce. */
+    function zakres(a){ var w = a ? wolne(a) : S.autoBB; return {min: Math.min(w, S.minBB), max: w}; }
 
     function render(){
       var open = S.auta.filter(function(a){ return a.status === 'zbiera'; });
@@ -146,8 +140,7 @@
       if (!isFinite(v) || v < z.min) v = z.min;
       if (v > z.max) v = z.max;
       bbIn.value = v;
-      out.innerHTML = '<b>' + v + ' ' + bbWord(v) + '</b> = ' + t1(v, S.bbT) + ' t. Dopuszczalnie od ' + z.min + ' do ' + z.max + '.' +
-        (a ? '' : ' Pierwsze gospodarstwo bierze co najmniej ' + z.min + ', żeby auto dało się zapełnić w ' + S.maxR + ' rozładunkach.');
+      out.innerHTML = '<b>' + v + ' ' + bbWord(v) + '</b> = ' + t1(v, S.bbT) + ' t. Dopuszczalnie od ' + z.min + ' do ' + z.max + '.';
     }
     $('zMinus').addEventListener('click', function(){ bbIn.value = (parseInt(bbIn.value,10) || 0) - 1; syncStepper(); });
     $('zPlus').addEventListener('click', function(){ bbIn.value = (parseInt(bbIn.value,10) || 0) + 1; syncStepper(); });
@@ -162,6 +155,10 @@
         $('zJoinTxt').innerHTML = 'Dołącza Pan do auta: <b>' + esc(a.okolica) + '</b>, ' + esc(miesTxt(a.miesiac)) + '. Wolne: ' + wolne(a) + ' ' + bbWord(wolne(a)) + '.';
       }
       $('zOk').textContent = S.wybrane ? 'Dołączam do auta' : 'Zakładam auto';
+      $('zPlacTxt').textContent = S.wybrane
+        ? 'Odbiorę swoje big-bagi własnym transportem z placu rozładunkowego (' + a.okolica + ').'
+        : 'Mam plac z dojazdem dla zestawu ciężarowego i ładowarkę lub wózek do rozładunku całego auta. Sąsiedzi odbiorą ode mnie swoje big-bagi, więc dostaną adres placu i mój telefon.';
+      form.elements.plac.checked = false; setErr(form.elements.plac, '');
       syncStepper();
     }
     $('zJoinCancel').addEventListener('click', function(){ history.replaceState(null, '', location.pathname + location.search); wybierz(null); });
@@ -175,7 +172,7 @@
     function load(){
       return api({a:'lista'}).then(function(r){
         if (!r.ok) throw new Error(r.blad || 'lista');
-        S.auta = r.auta || []; S.bbT = r.bb_t || S.bbT; S.autoBB = r.auto_bb || S.autoBB; S.komplet = r.komplet_bb || S.komplet; S.maxR = r.max_rozladunkow || S.maxR; S.minBB = r.min_bb || S.minBB;
+        S.auta = r.auta || []; S.bbT = r.bb_t || S.bbT; S.autoBB = r.auto_bb || S.autoBB; S.komplet = r.komplet_bb || S.komplet; S.minBB = r.min_bb || S.minBB;
         render();
         var m = location.hash.match(/auto=([A-Za-z0-9]+)/);
         wybierz(m ? m[1] : (S.wybrane && S.wybrane.id));
@@ -190,13 +187,13 @@
       e.preventDefault();
       if (form.elements.hp.value) return;  // pułapka na boty
       var ok = true, el = form.elements;
-      if (!S.wybrane){ ok = req(el.okolica, 'Wpisz miejscowość lub gminę, w której zbieracie auto.') && ok; }
+      if (!S.wybrane){ ok = req(el.okolica, 'Wpisz miejscowość placu, na który ma przyjechać auto.') && ok; }
       ok = req(el.imie, 'Wpisz imię i nazwisko.') && ok;
       ok = telOk(el.telefon) && ok;
       ok = mailOk(el.email, false) && ok;
-      ok = req(el.miejscowosc, 'Wpisz miejscowość dostawy.') && ok;
+      ok = req(el.miejscowosc, 'Wpisz swoją miejscowość.') && ok;
       ok = kodOk(el.kod) && ok;
-      ok = setErr(el.rozladunek, el.rozladunek.checked ? '' : 'Bez sprzętu do rozładunku big-bagów nie możemy dowieźć towaru.') && ok;
+      ok = setErr(el.plac, el.plac.checked ? '' : (S.wybrane ? 'Auto jedzie na jeden plac, więc swoje big-bagi trzeba stamtąd odebrać.' : 'Bez placu i sprzętu do rozładunku nie możemy dowieźć towaru.')) && ok;
       ok = setErr(el.zgoda, el.zgoda.checked ? '' : 'Ta zgoda jest potrzebna, żebyśmy mogli oddzwonić i dowieźć towar.') && ok;
       if (!ok){ var bad = form.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); return; }
 
@@ -205,7 +202,7 @@
         okolica: S.wybrane ? '' : el.okolica.value.trim(), miesiac: S.wybrane ? '' : el.miesiac.value,
         imie: el.imie.value.trim(), gospodarstwo: el.gospodarstwo.value.trim(), telefon: normTel(el.telefon.value),
         email: el.email.value.trim(), miejscowosc: el.miejscowosc.value.trim(), kod: el.kod.value.trim(),
-        bb: parseInt(bbIn.value, 10), uwagi: el.uwagi.value.trim(), zgoda: true, hp: ''
+        bb: parseInt(bbIn.value, 10), uwagi: el.uwagi.value.trim(), plac: true, zgoda: true, hp: ''
       };
       var btn = $('zOk'); btn.disabled = true; btn.textContent = 'Wysyłam…';
       api(p).then(function(r){
@@ -215,7 +212,7 @@
           ? 'Wysłaliśmy link potwierdzający na <b>' + esc(p.email) + '</b>. Proszę go kliknąć w ciągu 72 godzin. Bez tego zgłoszenie nie liczy się do auta (sprawdź też folder „Oferty” i „Spam”).'
           : 'Nie podał Pan e-maila, więc zadzwonimy z numeru <b>' + CFG.TEL_TXT + '</b> w ciągu jednego dnia roboczego, żeby potwierdzić zgłoszenie.';
         msg(fMsg, 'ok', '<p><b>Zgłoszenie zapisane.</b> ' + how + '</p>' +
-          '<p>Gdy auto się zapełni, zadzwonimy do każdego gospodarstwa i ustalimy dzień dostawy. Nikt nie płaci z góry.</p>' +
+          '<p>Gdy auto się zapełni, zadzwonimy do każdego gospodarstwa, ustalimy dzień dostawy i odbiór z placu. Nikt nie płaci z góry.</p>' +
           (r.nowe_auto ? '<p style="margin:0"><b>Teraz proszę wysłać link sąsiadom</b>, żeby dołączyli do tego auta:</p>' + shareLinks(r.auto_id, okol) : ''));
         form.reset(); load();
       }).catch(function(err){
