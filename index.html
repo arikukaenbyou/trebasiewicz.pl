@@ -181,8 +181,8 @@ a{color:inherit; text-underline-offset:3px; text-decoration-thickness:1.5px;}
 
 /* ---------- hero: tekst na jednolitym tle, pod nim czyste zdjęcie ---------- */
 .hero{display:flex; flex-direction:column;}
-.hero-body{order:1; width:100%; padding-top:40px; padding-bottom:32px;}
-@media (min-width:900px){ .hero-body{padding-top:56px; padding-bottom:40px;} }
+.hero-body{order:1; width:100%; padding-top:32px; padding-bottom:24px;}
+@media (min-width:900px){ .hero-body{padding-top:44px; padding-bottom:32px;} }
 .hero h1{max-width:16ch;}
 .hero-lede{font-size:21px; line-height:1.5; margin:18px 0 28px; max-width:44ch;}
 .hero-cta{display:grid; gap:12px;}
@@ -197,14 +197,14 @@ a{color:inherit; text-underline-offset:3px; text-decoration-thickness:1.5px;}
 .review .hero-media[data-confirm]::before{top:8px; left:8px;}
 
 /* ---------- sekcje ---------- */
-.sec{padding:56px 0; border-top:1px solid var(--line);}
+.sec{padding:36px 0; border-top:1px solid var(--line);}
 .sec-alt{background:var(--paper);}
-@media (min-width:900px){ .sec{padding:80px 0;} }
-.sec-head{margin-bottom:32px; max-width:65ch;}
-.sec-head p{margin:12px 0 0; color:var(--ink-2); font-size:19px;}
+@media (min-width:900px){ .sec{padding:48px 0;} }
+.sec-head{margin-bottom:24px; max-width:65ch;}
+.sec-head p{margin:10px 0 0; color:var(--ink-2); font-size:19px;}
 
 /* ---------- zdjęcia w sekcjach ---------- */
-.photo-grid-2{display:grid; gap:16px; margin-top:32px;}
+.photo-grid-2{display:grid; gap:16px; margin-top:24px;}
 @media (min-width:700px){ .photo-grid-2{grid-template-columns:1fr 1fr; gap:24px;} }
 .photo-card{
   margin:0; border:1px solid var(--line-2); border-radius:var(--r-m);
@@ -337,16 +337,9 @@ input[type=range]::-moz-range-thumb{width:26px; height:26px; border-radius:50%; 
 @media (min-width:800px){
   .b2b-grid{grid-template-columns:1fr 1fr; column-gap:48px;}
 }
-/* ---------- mniej niż 25 t ---------- */
-.small-grid{display:grid; gap:0; border-top:1px solid var(--line-2);}
-.small-item{padding:24px 0; border-bottom:1px solid var(--line); display:grid; gap:12px; align-content:start;}
-.small-item p{margin:0; color:var(--ink-2); font-size:17px;}
-.small-item p b{color:var(--ink);}
-.small-item .btn{justify-self:start;}
-@media (min-width:800px){ .small-grid{grid-template-columns:1fr 1fr; column-gap:48px; border-top:0;} .small-item{border-bottom:0; border-top:2px solid var(--line-2);} }
-.hero-where a{color:inherit;}
-.b2b-bar{margin-top:28px; padding-top:22px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;}
+.b2b-bar{margin-top:20px; padding-top:18px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 16px;}
 .b2b-bar p{margin:0; font-size:17px; color:var(--ink-2);}
+.btn-pair{display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
 
 /* ---------- stosowanie: gdy → wtedy ---------- */
 .rules{display:grid; gap:0; margin:0; padding:0; list-style:none; border-top:1px solid var(--line-2);}
@@ -368,7 +361,7 @@ th,td{text-align:left; padding:15px 0; border-bottom:1px solid var(--line); vert
 th{font-weight:400; color:var(--ink-2); padding-right:16px; width:50%;}
 td{font-weight:700;}
 
-.cert-box{margin-top:36px; padding-top:28px; border-top:1px solid var(--line-2);}
+.cert-box{margin-top:28px; padding-top:24px; border-top:1px solid var(--line-2);}
 .cert-grid{display:grid; gap:14px;}
 @media (min-width:600px){ .cert-grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px;} }
 .cert-card{
@@ -426,17 +419,29 @@ td{font-weight:700;}
 
 /* ---------- mniej niż 25 t ---------- */
 .small-grid{display:grid; gap:0; border-top:1px solid var(--line-2);}
-.small-item{padding:24px 0; border-bottom:1px solid var(--line); display:grid; gap:12px; align-content:start;}
+.small-item{padding:20px 0; border-bottom:1px solid var(--line); display:grid; gap:12px; align-content:start;}
 .small-item p{margin:0; color:var(--ink-2); font-size:17px;}
 .small-item p b{color:var(--ink);}
 .small-item .btn{justify-self:start;}
 @media (min-width:800px){ .small-grid{grid-template-columns:1fr 1fr; column-gap:48px; border-top:0;} .small-item{border-bottom:0; border-top:2px solid var(--line-2);} }
-.small-tab{margin-top:20px;}
-.small-tab th{width:25%;}
-.small-tab caption{text-align:left; font-size:17px; color:var(--ink-2); padding-bottom:10px;}
+.small-tab-box{margin-top:24px; background:var(--paper); border:1px solid var(--line-2); border-radius:var(--r-m); overflow:hidden;}
+.small-tab-head{padding:16px 20px; border-bottom:1px solid var(--line);}
+.small-tab-head h3{font-size:19px; margin:0;}
+.small-tab-head p{margin:4px 0 0; font-size:15.5px; color:var(--ink-2); max-width:none;}
+.small-tab-box .table-wrap{border-top:0;}
+.small-tab th,.small-tab td{padding:13px 16px; vertical-align:middle;}
+.small-tab thead th{width:auto; font-size:13.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-2); background:var(--stone); border-bottom:2px solid var(--line-2); white-space:nowrap;}
+.small-tab th.r,.small-tab td.r{text-align:right; white-space:nowrap;}
+.small-tab tbody td{font-weight:600;}
+.small-tab tbody td:first-child{font-weight:700; color:var(--ink); min-width:210px;}
+.small-tab tbody td:last-child{font-weight:700; font-size:18px; color:var(--ink);}
+.small-tab .tab-sub{display:block; font-weight:400; font-size:14.5px; color:var(--ink-2); margin-top:2px; line-height:1.35;}
+.small-tab tbody tr:nth-child(even){background:rgba(0,0,0,.028);}
+.small-tab tbody tr:last-child td{border-bottom:0;}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .small-tab tbody tr:nth-child(even){background:rgba(255,255,255,.035);} }
+:root[data-theme="dark"] .small-tab tbody tr:nth-child(even){background:rgba(255,255,255,.035);}
+.small-tab-note{margin:0; padding:12px 20px; font-size:15px; color:var(--ink-2); border-top:1px solid var(--line); background:var(--stone); max-width:none;}
 .hero-where a{color:inherit;}
-.tel2{margin:12px 0 0; font-size:17px;}
-.tel2 a{color:inherit; font-weight:700; white-space:nowrap; display:inline-block; padding:8px 0;}
 
 /* ---------- opinie ---------- */
 .quotes{display:grid; gap:0; border-top:1px solid var(--line-2);}
@@ -457,10 +462,11 @@ td{font-weight:700;}
 .faq details p{color:var(--ink-2); padding-bottom:16px; font-size:18px;}
 
 /* ---------- końcowe CTA ---------- */
-.end{background:var(--slab); color:var(--on-slab); padding:72px 0; border:0;}
-.end p{color:var(--on-slab-2); font-size:19px; margin-top:14px;}
-.end-cta{display:grid; gap:12px; margin-top:28px;}
-@media (min-width:560px){ .end-cta{grid-template-columns:auto auto; justify-content:start;} }
+.end{background:var(--slab); color:var(--on-slab); padding:44px 0; border:0;}
+@media (min-width:900px){ .end{padding:52px 0;} }
+.end p{color:var(--on-slab-2); font-size:19px; margin-top:12px;}
+.end-cta{display:grid; gap:12px; margin-top:24px;}
+@media (min-width:560px){ .end-cta{display:flex; flex-wrap:wrap; align-items:center;} }
 .end .btn-line{color:var(--on-slab); border-color:rgba(244,246,242,.45);}
 .end .btn-line:hover{border-color:#fff;}
 
@@ -705,7 +711,10 @@ td{font-weight:700;}
       <div class="small-item" data-confirm="załadunek i telefon dzień wcześniej">
         <h3>Odbiór własny z zakładu</h3>
         <p>Od 1 big-baga (600 kg). Ładujemy na Pana przyczepę ładowarką w Golinie-Kolonii. Cena: <b class="num"><span id="bbCena">192</span> zł netto za big-bag</b> (<span class="num" id="locoT">320</span> zł/t). Można też przysłać przewoźnika. Prosimy zadzwonić dzień wcześniej.</p>
-        <a class="btn btn-line num" href="tel:+48575377793">Umów odbiór: 575 377 793</a>
+        <div class="btn-pair">
+          <a class="btn btn-line num" href="tel:+48575377793">Umów odbiór: 575 377 793</a>
+          <a class="btn btn-line num" href="tel:+48601733421">601 733 421</a>
+        </div>
       </div>
       <div class="small-item">
         <h3>Wspólne auto z sąsiadami</h3>
@@ -713,17 +722,32 @@ td{font-weight:700;}
         <a class="btn btn-line" href="/zbiorka/">Zobacz auta, które się zbierają</a>
       </div>
     </div>
-    <div class="table-wrap">
-      <table class="small-tab">
-        <caption>Ile to kosztuje z odbiorem w zakładzie, przy dawce 0,5 t/ha (gleba lekko kwaśna)</caption>
-        <thead><tr><th scope="col">Pole</th><th scope="col">Wapno</th><th scope="col">Big-bagi</th><th scope="col">Razem netto</th></tr></thead>
-        <tbody id="smallTab">
-          <tr data-ha="5"><td class="num">5 ha</td><td class="num">2,5 t</td><td class="num">5</td><td class="num">960 zł</td></tr>
-          <tr data-ha="10"><td class="num">10 ha</td><td class="num">5 t</td><td class="num">9</td><td class="num">1 728 zł</td></tr>
-          <tr data-ha="15"><td class="num">15 ha</td><td class="num">7,5 t</td><td class="num">13</td><td class="num">2 496 zł</td></tr>
-          <tr data-ha="20"><td class="num">20 ha</td><td class="num">10 t</td><td class="num">17</td><td class="num">3 264 zł</td></tr>
-        </tbody>
-      </table>
+    <div class="small-tab-box">
+      <div class="small-tab-head">
+        <h3>Ile to kosztuje z odbiorem w zakładzie, przy dawce 0,5 t/ha (gleba lekko kwaśna)</h3>
+        <p>Typowe ładunki dobierane pod najczęstsze pojazdy rolników z regionu — bez przeciążania sprzętu (1 big-bag = 600 kg).</p>
+      </div>
+      <div class="table-wrap">
+        <table class="small-tab">
+          <thead>
+            <tr>
+              <th scope="col">Czym odbierasz</th>
+              <th scope="col" class="r">Big-bagi</th>
+              <th scope="col" class="r">Wapno</th>
+              <th scope="col" class="r">Na pole</th>
+              <th scope="col" class="r">Razem netto</th>
+            </tr>
+          </thead>
+          <tbody id="smallTab">
+            <tr data-bb="2"><td>Bus / dostawczak do 3,5 t<span class="tab-sub">np. Daily, Sprinter, Ducato · ład. ok. 1,2–1,4 t</span></td><td class="num r">2</td><td class="num r">1,2 t</td><td class="num r">2,4 ha</td><td class="num r">384 zł</td></tr>
+            <tr data-bb="7"><td>Przyczepa rolnicza 4–4,5 t<span class="tab-sub">np. Autosan D-47, D-732 · ład. ok. 4–4,5 t</span></td><td class="num r">7</td><td class="num r">4,2 t</td><td class="num r">8,4 ha</td><td class="num r">1 344 zł</td></tr>
+            <tr data-bb="12"><td>Przyczepa 8 t lub auto 12 t<span class="tab-sub">np. HL 8011, Pronar 8 t, solówka · ład. ok. 7–8 t</span></td><td class="num r">12</td><td class="num r">7,2 t</td><td class="num r">14,4 ha</td><td class="num r">2 304 zł</td></tr>
+            <tr data-bb="20"><td>Przyczepa 12 t, dwie przyczepy lub solówka 18 t<span class="tab-sub">np. tandem 12 t, zestaw 2×6 t · ład. ok. 11–12 t</span></td><td class="num r">20</td><td class="num r">12 t</td><td class="num r">24 ha</td><td class="num r">3 840 zł</td></tr>
+            <tr data-bb="25"><td>Dwie przyczepy 8 t lub solówka 26 t<span class="tab-sub">np. zestaw 2×8 t, 3-osiowa ciężarówka · ład. ok. 15 t</span></td><td class="num r">25</td><td class="num r">15 t</td><td class="num r">30 ha</td><td class="num r">4 800 zł</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-tab-note">Odbiór możliwy już od 1 big-baga (600 kg). Powyżej ok. 15–20 t wygodniej zamówić pełne auto 25 t albo dołączyć do wspólnego auta z sąsiadami.</p>
     </div>
   </div>
 </section>
@@ -766,7 +790,10 @@ td{font-weight:700;}
 
     <div class="b2b-bar">
       <p>Planuje Pan wapnowanie większego areału? Proszę podać łączny tonaż i orientacyjny miesiąc — przygotujemy harmonogram.</p>
-      <a class="btn btn-line num" href="tel:+48575377793">Ustal harmonogram: 575 377 793</a>
+      <div class="btn-pair">
+        <a class="btn btn-line num" href="tel:+48575377793">Ustal harmonogram: 575 377 793</a>
+        <a class="btn btn-line num" href="tel:+48601733421">601 733 421</a>
+      </div>
     </div>
     <div class="b2b-bar">
       <p>Prowadzi Pan skład nawozowy albo rozsiewa wapno usługowo? Mamy ceny hurtowe i dostawy prosto do Pana klientów.</p>
@@ -1101,8 +1128,9 @@ td{font-weight:700;}
   function zl(n){ return nf.format(Math.round(n)) + ' zł'; }
   function bagi(n){ return nf.format(n) + ' big-bag' + (n === 1 ? '' : (n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? 'i' : 'ów')); }
   Array.prototype.forEach.call(document.querySelectorAll('#smallTab tr'), function(w){
-    var t = w.getAttribute('data-ha') * .5, b = Math.ceil(t / CFG.BB_T - 1e-9), k = w.children;
-    k[1].textContent = nf1.format(t) + ' t'; k[2].textContent = b; k[3].textContent = zl(b * CFG.BB_ODBIOR);
+    var b = +w.getAttribute('data-bb'), t = b * CFG.BB_T, ha = t / .5, k = w.children;
+    k[1].textContent = b; k[2].textContent = nf1.format(t) + ' t';
+    k[3].textContent = nf1.format(ha) + ' ha'; k[4].textContent = zl(b * CFG.BB_ODBIOR);
   });
   function dose(){ var r = document.querySelector('input[name=dose]:checked'); return r ? +r.value : 0.5; }
 
