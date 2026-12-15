@@ -152,9 +152,15 @@ a{color:inherit; text-underline-offset:3px; text-decoration-thickness:1.5px;}
 .btn:active{transform:translateY(1px);}
 .btn:disabled,button:disabled,input:disabled{opacity:.48; cursor:not-allowed;}
 
-/* ikony (spójna cienka kreska) */
+/* ikony (spójna cienka kreska + ilustrowane ikony sekcji) */
 .ico{width:20px; height:20px; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round;}
 .btn .ico{width:19px; height:19px;}
+.ico-art{flex:0 0 auto; width:52px; height:52px; padding:5px; border-radius:10px; background:#FFFFFF; border:1px solid var(--line); object-fit:contain;}
+.ico-art-s{width:44px; height:44px; padding:4px; border-radius:8px;}
+.why-head,.item-head{display:flex; align-items:center; gap:14px; margin-bottom:10px;}
+.why-head .why-fig{margin-bottom:2px;}
+.item-head h3,.b2b-item .item-head h3{margin:0;}
+.rule-if-wrap{display:flex; align-items:center; gap:14px;}
 
 /* ---------- nagłówek ---------- */
 .top{position:sticky; top:0; z-index:50; background:var(--stone); border-bottom:1px solid var(--line);}
@@ -573,18 +579,33 @@ td{font-weight:700;}
     </div>
     <div class="why">
       <div class="why-item">
-        <span class="why-fig num">Reaktywność 96%¹</span>
-        <h3>Działa w tym samym sezonie</h3>
+        <div class="why-head">
+          <img class="ico-art" src="media/ikony/reaktywnosc.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+          <div>
+            <span class="why-fig num">Reaktywność 96%¹</span>
+            <h3>Działa w tym samym sezonie</h3>
+          </div>
+        </div>
         <p>Im wyższa reaktywność, tym szybciej wapno podnosi pH. Wynik potwierdza badanie Polskiego Centrum Badań i Certyfikacji.</p>
       </div>
       <div class="why-item">
-        <span class="why-fig num">0 pośredników</span>
-        <h3>Jedna marża zamiast trzech</h3>
+        <div class="why-head">
+          <img class="ico-art" src="media/ikony/bez-posrednikow.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+          <div>
+            <span class="why-fig num">0 pośredników</span>
+            <h3>Jedna marża zamiast trzech</h3>
+          </div>
+        </div>
         <p>Złoże, granulacja i transport są nasze. Nie płaci Pan dystrybutorowi ani składowi.</p>
       </div>
       <div class="why-item">
-        <span class="why-fig num">2 numery telefonu</span>
-        <h3>Odbiera rodzina, nie infolinia</h3>
+        <div class="why-head">
+          <img class="ico-art" src="media/ikony/telefon.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+          <div>
+            <span class="why-fig num">2 numery telefonu</span>
+            <h3>Odbiera rodzina, nie infolinia</h3>
+          </div>
+        </div>
         <p>Wycena, termin i dobór dawki w jednej rozmowie. Gdy <a href="tel:+48575377793" class="num">575 377 793</a> jest zajęty, proszę dzwonić pod <a href="tel:+48601733421" class="num">601 733 421</a>.</p>
       </div>
     </div>
@@ -709,7 +730,10 @@ td{font-weight:700;}
     </div>
     <div class="small-grid">
       <div class="small-item" data-confirm="załadunek i telefon dzień wcześniej">
-        <h3>Odbiór własny z zakładu</h3>
+        <div class="item-head">
+          <img class="ico-art" src="media/ikony/big-bag.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+          <h3>Odbiór własny z zakładu</h3>
+        </div>
         <p>Od 1 big-baga (600 kg). Ładujemy na Pana przyczepę ładowarką w Golinie-Kolonii. Cena: <b class="num"><span id="bbCena">192</span> zł netto za big-bag</b> (<span class="num" id="locoT">320</span> zł/t). Można też przysłać przewoźnika. Prosimy zadzwonić dzień wcześniej.</p>
         <div class="btn-pair">
           <a class="btn btn-line num" href="tel:+48575377793">Umów odbiór: 575 377 793</a>
@@ -717,7 +741,10 @@ td{font-weight:700;}
         </div>
       </div>
       <div class="small-item">
-        <h3>Wspólne auto z sąsiadami</h3>
+        <div class="item-head">
+          <img class="ico-art" src="media/ikony/wspolne-auto.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+          <h3>Wspólne auto z sąsiadami</h3>
+        </div>
         <p>Kilka gospodarstw zbiera się na jedno auto przez stronę. Każdy bierze tyle big-bagów, ile potrzebuje, i płaci za swoją część jak za pełne auto z dowozem. Auto jedzie na jeden plac, stamtąd każdy odbiera swoje big-bagi.</p>
         <a class="btn btn-line" href="/zbiorka/">Zobacz auta, które się zbierają</a>
       </div>
@@ -762,28 +789,42 @@ td{font-weight:700;}
 
     <div class="b2b-grid">
       <div class="b2b-item">
-        <h3>Kilka aut w sezonie</h3>
+        <div class="item-head">
+          <img class="ico-art ico-art-s" src="media/ikony/wywrotka.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+          <h3>Kilka aut w sezonie</h3>
+        </div>
         <p>Jedno auto to 25 ton. Realizujemy serie dostaw rozłożone na wybrane dni lub tygodnie, bez przestojów w polu.</p>
       </div>
 
       <div class="b2b-item" data-confirm="harmonogram i rezerwacja terminów">
-        <h3>Harmonogram pod terminy polowe</h3>
+        <div class="item-head">
+          <img class="ico-art ico-art-s" src="media/ikony/harmonogram.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+          <h3>Harmonogram pod terminy polowe</h3>
+        </div>
         <p>Rezerwujemy terminy z wyprzedzeniem pod żniwa, poplony i siew wiosenny, z potwierdzeniem wyjazdu dzień wcześniej.</p>
       </div>
 
       <div class="b2b-item">
-        <h3>Faktura VAT</h3>
+        <div class="item-head">
+          <img class="ico-art ico-art-s" src="media/ikony/faktura.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+          <h3>Faktura VAT</h3>
+        </div>
         <p>Wystawiamy pełną fakturę VAT na gospodarstwo lub spółkę rolną. Dokumenty są gotowe do rozliczenia.</p>
       </div>
 
-
       <div class="b2b-item">
-        <h3>Podział auta z sąsiadem</h3>
+        <div class="item-head">
+          <img class="ico-art ico-art-s" src="media/ikony/wspolne-auto.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+          <h3>Podział auta z sąsiadem</h3>
+        </div>
         <p>Gdy końcówka zamówienia nie zapełnia ostatniego składu, wolne miejsce może wziąć sąsiad. Wystarczy wysłać mu link do <a href="/zbiorka/">wspólnego auta</a>.</p>
       </div>
 
       <div class="b2b-item" data-confirm="warunki handlowe przy większych ilościach">
-        <h3>Wycena indywidualna przy większych ilościach</h3>
+        <div class="item-head">
+          <img class="ico-art ico-art-s" src="media/ikony/telefon.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+          <h3>Wycena indywidualna przy większych ilościach</h3>
+        </div>
         <p>Przy zamówieniach wieloautowych warunki cenowe i logistyczne ustalamy bezpośrednio telefonicznie.</p>
       </div>
     </div>
@@ -810,19 +851,19 @@ td{font-weight:700;}
     </div>
     <ul class="rules" data-confirm="zalecenia agronomiczne">
       <li class="rule">
-        <span class="rule-if">Gdy <b>zboże zeszło z pola</b></span>
+        <span class="rule-if-wrap"><img class="ico-art ico-art-s" src="media/ikony/sciernisko.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async"><span class="rule-if">Gdy <b>zboże zeszło z pola</b></span></span>
         <span class="rule-then">Wysiew na ściernisko, przed orką lub uprawą pożniwną.</span>
       </li>
       <li class="rule">
-        <span class="rule-if">Gdy <b>planuje Pan siew wiosną</b></span>
+        <span class="rule-if-wrap"><img class="ico-art ico-art-s" src="media/ikony/siew-wiosna.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async"><span class="rule-if">Gdy <b>planuje Pan siew wiosną</b></span></span>
         <span class="rule-then">Wysiew przedsiewny, z wymieszaniem z glebą.</span>
       </li>
       <li class="rule">
-        <span class="rule-if">Gdy <b>w planie jest saletra amonowa lub siarczan amonu</b></span>
+        <span class="rule-if-wrap"><img class="ico-art ico-art-s" src="media/ikony/osobno.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async"><span class="rule-if">Gdy <b>w planie jest saletra amonowa lub siarczan amonu</b></span></span>
         <span class="rule-then">Nie łączyć w jednym zabiegu — wapno wysiewać osobno.</span>
       </li>
       <li class="rule">
-        <span class="rule-if">Gdy <b>ma Pan rozsiewacz talerzowy</b></span>
+        <span class="rule-if-wrap"><img class="ico-art ico-art-s" src="media/ikony/rozsiewacz.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async"><span class="rule-if">Gdy <b>ma Pan rozsiewacz talerzowy</b></span></span>
         <span class="rule-then">Granulat wysiewa się jak nawóz mineralny, bez pylenia.</span>
       </li>
     </ul>
