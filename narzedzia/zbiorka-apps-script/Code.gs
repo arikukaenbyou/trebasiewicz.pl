@@ -16,7 +16,8 @@ var KONF = {
   NADAWCA: 'Trębasiewicz, wapno kredowe',
   TEL: '575 377 793',
   BB_T: 0.6,              // t w jednym big-bagu
-  AUTO_BB: 41,            // big-bagów w pełnym aucie (ok. 25 t). DO POTWIERDZENIA
+  KOMPLET_BB: 42,         // od tylu potwierdzonych big-bagów auto jedzie (25,2 t; cena jest liczona przy 25 t)
+  AUTO_BB: 45,            // najwięcej big-bagów na aucie (27 t, lekki zestaw aluminiowy)
   MAX_ROZLADUNKOW: 8,     // ile gospodarstw na jedno auto. DO POTWIERDZENIA
   MIN_BB: 2,              // najmniejszy udział
   WAZNOSC_H: 72,          // ile godzin rezerwacja czeka na kliknięcie linku
@@ -149,7 +150,8 @@ function stan_(autoId, zgl, pomin) {
 function zakres_(s) {
   var wolne = Math.max(0, KONF.AUTO_BB - s.zajete), miejsca = Math.max(0, KONF.MAX_ROZLADUNKOW - s.miejsca);
   if (!wolne || !miejsca) return {min: 0, max: 0};
-  return {min: Math.min(wolne, Math.max(KONF.MIN_BB, Math.ceil(wolne / miejsca))), max: wolne};
+  var brak = Math.max(0, KONF.KOMPLET_BB - s.zajete);  // ile brakuje do wyjazdu
+  return {min: Math.min(wolne, Math.max(KONF.MIN_BB, Math.ceil(brak / miejsca))), max: wolne};
 }
 
 /* ============ operacje ============ */
@@ -163,7 +165,7 @@ function lista() {
     var s = stan_(a.id, zgl);
     return {id: a.id, okolica: a.okolica, miesiac: a.miesiac, status: a.status, bb: s.bb, gospodarstwa: s.gosp, zajete_bb: s.zajete, miejsca: s.miejsca};
   }).filter(function (a) { return a.bb > 0; });
-  var w = {ok: true, auta: auta, bb_t: KONF.BB_T, auto_bb: KONF.AUTO_BB, max_rozladunkow: KONF.MAX_ROZLADUNKOW, min_bb: KONF.MIN_BB};
+  var w = {ok: true, auta: auta, bb_t: KONF.BB_T, auto_bb: KONF.AUTO_BB, komplet_bb: KONF.KOMPLET_BB, max_rozladunkow: KONF.MAX_ROZLADUNKOW, min_bb: KONF.MIN_BB};
   c.put('lista', JSON.stringify(w), 60);
   return w;
 }
@@ -245,15 +247,16 @@ function potwierdz(t) {
   if (z.status === 'czeka_na_email') {
     var s = stan_(auto.id, f.zgl, t);  // bez tego zgłoszenia
     var wolne = KONF.AUTO_BB - s.zajete;
-    if (auto.status !== 'zbiera' || Number(z.bb) > wolne) {
+    // Auto z kompletem nadal przyjmuje zgłoszenia sprzed kompletu, jeśli się mieszczą.
+    if ((auto.status !== 'zbiera' && auto.status !== 'pelne') || Number(z.bb) > wolne) {
       blad_('Niestety w tym aucie nie ma już miejsca na ' + z.bb + ' big-bagów. Proszę zadzwonić: ' + KONF.TEL + ', znajdziemy inne auto.');
     }
     ustaw_('Zgloszenia', z._wiersz, 'status', 'potwierdzone');
     ustaw_('Zgloszenia', z._wiersz, 'potwierdzono_email', new Date());
     z.status = 'potwierdzone';
     var zgl = wiersze_('Zgloszenia'), po = stan_(auto.id, zgl);
-    powiadom_('Potwierdzone: ' + z.imie + ', auto ' + auto.okolica + ' (' + po.bb + '/' + KONF.AUTO_BB + ' BB)', opis_(z, auto));
-    if (KONF.AUTO_BB - po.bb < KONF.MIN_BB) {
+    powiadom_('Potwierdzone: ' + z.imie + ', auto ' + auto.okolica + ' (' + po.bb + ' BB, komplet od ' + KONF.KOMPLET_BB + ', najwięcej ' + KONF.AUTO_BB + ')', opis_(z, auto));
+    if (auto.status === 'zbiera' && po.bb >= KONF.KOMPLET_BB) {
       ustaw_('Auta', auto._wiersz, 'status', 'pelne');
       auto.status = 'pelne';
       pelneAuto_(auto, zgl);
@@ -267,9 +270,11 @@ function wycofaj(t) {
   var f = znajdz_(t), z = f.z, auto = f.auto;
   if (z.status === 'dostarczone') blad_('Ta dostawa jest już zrealizowana.');
   ustaw_('Zgloszenia', z._wiersz, 'status', 'wycofane');
-  if (auto.status === 'pelne') ustaw_('Auta', auto._wiersz, 'status', 'zbiera');
+  z.status = 'wycofane';
+  var wraca = auto.status === 'pelne' && stan_(auto.id, f.zgl).bb < KONF.KOMPLET_BB;
+  if (wraca) ustaw_('Auta', auto._wiersz, 'status', 'zbiera');
   powiadom_('Wycofane: ' + z.imie + ', auto ' + auto.okolica, opis_(z, auto) +
-    (auto.status === 'pelne' ? '<p><b>Auto wróciło do zbierania.</b></p>' : ''));
+    (wraca ? '<p><b>Auto wróciło do zbierania.</b></p>' : ''));
   return {ok: true};
 }
 
@@ -320,7 +325,7 @@ function skrzynka(p) {
             bb: s.bb, tony: Math.round(s.bb * KONF.BB_T * 10) / 10, gospodarstwa: s.gosp};
   });
   var firmyNowe = wiersze_('Firmy').filter(function (f) { return f.status === 'nowe' || f.status === ''; }).length;
-  return {ok: true, czas: new Date().toISOString(), auto_bb: KONF.AUTO_BB, bb_t: KONF.BB_T,
+  return {ok: true, czas: new Date().toISOString(), auto_bb: KONF.AUTO_BB, komplet_bb: KONF.KOMPLET_BB, bb_t: KONF.BB_T,
           zgloszenia: zgloszenia, auta: auta, firmy_nowe: firmyNowe};
 }
 /* Porównanie bez wczesnego wyjścia, żeby czas odpowiedzi nie zdradzał sekretu. */

@@ -11,7 +11,7 @@
     TEL_TXT: '575 377 793',
     STRONA: 'https://trebasiewicz.pl/zbiorka/',
     // Wartości domyślne do trybu demo; w trybie produkcyjnym przychodzą z serwera.
-    BB_T: 0.6, AUTO_BB: 41, MAX_ROZLADUNKOW: 8, MIN_BB: 2
+    BB_T: 0.6, AUTO_BB: 45, KOMPLET_BB: 42, MAX_ROZLADUNKOW: 8, MIN_BB: 2
   };
   var DEMO = !CFG.API || /[?&]demo\b/.test(location.search);
 
@@ -34,13 +34,13 @@
   var demoAuta = [
     {id:'DEMO01', okolica:'Konarzewo (gm. Dopiewo)', miesiac:'2027-03', status:'zbiera', bb:23, gospodarstwa:3, zajete_bb:26, miejsca:4},
     {id:'DEMO02', okolica:'Słupca', miesiac:'2027-04', status:'zbiera', bb:9, gospodarstwa:1, zajete_bb:9, miejsca:1},
-    {id:'DEMO03', okolica:'Kleczew', miesiac:'2027-03', status:'pelne', bb:41, gospodarstwa:5, zajete_bb:41, miejsca:5}
+    {id:'DEMO03', okolica:'Kleczew', miesiac:'2027-03', status:'pelne', bb:43, gospodarstwa:5, zajete_bb:43, miejsca:5}
   ];
   function api(payload){
     if (DEMO){
       return new Promise(function(res){ setTimeout(function(){
         var a = payload.a;
-        if (a === 'lista') res({ok:true, auta:demoAuta, bb_t:CFG.BB_T, auto_bb:CFG.AUTO_BB, max_rozladunkow:CFG.MAX_ROZLADUNKOW, min_bb:CFG.MIN_BB});
+        if (a === 'lista') res({ok:true, auta:demoAuta, bb_t:CFG.BB_T, auto_bb:CFG.AUTO_BB, komplet_bb:CFG.KOMPLET_BB, max_rozladunkow:CFG.MAX_ROZLADUNKOW, min_bb:CFG.MIN_BB});
         else if (a === 'zgloszenie') res({ok:true, auto_id: payload.auto_id || 'DEMO99', nowe_auto: !payload.auto_id, email: !!payload.email});
         else if (a === 'status') res({ok:true, status:'czeka_na_email', auto:demoAuta[0], bb:6, imie:'Jan Przykładowy'});
         else if (a === 'potwierdz') res({ok:true, auto:demoAuta[0]});
@@ -90,7 +90,7 @@
      ========================================================== */
   var listEl = $('auta');
   if (listEl){
-    var S = {auta:[], bbT:CFG.BB_T, autoBB:CFG.AUTO_BB, maxR:CFG.MAX_ROZLADUNKOW, minBB:CFG.MIN_BB, wybrane:null};
+    var S = {auta:[], bbT:CFG.BB_T, autoBB:CFG.AUTO_BB, komplet:CFG.KOMPLET_BB, maxR:CFG.MAX_ROZLADUNKOW, minBB:CFG.MIN_BB, wybrane:null};
     var form = $('zForm'), bbIn = $('zBB'), out = $('zBBOut'), fMsg = $('zMsg');
     var joinBox = $('zJoin'), newBox = $('zNew');
 
@@ -108,11 +108,12 @@
 
     function wolne(a){ return Math.max(0, S.autoBB - (a.zajete_bb || 0)); }
     function miejsca(a){ return Math.max(0, S.maxR - (a.miejsca || 0)); }
+    /* Najmniejszy udział: tyle, żeby pozostałe rozładunki wystarczyły do kompletu. Największy: ile jeszcze wejdzie na auto. */
     function zakres(a){
-      if (!a){ return {min: Math.max(S.minBB, Math.ceil(S.autoBB / S.maxR)), max: S.autoBB}; }
-      var w = wolne(a), m = miejsca(a);
+      if (!a){ return {min: Math.max(S.minBB, Math.ceil(S.komplet / S.maxR)), max: S.autoBB}; }
+      var w = wolne(a), m = miejsca(a), brak = Math.max(0, S.komplet - (a.zajete_bb || 0));
       if (!w || !m) return {min:0, max:0};
-      return {min: Math.min(w, Math.max(S.minBB, Math.ceil(w / m))), max: w};
+      return {min: Math.min(w, Math.max(S.minBB, Math.ceil(brak / m))), max: w};
     }
 
     function render(){
@@ -123,14 +124,14 @@
         return;
       }
       listEl.innerHTML = open.concat(rest).map(function(a){
-        var pct = Math.min(100, Math.round(a.bb / S.autoBB * 100));
+        var pct = Math.min(100, Math.round(a.bb / S.komplet * 100));
         var full = a.status !== 'zbiera';
         var z = zakres(a);
         var badge = a.status === 'pelne' ? 'Komplet, ustalamy termin' : (a.status === 'zaplanowane' ? 'Termin ustalony' : '');
         return '<article class="truck' + (full ? ' is-full' : '') + '" id="auto-' + esc(a.id) + '">' +
           '<div class="truck-top"><span class="truck-name">' + esc(a.okolica) + '</span><span class="truck-when">' + esc(miesTxt(a.miesiac)) + '</span></div>' +
-          '<div class="meter" role="img" aria-label="Zebrano ' + a.bb + ' z ' + S.autoBB + ' big-bagów"><i style="width:' + pct + '%"></i></div>' +
-          '<div class="truck-stats num"><span><b>' + t1(a.bb, S.bbT) + ' t</b> z ' + t1(S.autoBB, S.bbT) + ' t · ' + a.bb + ' ' + bbWord(a.bb) + '</span><span>' + a.gospodarstwa + ' ' + farmWord(a.gospodarstwa) + '</span></div>' +
+          '<div class="meter" role="img" aria-label="Zebrano ' + a.bb + ' z ' + S.komplet + ' big-bagów potrzebnych do wyjazdu"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="truck-stats num"><span><b>' + t1(a.bb, S.bbT) + ' t</b> z ' + t1(S.komplet, S.bbT) + ' t · ' + a.bb + ' ' + bbWord(a.bb) + '</span><span>' + a.gospodarstwa + ' ' + farmWord(a.gospodarstwa) + '</span></div>' +
           (full ? '<span class="truck-badge">' + badge + '</span>'
                 : (z.max ? '<button class="btn btn-line btn-s" type="button" data-join="' + esc(a.id) + '">Dołącz: od ' + z.min + ' do ' + z.max + ' ' + bbWord(z.max) + '</button>'
                          : '<span class="truck-badge">Czeka na potwierdzenia</span>')) +
@@ -174,7 +175,7 @@
     function load(){
       return api({a:'lista'}).then(function(r){
         if (!r.ok) throw new Error(r.blad || 'lista');
-        S.auta = r.auta || []; S.bbT = r.bb_t || S.bbT; S.autoBB = r.auto_bb || S.autoBB; S.maxR = r.max_rozladunkow || S.maxR; S.minBB = r.min_bb || S.minBB;
+        S.auta = r.auta || []; S.bbT = r.bb_t || S.bbT; S.autoBB = r.auto_bb || S.autoBB; S.komplet = r.komplet_bb || S.komplet; S.maxR = r.max_rozladunkow || S.maxR; S.minBB = r.min_bb || S.minBB;
         render();
         var m = location.hash.match(/auto=([A-Za-z0-9]+)/);
         wybierz(m ? m[1] : (S.wybrane && S.wybrane.id));
@@ -246,7 +247,7 @@
         if (!r.ok) throw new Error(r.blad || 'Nie udało się potwierdzić.');
         $('pActions').hidden = true; $('pWycofaj').hidden = false;
         var a = r.auto || {};
-        msg(pMsg, 'ok', '<b>Dziękujemy, udział potwierdzony.</b> W aucie jest teraz ' + t1(a.bb || 0) + ' t z ' + t1(CFG.AUTO_BB) + ' t. Gdy się zapełni, zadzwonimy z numeru ' + CFG.TEL_TXT + ' i ustalimy dzień dostawy.<p style="margin:12px 0 0">Im szybciej dołączą sąsiedzi, tym szybciej pojedzie auto:</p>' + shareLinks(a.id, a.okolica));
+        msg(pMsg, 'ok', '<b>Dziękujemy, udział potwierdzony.</b> W aucie jest teraz ' + t1(a.bb || 0) + ' t, wyjazd od ' + t1(CFG.KOMPLET_BB) + ' t. Gdy zbierze się komplet, zadzwonimy z numeru ' + CFG.TEL_TXT + ' i ustalimy dzień dostawy.<p style="margin:12px 0 0">Im szybciej dołączą sąsiedzi, tym szybciej pojedzie auto:</p>' + shareLinks(a.id, a.okolica));
       }).catch(function(err){ b.disabled = false; msg(pMsg, 'bad', esc(err.message)); });
     });
     $('pWycofajBtn') && $('pWycofajBtn').addEventListener('click', function(){

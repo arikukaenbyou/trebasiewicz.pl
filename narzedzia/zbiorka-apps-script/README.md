@@ -35,14 +35,15 @@ Po zmianie kodu w `Code.gs` trzeba wejść w **Wdróż → Zarządzaj wdrożenia
 | Pole | Domyślnie | Znaczenie |
 |---|---|---|
 | `POWIADOM` | biuro@trebasiewicz.pl | dokąd idą powiadomienia |
-| `AUTO_BB` | 41 | big-bagów w pełnym aucie (41 × 0,6 t = 24,6 t). **Do potwierdzenia z tatą** |
+| `KOMPLET_BB` | 42 | od tylu potwierdzonych big-bagów auto jedzie (25,2 t, bo cena jest liczona przy 25 t) |
+| `AUTO_BB` | 45 | najwięcej big-bagów na aucie (27 t, lekki zestaw aluminiowy) |
 | `MAX_ROZLADUNKOW` | 8 | ile gospodarstw na jedno auto. **Do potwierdzenia** |
 | `MIN_BB` | 2 | najmniejszy udział |
 | `WAZNOSC_H` | 72 | ile godzin rezerwacja czeka na kliknięcie |
 
 Te same liczby są wpisane na stronie `zbiorka/index.html` (sekcja warunków). Zmieniasz je w obu miejscach.
 
-Najmniejszy udział liczy się sam: wolne big-bagi podzielone przez wolne rozładunki, zaokrąglone w górę. Dzięki temu auto zawsze da się zapełnić. Przy pustym aucie to 41 / 8, czyli co najmniej 6 big-bagów.
+Najmniejszy udział liczy się sam: big-bagi brakujące do kompletu podzielone przez wolne rozładunki, zaokrąglone w górę. Dzięki temu auto zawsze da się zapełnić. Przy pustym aucie to 42 / 8, czyli co najmniej 6 big-bagów.
 
 ## Skrzynka dla panelu ariku.pl/wapno (opcjonalnie)
 
