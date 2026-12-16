@@ -68,11 +68,11 @@ a{color:inherit; text-underline-offset:3px; text-decoration-thickness:1.5px;}
 
 /* nagłówek */
 .top{position:sticky; top:0; z-index:50; background:var(--stone); border-bottom:1px solid var(--line);}
-.top-row{display:flex; align-items:center; gap:12px; min-height:68px;}
-.brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; margin-right:auto; min-height:48px;}
-.brand{min-width:0;}
-.brand img{display:block; width:auto; height:auto; max-width:min(100%,300px); max-height:42px;}
-.top .wrap{max-width:1200px;}
+.top-row{display:flex; align-items:center; gap:12px; min-height:78px;}
+.brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; margin-right:auto; min-height:52px; min-width:0;}
+.brand img{display:block; width:auto; height:50px; max-width:min(100%,250px); object-fit:contain;}
+@media (min-width:900px){ .top-row{min-height:84px;} .brand img{height:58px; max-width:280px;} }
+.top .wrap{max-width:1240px;}
 :root:not([data-theme="dark"]) .logo-c{display:none;}
 :root[data-theme="dark"] .logo-j{display:none;}
 @media (prefers-color-scheme:dark){ :root:not([data-theme]) .logo-j{display:none;} :root:not([data-theme]) .logo-c{display:block;} }

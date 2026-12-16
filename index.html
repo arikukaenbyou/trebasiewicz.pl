@@ -157,10 +157,16 @@ a{color:inherit; text-underline-offset:3px; text-decoration-thickness:1.5px;}
 .btn .ico{width:19px; height:19px;}
 .ico-art{flex:0 0 auto; width:52px; height:52px; padding:5px; border-radius:10px; background:#FFFFFF; border:1px solid var(--line); object-fit:contain;}
 .ico-art-s{width:44px; height:44px; padding:4px; border-radius:8px;}
+.ico-art-xs{width:38px; height:38px; padding:4px; border-radius:8px;}
+.sec-title-row{display:flex; align-items:center; gap:14px;}
 .why-head,.item-head{display:flex; align-items:center; gap:14px; margin-bottom:10px;}
-.why-head .why-fig{margin-bottom:2px;}
-.item-head h3,.b2b-item .item-head h3{margin:0;}
+.why-head h3,.item-head h3,.b2b-item .item-head h3{margin:0;}
 .rule-if-wrap{display:flex; align-items:center; gap:14px;}
+.term-row{display:flex; align-items:flex-start; gap:14px;}
+.term-row > div{min-width:0;}
+.about-fact{padding:16px 0; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:14px;}
+.about-fact > div{display:grid; gap:4px; min-width:0;}
+.faq-q{display:flex; align-items:center; gap:14px; min-width:0;}
 
 /* ---------- nagłówek ---------- */
 .top{position:sticky; top:0; z-index:50; background:var(--stone); border-bottom:1px solid var(--line);}
@@ -170,11 +176,11 @@ a{color:inherit; text-underline-offset:3px; text-decoration-thickness:1.5px;}
 .theme-btn .ico-sun{display:none;}
 :root[data-theme="dark"] .theme-btn .ico-sun{display:block;}
 :root[data-theme="dark"] .theme-btn .ico-moon{display:none;}
-.top-row{display:flex; align-items:center; gap:12px; min-height:72px;}
-.brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; margin-right:auto; min-height:48px;}
-.brand{min-width:0;}
-.brand img{display:block; width:auto; height:auto; max-width:min(100%,300px); max-height:42px;}
-.top .wrap{max-width:1200px;}  /* szerokie logo i całe menu w jednym rzędzie */
+.top-row{display:flex; align-items:center; gap:12px; min-height:78px;}
+.brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; margin-right:auto; min-height:52px; min-width:0;}
+.brand img{display:block; width:auto; height:50px; max-width:min(100%,250px); object-fit:contain;}
+@media (min-width:900px){ .top-row{min-height:84px;} .brand img{height:58px; max-width:280px;} }
+.top .wrap{max-width:1240px;}  /* wyraźne logo i całe menu w jednym rzędzie */
 :root:not([data-theme="dark"]) .logo-c{display:none;}
 :root[data-theme="dark"] .logo-j{display:none;}
 @media (prefers-color-scheme:dark){ :root:not([data-theme]) .logo-j{display:none;} :root:not([data-theme]) .logo-c{display:block;} }
@@ -353,7 +359,7 @@ input[type=range]::-moz-range-thumb{width:26px; height:26px; border-radius:50%; 
 .rule-if{font-size:16px; color:var(--ink-2);}
 .rule-if b{color:var(--ink); font-weight:700;}
 .rule-then{font-weight:700; font-size:19px; line-height:1.4;}
-@media (min-width:700px){ .rule{grid-template-columns:1fr 1.3fr; gap:32px; align-items:baseline;} }
+@media (min-width:700px){ .rule{grid-template-columns:1fr 1.3fr; gap:32px; align-items:center;} }
 
 /* ---------- tabele + granulat + świadectwa ---------- */
 .spec-layout{display:grid; gap:28px; align-items:start;}
@@ -419,7 +425,6 @@ td{font-weight:700;}
 .about-copy p{font-size:19px; color:var(--ink); line-height:1.6;}
 .about-copy p + p{color:var(--ink-2); font-size:18px;}
 .about-facts{margin:0; border-top:1px solid var(--line-2);}
-.about-fact{padding:16px 0; border-bottom:1px solid var(--line); display:grid; gap:4px;}
 .about-fact dt{font-size:15px; color:var(--ink-2);}
 .about-fact dd{margin:0; font-weight:700; font-size:17px;}
 
@@ -447,6 +452,22 @@ td{font-weight:700;}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .small-tab tbody tr:nth-child(even){background:rgba(255,255,255,.035);} }
 :root[data-theme="dark"] .small-tab tbody tr:nth-child(even){background:rgba(255,255,255,.035);}
 .small-tab-note{margin:0; padding:12px 20px; font-size:15px; color:var(--ink-2); border-top:1px solid var(--line); background:var(--stone); max-width:none;}
+.veh-cell{display:flex; align-items:center; gap:12px;}
+.veh-cell > div{min-width:0;}
+.bb-vis{display:inline-flex; align-items:center; justify-content:flex-end; gap:10px;}
+.bb-grid{display:grid; grid-template-columns:repeat(5,13px); gap:2px; justify-content:end;}
+.bb-grid.bb-sm{grid-template-columns:repeat(2,13px);}
+.bb-grid svg{display:block; width:13px; height:15px;}
+.bb-num{min-width:2ch; text-align:right; font-weight:700;}
+.wt-vis{display:inline-flex; align-items:center; justify-content:flex-end; gap:6px;}
+.wt-ico{width:20px; height:20px; flex:0 0 auto; color:var(--go);}
+.plot-vis{display:inline-flex; align-items:center; justify-content:flex-end; gap:10px;}
+.plot-svg{display:block; width:68px; height:45px; flex:0 0 auto; border-radius:4px; border:1px solid var(--line-2); background:var(--stone);}
+.plot-svg polygon{stroke:var(--paper); stroke-width:1.4; stroke-linejoin:round;}
+.plot-svg polygon.on{fill:var(--go);}
+.plot-svg polygon.off{fill:var(--line); opacity:.45;}
+.about-map-link{display:inline-flex; align-items:center; gap:6px; margin-top:4px; font-size:15px; font-weight:600; color:var(--go); text-decoration:underline; text-underline-offset:3px;}
+.about-map-link:hover{color:var(--ink);}
 .hero-where a{color:inherit;}
 
 /* ---------- opinie ---------- */
@@ -518,8 +539,8 @@ td{font-weight:700;}
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="/" aria-label="Trębasiewicz, strona główna">
-      <img class="logo-j" src="/media/logo/logo.webp" alt="Trębasiewicz, wapno kredowe" width="884" height="120">
-      <img class="logo-c" src="/media/logo/logo-ciemne.webp" alt="Trębasiewicz, wapno kredowe" width="884" height="120">
+      <img class="logo-j" src="/media/logo/logo-mobile.webp" alt="Trębasiewicz, wapno kredowe" width="716" height="160">
+      <img class="logo-c" src="/media/logo/logo-ciemne-mobile.webp" alt="Trębasiewicz, wapno kredowe" width="716" height="160">
     </a>
     <nav class="nav" aria-label="Sekcje strony">
       <a href="#kalkulator">Kalkulator</a>
@@ -579,32 +600,26 @@ td{font-weight:700;}
     </div>
     <div class="why">
       <div class="why-item">
+        <span class="why-fig num">Reaktywność 96%¹</span>
         <div class="why-head">
           <img class="ico-art" src="media/ikony/reaktywnosc.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
-          <div>
-            <span class="why-fig num">Reaktywność 96%¹</span>
-            <h3>Działa w tym samym sezonie</h3>
-          </div>
+          <h3>Działa w tym samym sezonie</h3>
         </div>
         <p>Im wyższa reaktywność, tym szybciej wapno podnosi pH. Wynik potwierdza badanie Polskiego Centrum Badań i Certyfikacji.</p>
       </div>
       <div class="why-item">
+        <span class="why-fig num">0 pośredników</span>
         <div class="why-head">
           <img class="ico-art" src="media/ikony/bez-posrednikow.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
-          <div>
-            <span class="why-fig num">0 pośredników</span>
-            <h3>Jedna marża zamiast trzech</h3>
-          </div>
+          <h3>Jedna marża zamiast trzech</h3>
         </div>
         <p>Złoże, granulacja i transport są nasze. Nie płaci Pan dystrybutorowi ani składowi.</p>
       </div>
       <div class="why-item">
+        <span class="why-fig num">2 numery telefonu</span>
         <div class="why-head">
           <img class="ico-art" src="media/ikony/telefon.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
-          <div>
-            <span class="why-fig num">2 numery telefonu</span>
-            <h3>Odbiera rodzina, nie infolinia</h3>
-          </div>
+          <h3>Odbiera rodzina, nie infolinia</h3>
         </div>
         <p>Wycena, termin i dobór dawki w jednej rozmowie. Gdy <a href="tel:+48575377793" class="num">575 377 793</a> jest zajęty, proszę dzwonić pod <a href="tel:+48601733421" class="num">601 733 421</a>.</p>
       </div>
@@ -766,11 +781,11 @@ td{font-weight:700;}
             </tr>
           </thead>
           <tbody id="smallTab">
-            <tr data-bb="2"><td>Bus / dostawczak do 3,5 t<span class="tab-sub">np. Daily, Sprinter, Ducato · ład. ok. 1,2–1,4 t</span></td><td class="num r">2</td><td class="num r">1,2 t</td><td class="num r">2,4 ha</td><td class="num r">384 zł</td></tr>
-            <tr data-bb="7"><td>Przyczepa rolnicza 4–4,5 t<span class="tab-sub">np. Autosan D-47, D-732 · ład. ok. 4–4,5 t</span></td><td class="num r">7</td><td class="num r">4,2 t</td><td class="num r">8,4 ha</td><td class="num r">1 344 zł</td></tr>
-            <tr data-bb="12"><td>Przyczepa 8 t lub auto 12 t<span class="tab-sub">np. HL 8011, Pronar 8 t, solówka · ład. ok. 7–8 t</span></td><td class="num r">12</td><td class="num r">7,2 t</td><td class="num r">14,4 ha</td><td class="num r">2 304 zł</td></tr>
-            <tr data-bb="20"><td>Przyczepa 12 t, dwie przyczepy lub solówka 18 t<span class="tab-sub">np. tandem 12 t, zestaw 2×6 t · ład. ok. 11–12 t</span></td><td class="num r">20</td><td class="num r">12 t</td><td class="num r">24 ha</td><td class="num r">3 840 zł</td></tr>
-            <tr data-bb="25"><td>Dwie przyczepy 8 t lub solówka 26 t<span class="tab-sub">np. zestaw 2×8 t, 3-osiowa ciężarówka · ład. ok. 15 t</span></td><td class="num r">25</td><td class="num r">15 t</td><td class="num r">30 ha</td><td class="num r">4 800 zł</td></tr>
+            <tr data-bb="2" data-plots="1"><td><div class="veh-cell"><img class="ico-art ico-art-s" src="media/ikony/bus-35t.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async"><div>Bus / dostawczak do 3,5 t<span class="tab-sub">np. Daily, Sprinter, Ducato · ład. ok. 1,2–1,4 t</span></div></div></td><td class="num r">2</td><td class="num r">1,2 t</td><td class="num r">2,4 ha</td><td class="num r">384 zł</td></tr>
+            <tr data-bb="7" data-plots="3"><td><div class="veh-cell"><img class="ico-art ico-art-s" src="media/ikony/przyczepa-mala.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async"><div>Przyczepa rolnicza 4–4,5 t<span class="tab-sub">np. Autosan D-47, D-732 · ład. ok. 4–4,5 t</span></div></div></td><td class="num r">7</td><td class="num r">4,2 t</td><td class="num r">8,4 ha</td><td class="num r">1 344 zł</td></tr>
+            <tr data-bb="12" data-plots="5"><td><div class="veh-cell"><img class="ico-art ico-art-s" src="media/ikony/przyczepa-8t.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async"><div>Przyczepa 8 t lub auto 12 t<span class="tab-sub">np. HL 8011, Pronar 8 t, solówka · ład. ok. 7–8 t</span></div></div></td><td class="num r">12</td><td class="num r">7,2 t</td><td class="num r">14,4 ha</td><td class="num r">2 304 zł</td></tr>
+            <tr data-bb="20" data-plots="8"><td><div class="veh-cell"><img class="ico-art ico-art-s" src="media/ikony/przyczepa-12t.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async"><div>Przyczepa 12 t, dwie przyczepy lub solówka 18 t<span class="tab-sub">np. tandem 12 t, zestaw 2×6 t · ład. ok. 11–12 t</span></div></div></td><td class="num r">20</td><td class="num r">12 t</td><td class="num r">24 ha</td><td class="num r">3 840 zł</td></tr>
+            <tr data-bb="25" data-plots="10"><td><div class="veh-cell"><img class="ico-art ico-art-s" src="media/ikony/zestaw-2x8t.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async"><div>Dwie przyczepy 8 t lub solówka 26 t<span class="tab-sub">np. zestaw 2×8 t, 3-osiowa ciężarówka · ład. ok. 15 t</span></div></div></td><td class="num r">25</td><td class="num r">15 t</td><td class="num r">30 ha</td><td class="num r">4 800 zł</td></tr>
           </tbody>
         </table>
       </div>
@@ -874,7 +889,10 @@ td{font-weight:700;}
 <section class="sec" id="parametry" aria-labelledby="h-spec">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="h-spec">Parametry z badania laboratoryjnego</h2>
+      <div class="sec-title-row">
+        <img class="ico-art" src="media/ikony/badanie-lab.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+        <h2 id="h-spec">Parametry z badania laboratoryjnego</h2>
+      </div>
       <p>Cały surowiec pochodzi z jednego złoża, więc skład niewiele się zmienia.</p>
     </div>
     <div class="spec-layout">
@@ -946,11 +964,11 @@ td{font-weight:700;}
       <p>Wszystko, co warto wiedzieć przed zamówieniem.</p>
     </div>
     <dl class="terms">
-      <div class="term"><dt>Dostawa autem</dt><dd>Pełne auto, 25 ton, albo <a href="/zbiorka/">wspólne auto z sąsiadami</a>.</dd></div>
-      <div class="term"><dt>Transport w cenie</dt><dd>Do 50 km od zakładu w Golinie-Kolonii, przy pełnym aucie 25 t.</dd></div>
-      <div class="term"><dt>Powyżej 50 km</dt><dd>5 zł netto za każdy kilometr ponad 50, za całe auto. Dowozimy do ok. 135 km od zakładu. <a href="#zasieg">Zobacz miejscowości na mapie</a>.</dd></div>
-      <div class="term"><dt>Odbiór własny</dt><dd>Z zakładu w Golinie-Kolonii, od 1 big-baga, bez limitu kilometrów. Własnym transportem albo przez przewoźnika. <a href="#odbior">Cena i warunki</a>.</dd></div>
-      <div class="term" data-confirm="wymagania rozładunku"><dt>Rozładunek</dt><dd>Na jednym placu. Potrzebny dojazd dla zestawu ciężarowego i ładowarka lub wózek do big-bagów.</dd></div>
+      <div class="term"><div class="term-row"><img class="ico-art ico-art-s" src="media/ikony/wywrotka.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async"><div><dt>Dostawa autem</dt><dd>Pełne auto, 25 ton, albo <a href="/zbiorka/">wspólne auto z sąsiadami</a>.</dd></div></div></div>
+      <div class="term"><div class="term-row"><img class="ico-art ico-art-s" src="media/ikony/strefa-50km.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async"><div><dt>Transport w cenie</dt><dd>Do 50 km od zakładu w Golinie-Kolonii, przy pełnym aucie 25 t.</dd></div></div></div>
+      <div class="term"><div class="term-row"><img class="ico-art ico-art-s" src="media/ikony/trasa-km.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async"><div><dt>Powyżej 50 km</dt><dd>5 zł netto za każdy kilometr ponad 50, za całe auto. Dowozimy do ok. 135 km od zakładu. <a href="#zasieg">Zobacz miejscowości na mapie</a>.</dd></div></div></div>
+      <div class="term"><div class="term-row"><img class="ico-art ico-art-s" src="media/ikony/big-bag.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async"><div><dt>Odbiór własny</dt><dd>Z zakładu w Golinie-Kolonii, od 1 big-baga, bez limitu kilometrów. Własnym transportem albo przez przewoźnika. <a href="#odbior">Cena i warunki</a>.</dd></div></div></div>
+      <div class="term" data-confirm="wymagania rozładunku"><div class="term-row"><img class="ico-art ico-art-s" src="media/ikony/rozladunek.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async"><div><dt>Rozładunek</dt><dd>Na jednym placu. Potrzebny dojazd dla zestawu ciężarowego i ładowarka lub wózek do big-bagów.</dd></div></div></div>
     </dl>
 
     <div class="photo-grid-2">
@@ -971,7 +989,10 @@ td{font-weight:700;}
 <section class="sec sec-alt" id="o-nas" aria-labelledby="h-about">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="h-about">Rodzinny zakład w Golinie-Kolonii</h2>
+      <div class="sec-title-row">
+        <img class="ico-art" src="media/ikony/lokalizacja-zaklad.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+        <h2 id="h-about">Rodzinny zakład w Golinie-Kolonii</h2>
+      </div>
     </div>
     <div class="about-grid">
       <div class="about-copy">
@@ -980,20 +1001,32 @@ td{font-weight:700;}
       </div>
       <dl class="about-facts">
         <div class="about-fact">
-          <dt>Lokalizacja zakładu</dt>
-          <dd>Golina-Kolonia 71, powiat koniński</dd>
+          <img class="ico-art ico-art-s" src="media/ikony/lokalizacja-zaklad.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+          <div>
+            <dt>Lokalizacja zakładu</dt>
+            <dd>Golina-Kolonia 71, powiat koniński<br><a class="about-map-link" href="https://share.google/GmtBJKTL4nGX6Tqvz" target="_blank" rel="noopener">Zobacz zakład w Google Maps ↗</a></dd>
+          </div>
         </div>
         <div class="about-fact" data-confirm="własne złoże kredy">
-          <dt>Surowiec i produkcja</dt>
-          <dd>Własne złoże kredy, granulacja na miejscu</dd>
+          <img class="ico-art ico-art-s" src="media/ikony/zloze-kredy.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+          <div>
+            <dt>Surowiec i produkcja</dt>
+            <dd>Własne złoże kredy, granulacja na miejscu</dd>
+          </div>
         </div>
         <div class="about-fact">
-          <dt>Model sprzedaży</dt>
-          <dd>Rolnikom bezpośrednio z zakładu, firmom hurtowo</dd>
+          <img class="ico-art ico-art-s" src="media/ikony/bez-posrednikow.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+          <div>
+            <dt>Model sprzedaży</dt>
+            <dd>Rolnikom bezpośrednio z zakładu, firmom hurtowo</dd>
+          </div>
         </div>
         <div class="about-fact">
-          <dt>Obsługa zamówienia</dt>
-          <dd>Jeden numer telefonu — odbiera rodzina</dd>
+          <img class="ico-art ico-art-s" src="media/ikony/telefon.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+          <div>
+            <dt>Obsługa zamówienia</dt>
+            <dd>Jeden numer telefonu — odbiera rodzina</dd>
+          </div>
         </div>
       </dl>
     </div>
@@ -1034,27 +1067,30 @@ td{font-weight:700;}
 <section class="sec" id="pytania" aria-labelledby="h-faq">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="h-faq">Częste pytania</h2>
+      <div class="sec-title-row">
+        <img class="ico-art" src="media/ikony/pytania-faq.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">
+        <h2 id="h-faq">Częste pytania</h2>
+      </div>
     </div>
     <div class="faq">
       <details>
-        <summary>Czy granulat pyli i czy zapcha rozsiewacz?</summary>
+        <summary><span class="faq-q"><img class="ico-art ico-art-xs" src="media/ikony/rozsiewacz.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">Czy granulat pyli i czy zapcha rozsiewacz?</span></summary>
         <p>Nie. Granulat trzyma formę do wysiewu i rozpada się dopiero pod wpływem wilgoci w glebie. Dlatego dokładnie go suszymy przed pakowaniem.</p>
       </details>
       <details>
-        <summary>Czy dowozicie pod Poznań, na przykład do Dopiewa?</summary>
+        <summary><span class="faq-q"><img class="ico-art ico-art-xs" src="media/ikony/trasa-km.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">Czy dowozicie pod Poznań, na przykład do Dopiewa?</span></summary>
         <p>Tak. Gmina Dopiewo (między innymi Dopiewo, Dopiewiec, Konarzewo, Skórzewo, Palędzie, Dąbrówka i Więckowice) leży ok. 102–116 km od zakładu, więc tona z dowozem kosztuje ok. 330–333 zł netto przy pełnym aucie. Dojeżdżamy też w okolice Komornik, Tarnowa Podgórnego, Stęszewa, Buku, Rokietnicy, Mosiny i Kórnika. <a href="#kalkulator">Sprawdź cenę dla swojej miejscowości</a>.</p>
       </details>
       <details>
-        <summary>Mam mniej niż 25 ton. Co wtedy?</summary>
+        <summary><span class="faq-q"><img class="ico-art ico-art-xs" src="media/ikony/big-bag.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">Mam mniej niż 25 ton. Co wtedy?</span></summary>
         <p>Są dwie drogi. <a href="/zbiorka/">Wspólne auto</a>: kilka gospodarstw z okolicy zbiera się na jedno auto, każdy płaci za swoją część jak za pełne auto z dowozem. Auto jedzie na jeden plac i stamtąd każdy odbiera swoje big-bagi. Albo <a href="#odbior">odbiór własny z zakładu</a> od jednego big-baga.</p>
       </details>
       <details>
-        <summary>Czy dostanę dokumenty do kontroli i dopłat?</summary>
+        <summary><span class="faq-q"><img class="ico-art ico-art-xs" src="media/ikony/faktura.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">Czy dostanę dokumenty do kontroli i dopłat?</span></summary>
         <p>Sprawozdanie z badań PCBC i deklarację producenta można pobrać wyżej, w <a href="#parametry">sekcji z parametrami</a>. Jeśli urząd albo doradca wymaga innego dokumentu, proszę o tym powiedzieć przed zamówieniem.</p>
       </details>
       <details>
-        <summary>Dlaczego „kredowe”, skoro to granulat?</summary>
+        <summary><span class="faq-q"><img class="ico-art ico-art-xs" src="media/ikony/reaktywnosc.webp" alt="" aria-hidden="true" width="128" height="128" loading="lazy" decoding="async">Dlaczego „kredowe”, skoro to granulat?</span></summary>
         <p>„Kredowe” to nazwa handlowa wapna nawozowego z drobno zmielonego węglanu wapnia o wysokiej reaktywności. O działaniu decyduje reaktywność — u nas 96%.</p>
       </details>
     </div>
@@ -1098,6 +1134,7 @@ td{font-weight:700;}
       <div>
         <h2>Zakład</h2>
         <p>Golina-Kolonia 71<br>62-590 Golina<br>powiat koniński</p>
+        <p><a href="https://share.google/GmtBJKTL4nGX6Tqvz" target="_blank" rel="noopener">Mapa Google ↗</a></p>
       </div>
       <div>
         <h2>Dane firmy</h2>
@@ -1168,10 +1205,33 @@ td{font-weight:700;}
   var nf1 = {format:function(n){ var r = Math.round(n*10)/10, p = String(r).split('.'); return grp(p[0]) + (p[1] ? ',' + p[1] : ''); }};
   function zl(n){ return nf.format(Math.round(n)) + ' zł'; }
   function bagi(n){ return nf.format(n) + ' big-bag' + (n === 1 ? '' : (n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? 'i' : 'ów')); }
+  /* Wizualizacja tabeli odbioru: wszystkie worki big-bag, ciężarek dla ton, granice działek rolnych dla hektarów */
+  var BAG_SVG = '<svg viewBox="0 0 14 16" aria-hidden="true"><path d="M3.5 4.5V2.3c0-.7.5-1.3 1.2-1.3s1.2.6 1.2 1.3v2.2M8.1 4.5V2.3c0-.7.5-1.3 1.2-1.3s1.2.6 1.2 1.3v2.2" fill="none" stroke="var(--go)" stroke-width="1.4" stroke-linecap="round"/><rect x="1.8" y="4.2" width="10.4" height="10.6" rx="2" fill="#FFFFFF" stroke="var(--ink)" stroke-width="1.3"/><path d="M4.2 7.5h5.6" stroke="var(--go)" stroke-width="1.1" stroke-linecap="round" opacity=".55"/></svg>';
+  var WT_SVG = '<svg class="wt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8V6.8a3.5 3.5 0 0 1 7 0V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5.5 8.5h13l1.8 11.2a1.5 1.5 0 0 1-1.5 1.8H5.2a1.5 1.5 0 0 1-1.5-1.8L5.5 8.5Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 15.2h5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var PLOTS = [
+    '0,0 17,0 14,16 0,17',
+    '17,0 36,0 38,16 26,15 14,16',
+    '36,0 56,0 51,19 38,16',
+    '56,0 76,0 76,16 51,19',
+    '0,17 14,16 26,15 24,36 0,34',
+    '26,15 38,16 51,19 49,33 24,36',
+    '51,19 76,16 76,36 49,33',
+    '0,34 24,36 21,50 0,50',
+    '24,36 49,33 52,50 21,50',
+    '49,33 76,36 76,50 52,50'
+  ];
+  function plotSvg(n){
+    return '<svg class="plot-svg" viewBox="0 0 76 50" aria-hidden="true">' +
+      PLOTS.map(function(pts, i){ return '<polygon points="' + pts + '" class="' + (i < n ? 'on' : 'off') + '"/>'; }).join('') +
+      '</svg>';
+  }
   Array.prototype.forEach.call(document.querySelectorAll('#smallTab tr'), function(w){
-    var b = +w.getAttribute('data-bb'), t = b * CFG.BB_T, ha = t / .5, k = w.children;
-    k[1].textContent = b; k[2].textContent = nf1.format(t) + ' t';
-    k[3].textContent = nf1.format(ha) + ' ha'; k[4].textContent = zl(b * CFG.BB_ODBIOR);
+    var b = +w.getAttribute('data-bb'), p = +w.getAttribute('data-plots') || 1, t = b * CFG.BB_T, ha = t / .5, k = w.children;
+    var bags = ''; for (var i = 0; i < b; i++) bags += BAG_SVG;
+    k[1].innerHTML = '<span class="bb-vis"><span class="bb-grid' + (b <= 2 ? ' bb-sm' : '') + '">' + bags + '</span><span class="bb-num">' + b + '</span></span>';
+    k[2].innerHTML = '<span class="wt-vis">' + WT_SVG + '<span>' + nf1.format(t) + ' t</span></span>';
+    k[3].innerHTML = '<span class="plot-vis">' + plotSvg(p) + '<span>' + nf1.format(ha) + ' ha</span></span>';
+    k[4].textContent = zl(b * CFG.BB_ODBIOR);
   });
   function dose(){ var r = document.querySelector('input[name=dose]:checked'); return r ? +r.value : 0.5; }
 

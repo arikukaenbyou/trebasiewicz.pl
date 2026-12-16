@@ -90,7 +90,8 @@ a{color:inherit;}
 .top-row{display:flex; align-items:center; gap:12px; min-height:68px;}
 .brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; margin-right:auto; min-height:48px;}
 .brand{min-width:0;}
-.brand img{display:block; width:auto; height:auto; max-width:min(100%,300px); max-height:42px;}
+.brand img{display:block; width:auto; height:50px; max-width:min(100%,250px); object-fit:contain;}
+@media (min-width:900px){ .brand img{height:58px; max-width:280px;} }
 .top .wrap{max-width:1200px;}  /* szerokie logo i całe menu w jednym rzędzie */
 :root:not([data-theme="dark"]) .logo-c{display:none;}
 :root[data-theme="dark"] .logo-j{display:none;}
@@ -160,8 +161,8 @@ a{color:inherit;}
 <header class="top">
   <div class="wrap top-row">
     <a class="brand" href="/" aria-label="Trębasiewicz, strona główna">
-      <img class="logo-j" src="/media/logo/logo.webp" alt="Trębasiewicz, wapno kredowe" width="884" height="120">
-      <img class="logo-c" src="/media/logo/logo-ciemne.webp" alt="Trębasiewicz, wapno kredowe" width="884" height="120">
+      <img class="logo-j" src="/media/logo/logo-mobile.webp" alt="Trębasiewicz, wapno kredowe" width="716" height="160">
+      <img class="logo-c" src="/media/logo/logo-ciemne-mobile.webp" alt="Trębasiewicz, wapno kredowe" width="716" height="160">
     </a>
     <nav class="nav" aria-label="Sekcje strony głównej">
       <a href="/#kalkulator">Kalkulator</a>
