@@ -177,19 +177,20 @@ a{color:inherit; text-underline-offset:3px; text-decoration-thickness:1.5px;}
 :root[data-theme="dark"] .theme-btn .ico-sun{display:block;}
 :root[data-theme="dark"] .theme-btn .ico-moon{display:none;}
 .top-row{display:flex; align-items:center; gap:12px; min-height:78px;}
-.brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; margin-right:auto; min-height:52px; min-width:0;}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;min-height:52px;min-width:0;flex:0 1 280px;}
 .brand img{display:block; width:auto; height:50px; max-width:min(100%,250px); object-fit:contain;}
 @media (min-width:900px){ .top-row{min-height:84px;} .brand img{height:58px; max-width:280px;} }
 .top .wrap{max-width:1240px;}  /* wyraźne logo i całe menu w jednym rzędzie */
 :root:not([data-theme="dark"]) .logo-c{display:none;}
 :root[data-theme="dark"] .logo-j{display:none;}
 @media (prefers-color-scheme:dark){ :root:not([data-theme]) .logo-j{display:none;} :root:not([data-theme]) .logo-c{display:block;} }
-.nav{display:none; gap:2px;}
+.nav{display:none;gap:2px;flex:0 0 auto}
 .nav a{display:inline-flex; align-items:center; min-height:48px; padding:0 12px; text-decoration:none; font-size:16px; font-weight:600; color:var(--ink-2); border-radius:6px; white-space:nowrap; transition:color .15s ease, background-color .15s ease;}
 .nav a:hover{color:var(--ink); background:var(--paper);}
-.top .btn{display:none; min-height:48px; padding:0 18px; font-size:16px; white-space:nowrap;}
+.top .btn{display:none;min-height:48px;padding:0 18px;font-size:16px;white-space:nowrap;flex:0 0 auto}
+.theme-btn{flex:0 0 48px}
 @media (min-width:700px){ .top .btn{display:inline-flex;} }
-@media (min-width:1200px){ .nav{display:flex;} }
+@media (min-width:1320px){.top .nav{display:flex}}
 
 /* ---------- hero: tekst na jednolitym tle, pod nim czyste zdjęcie ---------- */
 .hero{display:flex; flex-direction:column;}
