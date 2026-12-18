@@ -82,6 +82,11 @@ a{color:inherit; text-underline-offset:3px; text-decoration-thickness:1.5px;}
 .top .btn{display:none; min-height:48px; padding:0 18px; font-size:16px; white-space:nowrap;}
 @media (min-width:700px){ .top .btn{display:inline-flex;} }
 @media (min-width:1200px){ .nav{display:flex;} }
+
+/* Menu nigdy nie wjeżdża na logo: logo trzyma swoją szerokość, a linki, które się nie mieszczą
+   (szersza czcionka systemowa, powiększenie), spadają do ukrytego drugiego wiersza w całości. */
+.nav{flex:0 1 auto; min-width:0; flex-wrap:wrap; justify-content:flex-end; height:48px; overflow:hidden;}
+@media (min-width:1200px){ .brand{flex-shrink:0;} }
 .theme-btn{display:inline-flex; align-items:center; justify-content:center; width:48px; height:48px; flex:0 0 48px;
   border:1.5px solid var(--line-2); border-radius:var(--r-s); background:transparent; color:var(--ink); cursor:pointer;}
 .theme-btn:hover{border-color:var(--ink);}

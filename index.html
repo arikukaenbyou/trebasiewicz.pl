@@ -310,6 +310,11 @@ a{color:inherit; text-underline-offset:3px; text-decoration-thickness:1.5px;}
 @media (min-width:700px){ .top .btn{display:inline-flex;} }
 @media (min-width:1320px){.top .nav{display:flex}}
 
+/* Menu nigdy nie wjeżdża na logo: logo trzyma swoją szerokość, a linki, które się nie mieszczą
+   (szersza czcionka systemowa, powiększenie), spadają do ukrytego drugiego wiersza w całości. */
+.nav{flex:0 1 auto; min-width:0; flex-wrap:wrap; justify-content:flex-end; height:48px; overflow:hidden; gap:0;}
+@media (min-width:1320px){ .brand{flex:0 0 auto;} }
+
 /* ---------- hero: tekst na jednolitym tle, pod nim czyste zdjęcie ---------- */
 .hero{display:flex; flex-direction:column;}
 .hero-body{order:1; width:100%; padding-top:32px; padding-bottom:24px;}

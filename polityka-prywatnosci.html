@@ -102,6 +102,9 @@ a{color:inherit;}
 .top .btn{display:none; min-height:48px; padding:0 18px; font-size:16px;}
 @media (min-width:700px){ .top .btn{display:inline-flex;} }
 @media (min-width:1200px){ .nav{display:flex;} }
+.nav{flex:0 1 auto; min-width:0; flex-wrap:wrap; justify-content:flex-end; height:48px; overflow:hidden;}
+.nav a{white-space:nowrap;}
+@media (min-width:1200px){ .brand{flex-shrink:0;} }
 
 .doc{padding:40px 0 72px;}
 @media (min-width:900px){ .doc{padding:56px 0 96px;} }
