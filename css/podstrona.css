@@ -220,7 +220,7 @@ td{font-weight:700;}
 .foot a{color:var(--on-slab); text-underline-offset:4px;}
 .foot-grid a{display:inline-flex; align-items:center; min-height:48px; margin:-8px 0;}
 .foot-bar{margin-top:28px; padding-top:18px; border-top:1px solid rgba(244,246,242,.14); display:flex; flex-wrap:wrap; align-items:center; gap:4px 24px; font-size:15px;}
-.foot-bar a{display:inline-flex; align-items:center; min-height:48px; color:var(--on-slab-2); text-decoration:underline; text-underline-offset:4px;}
+.foot-bar a{display:inline-flex; align-items:center; gap:6px; min-height:48px; color:var(--on-slab-2); text-decoration:underline; text-underline-offset:4px;}
 .foot-bar a:hover{color:var(--on-slab);}
 
 /* dolny pasek (mobile) */
