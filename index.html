@@ -23,33 +23,151 @@ try{n===sys()?localStorage.removeItem(k):localStorage.setItem(k,n);}catch(e){}do
 <meta property="og:url" content="https://trebasiewicz.pl/">
 <meta property="og:title" content="Wapno kredowe prosto z zakładu — Trębasiewicz">
 <meta property="og:description" content="Reaktywność 96%. Od 1 big-baga z zakładu albo pełnym autem, 320 zł/t netto z transportem do 50 km. Policz koszt dla swojego gospodarstwa.">
+<meta property="og:image" content="https://trebasiewicz.pl/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Żniwa na polu i logo Trębasiewicz, wapno kredowe">
+<meta property="og:site_name" content="Trębasiewicz, wapno kredowe">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Trębasiewicz — wapno kredowe granulowane",
-  "legalName": "Tomasz Trębasiewicz",
-  "url": "https://trebasiewicz.pl/",
-  "logo": "https://trebasiewicz.pl/media/logo/logo.webp",
-  "telephone": ["+48575377793", "+48601733421"],
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Golina-Kolonia 71",
-    "postalCode": "62-590",
-    "addressLocality": "Golina-Kolonia",
-    "addressRegion": "wielkopolskie",
-    "addressCountry": "PL"
-  },
-  "openingHoursSpecification": [
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:00", "closes": "15:00"},
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "07:00", "closes": "14:00"}
-  ],
-  "areaServed": "Wielkopolska",
-  "taxID": "7821201915",
-  "vatID": "PL7821201915"
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "name": "Trębasiewicz — wapno kredowe granulowane",
+      "legalName": "Tomasz Trębasiewicz",
+      "url": "https://trebasiewicz.pl/",
+      "logo": "https://trebasiewicz.pl/media/logo/logo.webp",
+      "telephone": [
+        "+48575377793",
+        "+48601733421"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Golina-Kolonia 71",
+        "postalCode": "62-590",
+        "addressLocality": "Golina-Kolonia",
+        "addressRegion": "wielkopolskie",
+        "addressCountry": "PL"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "07:00",
+          "closes": "15:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "07:00",
+          "closes": "14:00"
+        }
+      ],
+      "areaServed": {
+        "@type": "GeoCircle",
+        "geoMidpoint": {
+          "@type": "GeoCoordinates",
+          "latitude": 52.248,
+          "longitude": 18.129
+        },
+        "geoRadius": "135000"
+      },
+      "taxID": "7821201915",
+      "vatID": "PL7821201915",
+      "@id": "https://trebasiewicz.pl/#firma",
+      "description": "Rodzinny zakład w Golinie-Kolonii (powiat koniński). Wapno kredowe granulowane w big-bagach 600 kg: odbiór w zakładzie od 1 big-baga albo pełne auto 25 t z dowozem.",
+      "image": [
+        "https://trebasiewicz.pl/media/og.jpg",
+        "https://trebasiewicz.pl/media/zaklad-golina.webp",
+        "https://trebasiewicz.pl/media/big-bagi.webp"
+      ],
+      "email": "biuro@trebasiewicz.pl",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 52.248,
+        "longitude": 18.129
+      },
+      "hasMap": "https://maps.google.com/?cid=15536814646412324994",
+      "sameAs": [
+        "https://maps.google.com/?cid=15536814646412324994"
+      ],
+      "priceRange": "192 zł netto za big-bag 600 kg, 320 zł/t netto z dowozem do 50 km",
+      "currenciesAccepted": "PLN"
+    },
+    {
+      "@type": "Product",
+      "@id": "https://trebasiewicz.pl/#wapno",
+      "name": "Wapno kredowe granulowane",
+      "category": "Nawóz wapniowy",
+      "description": "Granulowane wapno kredowe z własnego złoża, w big-bagach 600 kg. Odbiór w zakładzie w Golinie-Kolonii albo dowóz pełnym autem 25 t.",
+      "image": [
+        "https://trebasiewicz.pl/media/granulat.webp",
+        "https://trebasiewicz.pl/media/big-bagi.webp"
+      ],
+      "brand": {
+        "@type": "Brand",
+        "name": "Trębasiewicz"
+      },
+      "manufacturer": {
+        "@id": "https://trebasiewicz.pl/#firma"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Pełne auto 25 t z dowozem do 50 km od zakładu",
+          "url": "https://trebasiewicz.pl/#kalkulator",
+          "priceCurrency": "PLN",
+          "price": "320",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://trebasiewicz.pl/#firma"
+          },
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "320",
+            "priceCurrency": "PLN",
+            "unitCode": "TNE",
+            "unitText": "t",
+            "valueAddedTaxIncluded": false
+          },
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 25,
+            "unitCode": "TNE"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Big-bag 600 kg z odbiorem w zakładzie",
+          "url": "https://trebasiewicz.pl/#odbior",
+          "priceCurrency": "PLN",
+          "price": "192",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@id": "https://trebasiewicz.pl/#firma"
+          },
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "192",
+            "priceCurrency": "PLN",
+            "unitText": "big-bag 600 kg",
+            "valueAddedTaxIncluded": false
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 
